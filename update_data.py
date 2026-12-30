@@ -96,6 +96,14 @@ def main():
              "floor": 67170109,
              "floor_note": "hpbench run; earlier run measured 89.3 MB — discrepancy unresolved, treat as provisional"},
         ],
+        "journey": [
+            {"label": "IMAGES \u2014 shader/cathedral art, 6 pieces", "raw": 3110400,
+             "raw_note": "raw pixels", "competitor": 474580,
+             "competitor_name": "WebP lossless", "holopress": 428429},
+            {"label": "VIDEO \u2014 alpha VJ clip, 250 frames", "raw": 2073600000,
+             "raw_note": "raw pixels", "competitor": 79409634,
+             "competitor_name": "FFV1", "holopress": 66285868},
+        ],
         "speed": [
             {"label": "Video decode, 1080p alpha", "value": "7.9 fps", "note": "single thread; edit tier needs faster"},
             {"label": "Image decode, 1080p alpha frame", "value": "~0.25-0.30 s", "note": "about WebP speed, faster than cjxl"},

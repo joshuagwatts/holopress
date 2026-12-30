@@ -141,5 +141,23 @@
    "value": "~4 min",
    "note": "archive tier, not realtime"
   }
+ ],
+ "journey": [
+  {
+   "label": "IMAGES \u2014 shader/cathedral art, 6 pieces",
+   "raw": 3110400,
+   "raw_note": "raw pixels",
+   "competitor": 474580,
+   "competitor_name": "WebP lossless",
+   "holopress": 428429
+  },
+  {
+   "label": "VIDEO \u2014 alpha VJ clip, 250 frames",
+   "raw": 2073600000,
+   "raw_note": "raw pixels",
+   "competitor": 79409634,
+   "competitor_name": "FFV1",
+   "holopress": 66285868
+  }
  ]
 }
