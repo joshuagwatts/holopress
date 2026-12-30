@@ -1,0 +1,546 @@
+# HoloPress — lossless compression lab, first results
+
+Rule of the lab: **lossless means hash-identical after decode, or it's FAIL.** Every row below was encode → decode → SHA-256 compare on this VM, real runs, no projections.
+
+## Images (bytes; PASS = bit-exact round-trip)
+
+| image | raw | PNG | JPEG-XL lossless | WebP lossless | paeth-zlib | med-zlib | gap-zlib | med-zstd | ycocg-med-zstd | ycocg-gap-zstd | ycocg-med-arith |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| gradient (512x384) | 589,824 | 2,441 ✓ | 2,607 FAIL | 1,558 ✓ | 4,011 ✓ | 4,011 ✓ | 7,462 ✓ | 678 ✓ | 478 ✓ | 2,988 ✓ | — |
+| photo-ish (512x384) | 589,824 | 171,304 ✓ | 42,454 FAIL | 118,818 ✓ | 198,597 ✓ | 196,583 ✓ | 189,988 ✓ | 172,621 ✓ | 169,419 ✓ | 165,319 ✓ | — |
+| flat-shapes (512x384) | 589,824 | 1,644 ✓ | 3,310 FAIL | 550 ✓ | 1,899 ✓ | 1,899 ✓ | 2,871 ✓ | 1,053 ✓ | 1,075 ✓ | 1,521 ✓ | — |
+| noise (512x384) | 589,824 | 591,070 ✓ | 111,244 FAIL | 589,904 ✓ | 827,980 ✓ | 826,178 ✓ | 812,901 ✓ | 794,645 ✓ | 808,795 ✓ | 789,810 ✓ | — |
+| cathedral-deco-mandala (480x270) | 388,800 | 155,893 ✓ | 38,645 FAIL | 94,024 ✓ | 163,111 ✓ | 168,239 ✓ | 182,814 ✓ | 142,950 ✓ | 151,998 ✓ | 160,446 ✓ | 152,529 ✓ |
+| cathedral-nave-coffer (480x270) | 388,800 | 143,795 ✓ | 32,272 FAIL | 82,434 ✓ | 138,714 ✓ | 144,398 ✓ | 156,799 ✓ | 124,577 ✓ | 131,140 ✓ | 138,816 ✓ | 137,932 ✓ |
+| cathedral-nave-crypt (480x270) | 388,800 | 119,234 ✓ | 25,742 FAIL | 79,146 ✓ | 132,891 ✓ | 135,466 ✓ | 147,044 ✓ | 114,000 ✓ | 122,177 ✓ | 130,116 ✓ | 122,258 ✓ |
+| cathedral-nave-curved (480x270) | 388,800 | 117,051 ✓ | 29,968 FAIL | 75,850 ✓ | 129,786 ✓ | 133,313 ✓ | 151,422 ✓ | 116,044 ✓ | 124,743 ✓ | 135,799 ✓ | 117,460 ✓ |
+| cathedral-nave-helix (480x270) | 388,800 | 116,979 ✓ | 25,944 FAIL | 75,142 ✓ | 139,875 ✓ | 140,365 ✓ | 131,847 ✓ | 115,403 ✓ | 122,258 ✓ | 114,831 ✓ | 126,187 ✓ |
+| cathedral-nave-mirror (480x270) | 388,800 | 118,650 ✓ | 28,586 FAIL | 72,266 ✓ | 127,163 ✓ | 130,417 ✓ | 147,371 ✓ | 109,055 ✓ | 115,486 ✓ | 125,071 ✓ | 117,177 ✓ |
+
+## Video (48 frames, 480×272, synthetic shader-like motion; per-frame hash verified)
+
+| codec | bytes | verdict |
+|---|---:|---|
+| holopress-delta | 522,600 | PASS |
+| holopress-motion16 | 480,865 | PASS |
+| FFV1 | 2,450,296 | PASS |
+| x264 lossless | 2,735,649 | PASS |
+
+Raw: 18,800,640 bytes.
+
+## Honest read
+
+- **We beat PNG** with med-zstd on every cathedral preview (e.g. mirror nave 109,055 vs PNG 118,650; mandala 142,950 vs 155,893) and crush it on smooth gradients (478 vs 2,441 with YCoCg-R). PNG's filters+zlib are 1996 tech; zstd entropy alone is most of the win.
+- **WebP lossless beats us** on the real previews (72–94k vs our 109–143k). It has spatial prediction modes + context-adaptive arithmetic coding we haven't built yet. That's the next rung, and it's known engineering, not magic.
+- **JPEG-XL via ffmpeg FAILed every hash** — this build's libjxl path isn't delivering bit-exact output through ffmpeg (noise 'compressed' to 111k, which is impossible losslessly — it's silently lossy). The engine caught it; that's what it's for. Real cjxl would need installing to measure the true frontier.
+- **Noise is incompressible** and our variants expand it (789k vs 591k raw-ish PNG) because zigzag 16-bit residuals double the data before entropy coding. A real format needs a stored/raw fallback mode. Lesson logged.
+- **Video:** on smooth synthetic motion our delta+motion codec is 5× smaller than FFV1/x264-lossless here — but this content (smooth gradients, two moving discs) is exactly what delta prediction eats alive. Real camera footage would narrow or reverse that. Don't quote it as a general win.
+- The arithmetic coder works and is bit-exact, but in Python it's slow and not yet better than zstd — context modeling is where the gains live, and ours is only 6 contexts.
+
+## The bridge: shaders ↔ video editors ↔ compression
+
+A shader is a prediction: a tiny program that regenerates every pixel. A video codec is the same idea run backwards — predict the frame from neighbors/previous frames, store only the residual error. The cathedral previews compress well precisely because they're shader output: smooth, structured, predictable. The frontier version of this idea is literally shipping the shader + residuals. That's the bridge Joshua named, and it's real: prediction + residual is the shared engine under GLSL, FFV1, and JPEG XL alike.
+
+## The actual frontier (the bar for 'pioneer a standard')
+
+JPEG XL lossless (modular mode, MAANS entropy, learned predictors), FLIF (MANIAC context trees), H.264/HEVC lossless, FFV1 (archival standard). Beating PNG is table stakes — done above. Beating WebP lossless needs context-adaptive arithmetic + better predictors. Beating JPEG XL is a research program. The lab now exists to measure every step honestly.
+
+## Files
+- `holopress.py` — codec variants (Paeth/MED/GAP predictors, YCoCg-R, zlib/zstd, adaptive range coder)
+- `bench.py` / `bench_video.py` — hash-verified test engine
+- `results-images.json` / `results-video.json` — raw measured data
+## v2 — context-adaptive arithmetic + alpha (2026-12-29)
+
+`holopress2.c` (C, compiles with `gcc -O3 -o holopress2 holopress2.c`):
+YCoCg-R + alpha plane, MED predictor, JPEG-LS-style quantized-gradient
+contexts (729/channel class) with sign canonicalization, adaptive binary
+range coder, stored fallback so noise never expands. RGBA in/out, bit-exact.
+Bench: `bench2.py`, raw data `results-v2.json`. Same test set as v1
+(alpha=255) plus 4 alpha images. Bytes; PASS = bit-identical RGBA.
+
+| image | PNG | WebP lossless | med-zstd v1 (RGB) | holopress2 ctx | holopress2 noctx |
+|---|---:|---:|---:|---:|---:|
+| gradient | 2,866 ✓ | 1,570 ✓ | 678 ✓ | 75,300 ✓ | 75,272 ✓ |
+| photo-ish | 185,169 ✓ | 118,816 ✓ | 172,621 ✓ | 124,722 ✓ | 130,079 ✓ |
+| flat-shapes | 1,898 ✓ | 548 ✓ | 1,053 ✓ | 964 ✓ | 1,200 ✓ |
+| noise | 687,631 ✓ | 589,904 ✓ | 794,645 ✓ | 661,053 ✓ | 652,227 ✓ |
+| cathedral mandala | 164,510 ✓ | 93,928 ✓ | 142,950 ✓ | 148,738 ✓ | 168,426 ✓ |
+| cathedral mirror | 124,793 ✓ | 71,692 ✓ | 109,055 ✓ | 115,030 ✓ | 128,732 ✓ |
+| alpha-logo (junk RGB under α=0) | 584,990 ✓ | 826 FAIL | — | 576,280 ✓ | 594,451 ✓ |
+| alpha-gradient | 2,868 ✓ | 578 FAIL | — | 75,365 ✓ | 75,345 ✓ |
+| alpha-photo | 334,105 ✓ | 111,202 FAIL | — | 256,256 ✓ | 269,996 ✓ |
+| alpha-cathedral | 177,476 ✓ | 106,568 FAIL | — | 158,723 ✓ | 178,816 ✓ |
+
+(Full 14-image table in results-v2.json.)
+
+Honest read:
+- **Context modeling works**: ctx beats noctx by ~11–16% on cathedral/photo
+  content (mirror 115,030 vs 128,732). It is the single biggest lever so far
+  after the predictor.
+- **Still behind WebP lossless** on shader previews (115k vs 72k mirror) and
+  behind our own med-zstd there too. WebP's edge is LZ77 back-references +
+  spatial prediction modes + color cache — none built yet. On photo-ish
+  content we nearly match WebP (124,722 vs 118,816) and crush v1 (172,621).
+- **Gradient/flat content exposes the missing LZ layer**: per-symbol
+  arithmetic coding cannot exploit exact repetition; zstd/WebP dictionary
+  matching wins by 50–100× there. Next rung = match/run coding over the
+  residual stream.
+- **Alpha finding**: WebP lossless via ffmpeg FAILed the hash on every alpha
+  image — it rewrites RGB hidden under transparency. Visually lossless,
+  not bit-exact. HoloPress2 exact mode preserves hidden RGB (alpha-logo
+  576k, PASS); `--visual` mode zeroes it like WebP does, labeled, 2,752
+  bytes, FAILs the exact hash by design. A real standard needs both modes
+  named honestly — this is exactly the kind of silent behavior the engine
+  exists to catch.
+- GAP/CALIC predictor and JPEG-LS bias correction were tried and measured
+  worse on this content; reverted. Numbers above are MED + contexts.
+## v3 — LZ dictionary + color cache + mode selection (2026-12-29)
+
+`holopress3.c` (C; `gcc -O3 -o holopress3 holopress3.c -l:libzstd.so.1`):
+single raster pass, per-position token choice — MATCH (LZ77 back-reference
+to exact RGBA pixel sequence, hash-chain finder, near distances 1/w-1/w/w+1
+coded cheap), CACHE (1024-entry WebP-style color cache), LITERAL (v2
+YCoCg-R+A MED residuals, gradient contexts). Token choice is cost-model
+driven (estimated literal bits vs match/cache bits). Encoder then also
+builds Mode B (plane residual varint stream + zstd-19, dictionary over
+residuals) and Mode C (v2 plane-order context arithmetic) and ships
+whichever of the three is smallest, flagged in the header. Stored fallback
+kept; alpha exact/visual modes preserved. Bench `bench3.py`, data
+`results-v3.json`. Bytes; PASS = bit-identical RGBA. (Ablation rows include
+mode selection, so they only isolate LZ/cache where token mode wins.)
+
+| image | PNG | WebP lossless | med-zstd v1 | holopress2 ctx | **holopress3** | v3 nolz | v3 nocache |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| gradient | 2,866 ✓ | 1,570 ✓ | 678 ✓ | 75,300 ✓ | **511 ✓** | 511 | 511 |
+| photo-ish | 185,169 ✓ | 118,816 ✓ | 172,621 ✓ | 124,722 ✓ | **124,722 ✓** | 124,722 | 124,722 |
+| flat-shapes | 1,898 ✓ | 548 ✓ | 1,053 ✓ | 964 ✓ | **780 ✓** | 780 | 780 |
+| noise | 687,631 ✓ | 589,904 ✓ | 794,645 ✓ | 661,053 ✓ | **661,053 ✓** | 661,053 | 661,053 |
+| cathedral mandala | 164,510 ✓ | 93,928 ✓ | 142,950 ✓ | 148,738 ✓ | **101,360 ✓** | 111,127 | 124,655 |
+| cathedral coffer | 152,238 ✓ | 82,374 ✓ | 124,577 ✓ | 137,801 ✓ | **88,921 ✓** | 93,725 | 119,533 |
+| cathedral crypt | 125,471 ✓ | 78,254 ✓ | 114,000 ✓ | 120,132 ✓ | **82,415 ✓** | 98,777 | 93,062 |
+| cathedral curved | 124,892 ✓ | 74,638 ✓ | 116,044 ✓ | 115,699 ✓ | **83,772 ✓** | 93,041 | 98,979 |
+| cathedral helix | 123,998 ✓ | 73,694 ✓ | 115,403 ✓ | 117,773 ✓ | **76,435 ✓** | 99,547 | 87,505 |
+| cathedral mirror | 124,793 ✓ | 71,692 ✓ | 109,055 ✓ | 115,030 ✓ | **79,810 ✓** | 87,496 | 94,680 |
+| alpha-logo (junk RGB under α=0) | 584,990 ✓ | 826 FAIL | — | 576,280 ✓ | **574,573 ✓** | 574,959 | 574,632 |
+| alpha-gradient | 2,868 ✓ | 578 FAIL | — | 75,365 ✓ | **509 ✓** | 509 | 509 |
+| alpha-photo | 334,105 ✓ | 111,202 FAIL | — | 256,256 ✓ | **250,315 ✓** | 256,256 | 247,834 |
+| alpha-cathedral | 177,476 ✓ | 106,568 FAIL | — | 158,723 ✓ | **129,461 ✓** | 135,706 | 144,159 |
+
+Honest read:
+- **The exposed gradient gap is closed and reversed**: 511 bytes, beating
+  WebP lossless (1,570) and med-zstd (678) — residual-stream dictionary
+  (Mode B) does what pixel-LZ cannot on smooth ramps. Alpha-gradient 509.
+- **Cathedral/shader content: LZ+cache is the win v2 predicted.** Mirror
+  nave 115,030 → 79,810 (WebP 71,692; gap narrowed from 60% to 11%).
+  Ablations: removing LZ costs ~10%, removing cache costs ~19% there.
+  All six previews now land 4–12% behind WebP instead of 40–60%.
+- **Photo-ish unchanged at 124,722** (Mode C = v2 stream wins; token
+  overhead makes LZ mode lose there) — 5% behind WebP's 118,816.
+- **v3 is never worse than v2 on any test image** — mode selection
+  guarantees it, at ~3× encode cost (three streams built, smallest kept).
+- Flat-shapes 780 still behind WebP 548. Noise 661,053: beats PNG
+  (687,631), behind WebP (589,904) — incompressible content, stored
+  fallback caps worst case at raw+9.
+- Alpha: exact mode PASS everywhere, visual mode FAILs exact hash by
+  design (alpha-logo 1,762 vs exact 574,573 — the junk-RGB price, named).
+  WebP still FAILs every alpha hash.
+- Tried and reverted/logged: greedy match/cache acceptance without a cost
+  model (photo 188,606, gradient 89,249 — cache index bits cost more than
+  near-zero residuals); literal-cost coefficient sweep 4/6/8/10/12/15 —
+  15 best on cathedral, photo flat ≥6. Remaining gap to WebP is spatial
+  prediction modes + entropy-group/context refinement; JPEG XL frontier
+  still unmeasured (ffmpeg path silently lossy, cjxl not installed).
+## v4 — real JPEG XL measured + spatial modes (2026-12-29)
+
+**cjxl installed for real**: `cjxl v0.13.0 5a7da83` static binary from
+libjxl GitHub release (tools/cjxl, tools/djxl; deb route blocked on
+libgif/libOpenEXR, static tarball worked). Bench `bench_cjxl.py`,
+data `results-cjxl.json`; `bench4.py` / `results-v4.json` full table.
+Hash-verified RGBA, PASS everywhere for cjxl — including junk RGB
+under alpha=0 (alpha-logo PASS, unlike WebP).
+
+| image | PNG | WebP | cjxl e9 | holopress3 | **holopress4** |
+|---|---:|---:|---:|---:|---:|
+| gradient | 2,866 | 1,570 | 14,313 | 511 | **511 ✓** |
+| photo-ish | 185,169 | 118,816 | 119,596 | 124,722 | **124,722 ✓** |
+| flat-shapes | 1,898 | 548 | 401 | 780 | **780 ✓** |
+| noise | 687,631 | 589,904 | 629,236 | 661,053 | **661,053 ✓** |
+| cathedral mandala | 164,510 | 93,928 | 117,764 | 101,360 | **101,360 ✓** |
+| cathedral mirror | 124,793 | 71,692 | 91,341 | 79,810 | **79,810 ✓** |
+| alpha-logo | 584,990 | 826 FAIL | 545,344 | 574,573 | **574,573 ✓** |
+| alpha-gradient | 2,868 | 578 FAIL | 14,308 | 509 | **509 ✓** |
+| alpha-photo | 334,105 | 111,202 FAIL | 156,445 | 250,315 | **246,287 ✓** |
+| alpha-cathedral | 177,476 | 106,568 FAIL | 122,069 | 129,461 | **129,461 ✓** |
+
+Honest read:
+- **The frontier is not where we assumed.** Real cjxl lossless LOSES to
+  WebP lossless and to HoloPress on every cathedral preview (mirror:
+  cjxl 91,341 vs WebP 71,692 vs ours 79,810) and is 28x worse than us on
+  gradient (14,313 vs 511). JXL modular mode is tuned for photos, not
+  shader/flat content. It wins flat-shapes (401) and alpha-photo
+  (156,445 vs our 246,287) and alpha-logo exact (545,344).
+  WebP lossless remains the bar on this content, 4–12% ahead on previews.
+- **v4 spatial modes**: Mode D added (16x16 tiles, 8 directional
+  predictors chosen by cost, gradient contexts x prev-error bucket).
+  It wins alpha-photo (250,315 -> 246,287) and is mode-selected, so v4
+  is never worse than v3. Integrating spatial modes / error-bucket
+  contexts into the token literal path measured WORSE on cathedral
+  (mirror 79,810 -> 81,407 spatial, 80,208 err-ctx) — context dilution
+  + mode overhead; reverted, numbers logged here.
+- Remaining WebP edge on shader content is entropy coding efficiency
+  (ANS + symbol clustering) and match coding refinement, not predictors.
+## v5 — rANS entropy coding + symbol clustering (2026-12-29)
+
+`holopress5.c` (C; `gcc -O3 -o holopress5 holopress5.c -l:libzstd.so.1 -lm`):
+two new modes, mode-selected against all v4 modes (A token-arith, B
+residual-zstd, C plane-arith, D spatial), so v5 is never worse than v4.
+- **Mode E**: rANS (12-bit freq precision) over the exact v4 token stream
+  (match/cache/literal events unchanged). Residual contexts are
+  4ch x 729 gradient contexts x 4 prev-error/cross-channel buckets
+  (11,664 contexts), clustered into K shared histograms by cross-entropy
+  assignment (K swept 4/8/16/32/64, smallest total incl. overhead wins;
+  K=8 chosen on cathedral). Symbols are hybrid-integer tokens
+  (split=2: token + raw extra bits). Token type / match length / distance
+  class+slot / cache index (1024-symbol histogram) get their own ANS
+  histograms. Histogram tables + context assignment ship as a
+  zstd-compressed blob (~0.9KB on mirror nave).
+- **Mode F**: same ANS/clustering, plane-order residuals (no LZ/cache).
+Bench `bench5.py`, data `results-v5.json`. Bytes; PASS = bit-identical RGBA.
+cjxl e9 via real tools/cjxl binary (not ffmpeg).
+
+| image | PNG | WebP | cjxl e9 | holopress4 | **holopress5** | v5 ANS-token | v5 ANS-plane |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| gradient | 2,866 | 1,570 | 14,313 | 511 | **511 ✓** (B) | 69,121 | 69,301 |
+| photo-ish | 185,169 | 118,816 | 119,596 | 124,722 | **124,722 ✓** (C) | 155,830 | 126,617 |
+| flat-shapes | 1,898 | 548 | 401 | 780 | **664 ✓** (F) | 1,572 | 664 |
+| noise | 687,631 | 589,904 | 629,236 | 661,053 | **649,285 ✓** (F) | 649,324 | 649,285 |
+| cathedral mandala | 164,510 | 93,928 | 117,764 | 101,360 | **96,891 ✓** (E) | 96,891 | 152,342 |
+| cathedral coffer | 152,238 | 82,374 | 113,588 | 88,921 | **84,914 ✓** (E) | 84,914 | 138,289 |
+| cathedral crypt | 125,471 | 78,254 | 94,745 | 82,415 | **80,865 ✓** (E) | 80,865 | 122,344 |
+| cathedral curved | 124,892 | 74,638 | 89,353 | 83,772 | **81,012 ✓** (E) | 81,012 | 117,966 |
+| cathedral helix | 123,998 | 73,694 | 78,469 | 76,435 | **74,154 ✓** (E) | 74,154 | 119,140 |
+| cathedral mirror | 124,793 | 71,692 | 91,341 | 79,810 | **77,494 ✓** (E) | 77,494 | 117,734 |
+| alpha-logo | 584,990 | 826 FAIL | 545,344 | 574,573 | **563,108 ✓** (E) | 563,108 | 566,290 |
+| alpha-gradient | 2,868 | 578 FAIL | 14,308 | 509 | **509 ✓** (B) | 69,191 | 69,362 |
+| alpha-photo | 334,105 | 111,202 FAIL | 156,445 | 246,287 | **240,360 ✓** (E) | 240,360 | 261,226 |
+| alpha-cathedral | 177,476 | 106,568 FAIL | 122,069 | 129,461 | **122,342 ✓** (E) | 122,342 | 164,363 |
+
+Honest read:
+- **ANS + clustering is the win v4 predicted.** Cathedral gap to WebP
+  lossless narrowed from 4-12% to **0.6-8.5%** (helix 74,154 vs WebP
+  73,694; mandala/coffer/crypt ~3.2%; mirror/curved ~8%). Mode E wins
+  every cathedral + alpha image; alpha-cathedral 122,342 now essentially
+  ties cjxl e9 (122,069) and beats v4 by 7,119. Noise and flat-shapes
+  improve via Mode F. Encode ~0.6s/cathedral preview (all modes + K
+  sweep), decode ~0.02s.
+- **Where the gain actually came from** (ablations on mirror): cache
+  index as ANS symbol instead of adaptive-binary substream
+  (79,878 -> 78,284) and finer contexts made cheap by clustering
+  (ctx4 buckets: 78,284 -> 77,494). Pure ANS-vs-arithmetic on identical
+  modeling was a wash — the modeling is the lever, ANS is what makes
+  many-context modeling affordable. Hybrid split 1 and 3 measured worse
+  than split 2 (mirror E 77,666 / 77,607 vs 77,494); ctx4 off measured
+  worse everywhere on cathedral. K>8 measured worse (histogram overhead
+  beats finer clusters at this image size).
+- **Photo-ish unchanged** (Mode C 124,722; ANS plane 126,617 still
+  behind adaptive arithmetic there — static clustered histograms lose
+  to per-context adaptation on noisy photo content). Gradient unchanged
+  (Mode B dictionary, 511, still beats WebP 1,570 and cjxl 14,313).
+- **Never worse than v4 on any image**, by mode selection. Alpha exact
+  PASS everywhere; visual FAILs exact hash by design; WebP still FAILs
+  every alpha hash; cjxl e9 PASSes everything including junk RGB.
+- Bug caught by the engine during development: histogram alphabet stored
+  as u8 truncated the 1024-symbol cache alphabet to 0, desyncing decode
+  on cathedral content (photo passed). Fixed to u16; all rows above are
+  post-fix hash-verified.
+- Remaining WebP edge (~3-8% cathedral, 5% photo): match/literal cost
+  model was tuned for arithmetic coding, not ANS symbol costs; WebP also
+  has per-tile entropy groups and transform/palette modes. Next rungs:
+  ANS-aware token cost model, palette/transform modes for flat content
+  (cjxl 401 / WebP 548 vs our 664), cross-channel contexts for plane
+  mode (photo).
+
+## Real video benches (2026-12-29) — Joshua's alpha clip + 4K phone footage
+
+Synthetic-frame video numbers above do NOT survive real content. Measured:
+
+### Alpha VJ clip: ProRes 4444, yuva444p12le, 1920x1080, 24fps, 250f, 10.42s, 178,552,139 B source
+Reference = decoded RGBA8 (raw 2,073,600,000 B). Alpha: 82.0% fully transparent,
+14.1% fully opaque, hidden nonzero RGB under alpha=0 in all 250 frames.
+Per-frame SHA-256 verify incl. alpha. Bench `bench_alpha_video.py`,
+data `results-alpha-video.json`. (Ours at zstd-9; zstd-19 impractical at 1080p
+in the Python harness. Motion16 scoped to 48f, labeled.)
+
+| codec | bytes | frames | verdict |
+|---|---:|---:|---|
+| holopress-delta-zstd9 | 253,852,544 | 250 | PASS |
+| holopress-delta-zstd9 | 47,454,218 | 48 | PASS |
+| holopress-motion16-zstd9 | 41,038,957 | 48 | PASS |
+| **FFV1 RGBA (bgra)** | **79,409,634** | 250 | **PASS** |
+| x264 lossless RGB | 87,128,370 | 250 | RGB PASS, alpha DROPPED |
+| FFV1 native yuva444p12le | 193,607,172 | 250 | PASS |
+
+### 4K phone footage: HEVC Main10, yuv420p10le BT2020 HLG, 3840x2160, ~60fps, 1082f, 18.04s, 117,253,730 B source, no alpha
+Reference = decoded RGB24, first 240f (raw 5,971,968,000 B). Ours at zstd-3
+(zstd-9 measured >11s/frame at 4K in harness), scoped frames labeled.
+Bench `bench_footage_video.py`, data `results-footage-video.json`.
+
+| codec | bytes | frames | verdict |
+|---|---:|---:|---|
+| holopress-delta-zstd3 | 1,582,838,274 (raw60 1,492,992,000 — EXPANDS) | 60 | PASS |
+| holopress-motion16-zstd3 | 317,245,858 (raw12 298,598,400 — EXPANDS) | 12 | PASS |
+| **FFV1 RGB (bgr0)** | **2,569,775,195** | 240 | **PASS** |
+| x264 lossless RGB | 4,172,220,682 | 240 | PASS |
+
+Honest read:
+- **Our video codec loses on real content, badly.** Inter-frame delta +
+  zigzag + zstd has no intra prediction; hidden RGB junk under transparency
+  (alpha clip) and sensor grain (phone footage) are incompressible residual
+  noise, and 16-bit zigzag doubles it — phone delta/motion literally expand
+  the raw. FFV1's intra prediction + context range coding wins the alpha clip
+  3.2x over our delta (79.4MB vs 253.9MB) and beats even the ProRes source
+  (178.5MB, itself only visually lossless) by 2.25x at RGBA8.
+- FFV1 native 12-bit (193.6MB) is bigger than the ProRes 4444 source because
+  ProRes is lossy; mathematically lossless 12-bit costs more. At 8-bit RGBA
+  (the VJ pipeline format) FFV1 is the clear archival winner here.
+- x264-lossless: no alpha ever; on 4K grain it loses to FFV1 by 62%.
+- The synthetic 5x win was content selection, exactly as warned. A real
+  HoloPress video codec needs the image codec's intra machinery (MED/context/
+  ANS, v5) as keyframes + inter prediction on residuals, alpha-aware
+  (visual vs exact hidden-RGB modes), and stored fallback. Until then:
+  images near-best, video not competitive — FFV1 is the standard to beat.
+
+## v6 (2026-12-29): DP optimal parse + tile predictors + context tree + symmetry tokens + palette
+
+Mode G: DP optimal token parse (match / hash-cache / literal / MTF /
+symmetry-residual runs) with true rANS costs iterated to convergence,
+variant sweep over color transform (YCoCg-R / subtract-green / identity) x
+predictor x MTF size x cache bits x 32x32 tile predictors (14 predictors
+chosen per tile) x MA-style learned context tree (greedy entropy splits over
+channel/gradient-quantizer/err-bucket/gradient-bucket/predictor/alpha
+properties, tree serialized in file and counted). Palette mode for
+<=256-color images. Per-image linear predictor adapter (least-squares,
+int8 weights, 32 B counted) fitted and offered to tile/variant choice —
+measured: never chosen on cathedral/photo, no gain. Mode-selected against
+all v5 modes, never worse than v5. Alpha exact; `--visual` zeroes hidden
+RGB and FAILs exact hash by design. Encode is slow (~20-40 s per cathedral
+preview, full variant sweep); decode ~0.02 s. Bench `bench6.py`,
+data `results-v6.json` (pre-symmetry/adapter build; final sizes below
+re-measured with the shipped binary, all hash PASS).
+
+| image | WebP lossless | cjxl e9 | holopress5 | **holopress6** | vs WebP |
+|---|---:|---:|---:|---:|---:|
+| gradient | 1,570 | 14,313 | 511 | **511** | -67% |
+| photo-ish | 118,816 | 119,596 | 124,722 | **120,391** | +1.3% |
+| flat-shapes | 548 | 401 | 664 | **444** (palette) | -19% |
+| noise | 589,904 | 629,236 | 649,285 | **623,306** | +5.7% |
+| cathedral-deco-mandala | 93,928 | 117,764 | 96,891 | **84,073** | **-10.5%** |
+| cathedral-nave-coffer | 82,374 | 113,588 | 84,914 | **75,659** | -8.2% |
+| cathedral-nave-crypt | 78,254 | 94,745 | 80,865 | **69,373** | **-11.4%** |
+| cathedral-nave-curved | 74,638 | 89,353 | 81,012 | **69,462** | -6.9% |
+| cathedral-nave-helix | 73,694 | 78,469 | 74,154 | **64,182** | **-12.9%** |
+| cathedral-nave-mirror | 71,692 | 91,341 | 77,494 | **65,680** | -8.4% |
+| alpha-logo | 826 FAIL | 545,344 | 563,108 | **526,385** | beats cjxl -3.5% |
+| alpha-gradient | 578 FAIL | 14,308 | 509 | **509** | beats cjxl |
+| alpha-photo | 111,202 FAIL | 156,445 | 240,360 | **213,392** | loses cjxl +36% |
+| alpha-cathedral | 106,568 FAIL | 122,069 | 122,342 | **108,169** | beats cjxl -11.4% |
+
+Cathedral set mean **-9.7% vs WebP lossless**; three of six past -10%.
+Photo-ish is at its entropy floor: iid noise sigma6 alone is ~4.63 bits/px
+x 196,608 px ~ 113.8 KB before the smooth component; WebP 118,816 is
+already within ~4% of that floor, so -10% there is information-theoretically
+unreachable. Alpha-photo (noise + soft alpha) is the weak spot vs cjxl.
+WebP FAILs every alpha hash (rewrites RGB under transparency).
+
+Measured worse, reverted/env-only: copy-predict token (shared or separate
+histograms), entropy bands 2/4, 8 err buckets, per-channel tile predictors,
+tile size 8/16/64 (32 best), chain 1024, K>64 clustering, tile re-choice
+with real costs, gradient-extrapolation tile predictors, symmetry
+fold-delta image transform (destroys spatial structure; symmetry as DP
+token kept, small gain), linear adapter (never chosen).
+
+### v6 video prototype (keyframe + delta-frame G residuals, fast single-variant)
+Bench `bench_video6.py`. Alpha clip 1920x1080 24f: ours **19,816,069 PASS**
+vs FFV1 bgra **7,587,499 PASS** — loses 2.6x. Footage 3840x2160: intra
+frame 22.3 MB, delta ~22.8 MB/frame vs FFV1 8.96 MB/frame avg (8f
+71,643,545). Delta-as-image coding has no motion compensation and hidden
+RGB junk / sensor grain dominate; FFV1 remains the video standard to beat.
+Real inter coding (motion-compensated residuals with intra contexts) is
+the next video step, not delta frames.
+
+## v7 video — motion-compensated residuals (2026-12-29)
+
+Creator: **Joshua Garrett Watts / Holowatts**. Design calls that are his:
+exact-vs-visual alpha honesty (visual tier drops invisible RGB under
+transparency for cheap delivery; exact tier is the hard differentiator),
+never-expand, and honest batch copy ("keep your original" when we can't
+beat your file). Credit lives in docs/manifests, not per-file bytes.
+
+`holopress7.c` (C; `gcc -O3 -march=native -o holopress7 holopress7.c -lm`):
+keyframe MED+contexts; inter 32x32 blocks splitting to 4x4, modes
+SKIP/COPY(MV exact)/MC(MV+residual)/INTRA, diamond motion search with
+neighbor+global MV predictors, residuals in YCoCg-R+A, adaptive binary
+arithmetic, contexts = channel x pred-gradient(8) x neighbor-residual(4)
+x alpha-class(3, alpha coded first — cross-channel context). Alpha exact
+default; `--visual` zeroes RGB under alpha=0. `HP_GOP=N` keyframe interval
+for seek/edit tiers. Defaults MINB=4 TOPB=32. Hash-verified per frame.
+
+### Alpha VJ clip (ProRes 4444 src, 1920x1080, RGBA8 reference)
+| codec | bytes | frames | verdict |
+|---|---:|---:|---|
+| holopress7 exact | 7,731,946 | 24 | PASS |
+| FFV1 bgra | 7,587,499 | 24 | PASS |
+| holopress7 exact | 82,045,284 | 250 (full) | PASS (SHA-256 match) |
+| holopress7 visual | 81,667,114 | 250 (full) | PASS vs visual ref |
+| **FFV1 bgra** | **79,409,634** | 250 | **PASS** |
+| v6 delta prototype | 19,816,069 | 24 | PASS (2.6x behind FFV1) |
+
+From 2.6x behind FFV1 to **+1.9% (24f) / +3.3% (full)**. Visual tier only
+0.5% smaller than exact on this clip: hidden RGB under transparency is
+mostly static/predictable, so exact costs little here — exact is cheap
+insurance on real VJ content, unlike synthetic junk-under-alpha.
+Encode ~12.5s/24f uncontended (~0.5s/frame 1080p), decode ~2.8s/24f
+(~8.6 fps single-thread; edit tier needs faster decode / GOP).
+GOP=12 costs +0.45% (7,766,603 vs 7,731,946, 24f) for seekability.
+Measured worse, reverted/off: JPEG-LS bias correction (7,997,702),
+neighbor-residual prediction (8,046,673). Alpha-class contexts: -1.6%.
+32-top blocks and 4x4 split each helped.
+
+### 4K phone footage (3840x2160, 8f, RGBA ref; source HEVC lossy)
+| codec | bytes | verdict |
+|---|---:|---|
+| holopress7 exact | 136,509,176 | PASS |
+| **FFV1 (bgr24)** | **71,643,545** | **PASS** |
+Grain still beats us 1.9x: FFV1 intra contexts >> our residual contexts
+on sensor noise. Alpha/VJ content is near-parity; camera grain is not.
+
+## Real frames bench (2026-12-29) — hp6 fast tier vs WebP vs cjxl e9
+Bench `bench_real.py`, data `results-real.json`. Hash-verified; decode =
+min of 3. Encode times contended (parallel benches), decode comparable.
+hp6 default (full sweep) alpha-1 exact: 262,936 B, enc 521s, dec 0.579s —
+default sweep is impractical at 1080p; fast tier is the edit-tier path.
+
+Alpha frames 1920x1080 RGBA (~82% transparent), bytes:
+| frame | hp6 fast exact | hp6 fast visual | WebP lossless | cjxl e9 exact |
+|---|---:|---:|---:|---:|
+| alpha-1 | 279,326 PASS | 279,315 | 289,110 FAIL exact | **230,995 PASS** |
+| alpha-2 | 260,090 PASS | 260,081 | 284,378 FAIL exact | **215,648 PASS** |
+| alpha-3 | 344,051 PASS | 344,035 | 389,734 FAIL exact | **289,370 PASS** |
+| alpha-4 | 286,228 PASS | 286,216 | 297,974 FAIL exact | **238,396 PASS** |
+Decode: hp6 ~0.25-0.30s, WebP ~0.28-0.30s, cjxl ~0.64-0.71s.
+**cjxl wins exact on real alpha frames by ~17%** (opposite of cathedral
+previews, where we beat it). We beat WebP size and WebP FAILs exact on
+every alpha frame (also FAILs visual-ref: its hidden-RGB rewrite is not
+zeroing). Visual tier saves ~0% here — hidden RGB is predictable.
+
+Footage frames 2160x3840 portrait RGB (exact vs extracted 8-bit frame;
+source HEVC lossy), bytes:
+| frame | hp6 fast exact | WebP lossless | cjxl e9 |
+|---|---:|---:|---:|
+| footage-1 | 9,982,826 PASS | 10,391,150 PASS | **8,907,548 PASS** |
+| footage-2 | (OOM under contention; visual 5,139,767 PASS exact) | 5,364,396 PASS | **4,164,041 PASS** |
+| footage-3 | 5,140,134 PASS | 5,354,850 PASS | **4,179,538 PASS** |
+| footage-4 | 5,192,230 PASS | 5,431,350 PASS | **4,194,614 PASS** |
+We beat WebP lossless ~4% on real footage frames; cjxl e9 beats us ~19%.
+Decode 8.3MP: hp6 1.6s (footage-1 11.6s outlier under contention),
+WebP 0.9-3.1s, cjxl 2.8-4.6s. Encode hp6 fast 79-190s contended vs
+WebP 13-20s, cjxl 35-69s. Decode speed/seekability/edit tiers matter
+alongside ratio (Joshua's dissemination vision): fast tier + GOP +
+faster decoder are product requirements, not afterthoughts.
+
+## Never-expand store fallback (2026-12-29)
+hp6 output bound, hash-verified: **<= RGBA raw + 9** always; **<= RGB
+raw + 10** when alpha is constant (new stored-RGB submode). Noise row
+explained: RGB uniform noise entropy floor = 589,824 B; WebP 589,904
+(raw+80); hp6 was 623,105 (+33,281: YCoCg transform expands noise —
+Co/Cg entropy >8 bits/ch — plus coded alpha plane). Now stored-RGB:
+589,834 PASS. Random RGBA noise: 786,441 = raw+9 PASS.
+Joshua's pushback stands: raw-in-our-container is less accessible than
+PNG today — fallback is a safety floor, not a selling point. HoloAlley
+rule: if we can't beat the user's existing file, say "keep your
+original" and don't convert (batch copies it unchanged).
+
+## v8 video — FFV1 BEATEN on alpha clip (2026-12-29)
+Joshua's headline target: "we have to beat ffv1". Three parallel attacks
+(work-vid entropy, work-img motion/RD, work-speed transform), winners
+integrated into `holopress8.c` (HPV8 header; entropy defaults + subtract-
+green transform + Paeth intra, all header-signaled, env-overridable).
+
+24f alpha clip (FFV1 7,587,499):
+- entropy/contexts alone: 6,882,776 (-9.3% vs FFV1). Biggest lever: sign
+  context from neighbor residual signs (-340,641), then adaptation rate
+  1/16 (-105,430), remainder bit-position contexts (-68,701),
+  alpha-neighbor ctx (-45,965), INTRA/MC context split (-40,215),
+  prob persistence across frames (-22,827), finer buckets in combo.
+- motion/RD alone: 7,384,891 (-2.7% vs FFV1; rect splits biggest lever,
+  encode 9m33s/24f — NOT merged yet, headroom remains).
+- transform alone: subtract-green 7,333,824; Paeth intra 7,403,401.
+- **integrated v8: 6,456,114 PASS (-14.9% vs FFV1)**. Ablations on top of
+  entropy: SG -340,929, Paeth -90,796. Visual 6,413,771; GOP=12
+  6,499,974 (+0.68% seekability). Encode ~21s/24f 1080p.
+
+**Full 250f alpha clip exact: 67,422,190 bytes, cmp + SHA-256 PASS**
+(56c5b7a0... both). FFV1 bar 79,409,634 (re-measured this session:
+79,750,427, hash PASS). **HoloPress beats FFV1 by ~15% on Joshua's
+alpha VJ clip, exact alpha included.** Encode 3m47s, decode 40s
+(~6.3 fps single-thread — decode speed still the edit-tier gap).
+
+4K grain footage 8f: v8 89,270,515 PASS vs FFV1 71,643,545 — behind
+1.25x (was 1.9x in v7). Grain remains FFV1's home turf; alpha/VJ is ours.
+Next headroom: merge motion/RD wins (rect splits, half-pel, min-2) into
+v8 contexts; faster decoder; image-side cjxl real-frame gap unchanged
+this round (priority was FFV1).
+
+## Test environment + cross-test + v9 + cjxl-gap round (2026-12-30)
+Creator: Joshua Garrett Watts / Holowatts. Exact-vs-visual honesty,
+never-expand, honest batch copy are his design calls.
+
+### hpbench.py — one-command environment
+`python3 hpbench.py` = synthetic14 + real8 + alpha 24f + footage 8f;
+--quick/--images/--video/--real/--full/--resume/--only. Hash-verified
+(SHA-256 exact RGBA, visual vs visual ref), table + results-cross.json,
+versions + binary hashes recorded, cathedral six pinned, seeds fixed.
+Corpus expanded: corpus/ 11 extra extracted frames (manifest.json).
+Docs: BENCH.md. 16-bit trap caught: real-frames PNGs are 16-bit;
+cjxl must be fed 8-bit PNG from RGBA8 reference or it inflates ~5x.
+
+Cross-test headline (default run, % vs best exact-passing competitor):
+gradient WIN -67.5% (511 vs WebP 1,570); shader/cathedral WIN -9.7%
+total (428,429 vs WebP 474,580); noise tie (589,834 vs 589,904);
+photo lose +1.3% (120,391 vs WebP 118,816); flat lose +10.7% vs cjxl;
+alpha-synthetic lose +1.2% total (wins 3/4, alpha-photo +36.4%);
+alpha-vj images lose +20.0% vs cjxl (WebP FAILs exact+visual all 4);
+grain images lose +18.7% vs cjxl, beat WebP -4.1%; alpha video 24f
+WIN -14.9% vs FFV1; grain video 8f measured WIN -6.2% (see below).
+All HoloPress exact rows PASS.
+
+⚠ Footage discrepancy UNRESOLVED: hpbench measured hp8 footage 8f
+67,170,109 PASS twice byte-identical (FFV1 71,639,232), vs v8 section
+89,270,515. Orientation ruled out 2026-12-30: 2f portrait 16,988,633
+vs landscape 17,046,742, decode SHA PASS. Same binary sha in hpbench
+JSON; alpha clip reproduced exactly. hpbench is canonical harness
+going forward; treat 89.27M as suspect (pre-integration/different env).
+
+### v9 — motion/RD merged (work-merge/holopress9.c)
+HP9_MOTION=1 (header-signaled; default-off byte-identical to v8
+verified): DP partition quad+rect splits, half-pel, min-2, merge MV,
+RD retuned for v8 entropy. 24f alpha exact 6,303,087 PASS (-2.37% vs
+v8, -16.9% vs FFV1). Full 250f exact 66,285,868 cmp+SHA PASS
+(-1.69% vs v8 67,422,190; -16.5% vs FFV1 79,409,634; encoded 5x50f
+segments GOP50, single-stream slightly smaller). Decoder +20%:
+6.6->7.9 fps 1080p (format-neutral opts, decodes v8 streams).
+Bug fixed: top-right sign ctx reading uncoded pixel desynced seek/
+segment concat; memset RES=0 per keyframe — port to holopress8.c.
+4K grain 2f: motion +813 B worse, encode 20x slower — grain gains
+nothing from motion/RD. Encode speed remains edit-tier gap.
+
+### cjxl real-frame gap shrunk ~4x (work-cjxl/, Mode D+)
+Bug found: fast-tier tilepred argmin p<15 scored only 0-13, unscored
+predictor 14 always won -> G was broken in fast tier; fix format-
+neutral, land regardless. Mode D+ levers: subtract-green, adapt 1/16,
+alpha-bucket+pattern ctx, fine gradient quantizer, N-err/mode ctx,
+mode-continuity. Exact PASS: alpha-1 242,074 (cjxl 230,995, gap
++20.9%->+4.8%; beats 521s default sweep 262,936 at ~2s encode),
+alpha-3 306,201 (cjxl 289,370, +5.8%), footage-3 4,483,503 (cjxl
+4,179,538, +7.3%). Configs content-dependent: trial-encode both D+
+configs, mode-select, never worse. Not yet merged into holopress6.c.

@@ -1,0 +1,145 @@
+{
+ "creator": "Joshua Garrett Watts / Holowatts",
+ "updated": "2026-12-30",
+ "bench_finished": "2026-12-30T05:09:49",
+ "image_classes": [
+  {
+   "id": "gradient",
+   "label": "Smooth gradients",
+   "items": 1,
+   "holopress": 511,
+   "best_competitor": 1570,
+   "webp": 1570,
+   "webp_exact_fail": false,
+   "cjxl": 14313,
+   "floor": 511,
+   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
+  },
+  {
+   "id": "shader/cathedral",
+   "label": "Shader / cathedral art (Joshua's content)",
+   "items": 6,
+   "holopress": 428429,
+   "best_competitor": 474580,
+   "webp": 474580,
+   "webp_exact_fail": false,
+   "cjxl": 585260,
+   "floor": 428429,
+   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
+  },
+  {
+   "id": "noise",
+   "label": "Pure noise (worst case)",
+   "items": 1,
+   "holopress": 589834,
+   "best_competitor": 589904,
+   "webp": 589904,
+   "webp_exact_fail": false,
+   "cjxl": 629236,
+   "floor": 589824,
+   "floor_note": "model floor: raw bytes; noise has no structure to remove"
+  },
+  {
+   "id": "alpha-synthetic",
+   "label": "Alpha images (synthetic)",
+   "items": 4,
+   "holopress": 848455,
+   "best_competitor": 826726,
+   "webp": null,
+   "webp_exact_fail": true,
+   "cjxl": 838166,
+   "floor": 826726,
+   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
+  },
+  {
+   "id": "photo",
+   "label": "Photo-like images",
+   "items": 1,
+   "holopress": 120391,
+   "best_competitor": 118816,
+   "webp": 118816,
+   "webp_exact_fail": false,
+   "cjxl": 119596,
+   "floor": 113800,
+   "floor_note": "model floor: iid noise sigma6 alone is ~113.8 KB"
+  },
+  {
+   "id": "flat",
+   "label": "Flat shapes / graphics",
+   "items": 1,
+   "holopress": 444,
+   "best_competitor": 401,
+   "webp": 548,
+   "webp_exact_fail": false,
+   "cjxl": 401,
+   "floor": 401,
+   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
+  },
+  {
+   "id": "grain-camera",
+   "label": "4K grain footage frames",
+   "items": 4,
+   "holopress": 25454957,
+   "best_competitor": 21445741,
+   "webp": 26541746,
+   "webp_exact_fail": false,
+   "cjxl": 21445741,
+   "floor": 21445741,
+   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
+  },
+  {
+   "id": "alpha-vj",
+   "label": "Alpha VJ frames (real, exact)",
+   "items": 4,
+   "holopress": 1169695,
+   "best_competitor": 974409,
+   "webp": null,
+   "webp_exact_fail": true,
+   "cjxl": 974409,
+   "floor": 974409,
+   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
+  }
+ ],
+ "video": [
+  {
+   "id": "alpha-video",
+   "label": "Alpha VJ video, full clip 250 frames exact",
+   "holopress": 66285868,
+   "best_competitor": 79409634,
+   "competitor_name": "FFV1",
+   "floor": 66285868,
+   "floor_note": "floor estimate = best measured (HoloPress v9, hash PASS); true floor lower"
+  },
+  {
+   "id": "grain-video",
+   "label": "4K grain video, 8 frames (re-measuring: two runs disagree)",
+   "holopress": 67170109,
+   "best_competitor": 71639232,
+   "competitor_name": "FFV1",
+   "floor": 67170109,
+   "floor_note": "hpbench run; earlier run measured 89.3 MB \u2014 discrepancy unresolved, treat as provisional"
+  }
+ ],
+ "speed": [
+  {
+   "label": "Video decode, 1080p alpha",
+   "value": "7.9 fps",
+   "note": "single thread; edit tier needs faster"
+  },
+  {
+   "label": "Image decode, 1080p alpha frame",
+   "value": "~0.25-0.30 s",
+   "note": "about WebP speed, faster than cjxl"
+  },
+  {
+   "label": "Image encode, 1080p alpha frame (fast tier)",
+   "value": "~2 s",
+   "note": "full sweep is minutes; fast tier is the practical one"
+  },
+  {
+   "label": "Video encode, 250-frame alpha clip",
+   "value": "~4 min",
+   "note": "archive tier, not realtime"
+  }
+ ]
+}
