@@ -37,16 +37,19 @@
   .mainbar .note{font-size:.92rem}
   .note{color:var(--mut);font-size:.88rem}
   .journey{margin:26px 0 8px}
-  .jtrack{position:relative;height:46px;background:#23232b;border-radius:10px;margin:26px 0 30px}
-  .junknown{position:absolute;top:0;bottom:0;left:0;border-radius:10px 0 0 10px;
-    background:repeating-linear-gradient(45deg,#3a3a44 0 8px,#26262e 8px 16px)}
-  .jfill{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#b97f04,var(--gold));opacity:.9}
-  .jmark{position:absolute;top:-6px;bottom:-6px;width:3px;background:#e8e8e8}
-  .jmark.hp{background:var(--gold);width:4px}
-  .jlab{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:.82rem;color:var(--mut)}
-  .jlab b{color:var(--txt)}
-  .jlab.top{bottom:52px}.jlab.bot{top:52px}
-  .junknown-lab{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:.8rem;color:#cfc7ae;max-width:60%}
+  .journey h3{margin:22px 0 4px;font-size:1.05rem}
+  .jstep{margin:10px 0}
+  .jstep .lab{align-items:baseline}
+  .jstep .lab .who{color:var(--mut)}
+  .jstep .lab .who b{color:var(--txt)}
+  .jstep .size{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .jbar{height:18px;background:#23232b;border-radius:5px;margin-top:4px;overflow:hidden}
+  .jbar>div{height:100%;border-radius:5px;min-width:6px}
+  .jbar .raw{background:#4a4a55}
+  .jbar .compb{background:#e8e8e8}
+  .jbar .hpb{background:linear-gradient(90deg,#b97f04,var(--gold))}
+  .jbar .unk{background:repeating-linear-gradient(45deg,#3a3a44 0 8px,#26262e 8px 16px);width:22%}
+  .jarrow{color:var(--mut);font-size:.85rem;margin:2px 0 2px 2px}
   code{background:#23232b;padding:1px 6px;border-radius:5px}
   pre{background:#101014;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto}
   a{color:var(--gold)} ul{padding-left:1.2em} .stamp{color:var(--mut);font-size:.85rem}
@@ -65,14 +68,14 @@
   <div class="mainbars" id="mainbars"><p class="note">Loading progress…</p></div>
 
   <div class="journey card">
-    <p style="margin-top:0"><b>Where we are, where we're going.</b> Smaller is to the left.
-    The hatched zone is the honest part: the true smallest size (the entropy floor) is
-    somewhere in there, and nobody knows exactly where. Every improvement moves our gold
-    marker left and shrinks what's left to find.</p>
+    <p style="margin-top:0"><b>Where we are, where we're going.</b> Each step down is a
+    smaller file. The last step is the honest part: the true smallest size (the entropy
+    floor) is somewhere below where we are now, and nobody knows exactly where.
+    Every improvement shrinks our gold bar toward it.</p>
     <div id="journey"></div>
-    <p class="note" style="margin-bottom:0">Markers are placed on a log scale (each step left is a
-    multiple smaller, not a fixed amount) using measured sizes. The width of the hatched
-    unknown zone is illustrative — that's the point: it's unknown.</p>
+    <p class="note" style="margin-bottom:0">Bar lengths are squeezed so the huge raw size
+    and the tiny compressed sizes fit on one screen — the numbers are the real measured
+    sizes. The hatched bar's length is a guess on purpose: the floor is unknown.</p>
   </div>
 
   <div class="goals">
@@ -191,23 +194,27 @@ function mainBar(title, rows, sub){
   </div>`;
 }
 function journeyBar(j){
-  const best = Math.min(j.holopress, j.competitor);
-  const lo = Math.log(best * 0.5), hi = Math.log(j.raw);
-  const pos = v => ((Math.log(v) - lo) / (hi - lo) * 100).toFixed(2);
   const mb = v => v >= 1e9 ? (v/1e9).toFixed(2)+' GB' : v >= 1e6 ? (v/1e6).toFixed(1)+' MB' : fmt(v)+' B';
-  return `<div style="margin:34px 0 8px">
-    <b>${j.label}</b>
-    <div class="jtrack">
-      <div class="junknown" style="width:${pos(best)}%"></div>
-      <div class="junknown-lab">true floor is somewhere in here — nobody knows exactly</div>
-      <div class="jfill" style="left:${pos(best)}%;width:${pos(j.holopress)-pos(best)}%"></div>
-      <div class="jmark hp" style="left:${pos(j.holopress)}%"></div>
-      <div class="jmark" style="left:${pos(j.competitor)}%"></div>
-      <span class="jlab top" style="left:${pos(j.holopress)}%"><b>HoloPress now</b> ${mb(j.holopress)}</span>
-      <span class="jlab bot" style="left:${pos(j.competitor)}%">best competitor (${j.competitor_name}) ${mb(j.competitor)}</span>
-      <span class="jlab top" style="left:100%;transform:translateX(-100%)">${j.raw_note} ${mb(j.raw)}</span>
-    </div>
-  </div>`;
+  // Squeezed (log) lengths so raw and compressed fit together; labels sit
+  // above their own bar, never on top of it, so nothing overlaps or clips.
+  const lo = Math.log(Math.min(j.holopress, j.competitor) * 0.4), hi = Math.log(j.raw);
+  const w = v => Math.max(4, (Math.log(v) - lo) / (hi - lo) * 100).toFixed(1);
+  const pct = ((j.competitor - j.holopress) / j.competitor * 100);
+  const vs = pct >= 0 ? `${pct.toFixed(1)}% smaller than ${j.competitor_name}`
+                      : `${Math.abs(pct).toFixed(1)}% bigger than ${j.competitor_name} — still chasing`;
+  const step = (who, size, cls, width) => `
+    <div class="jstep">
+      <div class="lab"><span class="who">${who}</span><span class="size">${size}</span></div>
+      <div class="jbar"><div class="${cls}" style="width:${width}%"></div></div>
+    </div>`;
+  return `<h3>${j.label}</h3>` +
+    step(`<b>Raw</b> — ${j.raw_note}, uncompressed`, mb(j.raw), 'raw', 100) +
+    `<div class="jarrow">↓ best competitor squeezes it to</div>` +
+    step(`<b>${j.competitor_name}</b> — best competitor`, mb(j.competitor), 'compb', w(j.competitor)) +
+    `<div class="jarrow">↓ HoloPress squeezes it further (${vs})</div>` +
+    step(`<b>HoloPress now</b>`, mb(j.holopress), 'hpb', w(j.holopress)) +
+    `<div class="jarrow">↓ still to find</div>` +
+    step(`<b>True floor</b> — smallest possible, nobody knows exactly`, 'unknown', 'unk', 22);
 }
 fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(d => {
   document.getElementById('journey').innerHTML = (d.journey||[]).map(journeyBar).join('');
@@ -226,7 +233,7 @@ fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(
   document.getElementById('speed').innerHTML =
     d.speed.map(s => `<p><b>${s.label}:</b> ${s.value} <span class="note">— ${s.note}</span></p>`).join('');
   document.getElementById('stamp').textContent =
-    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 4`;
+    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 5`;
 }).catch(e => {
   document.getElementById('images').innerHTML = '<p class="note">Bench data failed to load — see REPORT.md.</p>';
 });
