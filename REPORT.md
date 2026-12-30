@@ -544,3 +544,161 @@ mode-continuity. Exact PASS: alpha-1 242,074 (cjxl 230,995, gap
 alpha-3 306,201 (cjxl 289,370, +5.8%), footage-3 4,483,503 (cjxl
 4,179,538, +7.3%). Configs content-dependent: trial-encode both D+
 configs, mode-select, never worse. Not yet merged into holopress6.c.
+
+## Rival cross-test round (2026-12-30)
+Philosophy (Joshua): learn and do better — bench rivals, steal ideas
+license-clean, beat them measured. Honest copy-if-can't-compress batch
+stays. All benches hash-verified exact on our corpus vs results-cross.
+
+- **fm4 v0.1.0 (Apache-2.0) BEATS hp6 everywhere**: cathedral6
+  384,803 vs hp6 428,429 (-10.2%); photo 118,266 (beats WebP/cjxl);
+  gradient 460 vs 511; alpha-1 bytes-mode 261,607 (no alpha mode;
+  cjxl 230,995 still wins); footage-3 4,256,137 (cjxl 4,179,538,
+  +1.8%). Claim ~5% vs JXL photos NOT general (vs e9: -1.1% photo,
+  +1.8% footage). Cost: 0.38 MB/s enc/dec, ~240-350MB tables.
+  Steal: bit-level context-mixing max-ratio tier, online OLS predictor
+  blend, 2-D match as soft probability, exact-colour/disagreement ctx,
+  APM/SSE calibration. rivals/fm4/RESULTS.md
+- **ZX-Codec 2.2.2 (closed encoder, EULA 30-day eval used; expires
+  2027-01-28, delete rivals/zx venv/wheel/zxi by then)**: hp6 beats it
+  on size everywhere (cathedral RGB 841,150 vs 428,429; alpha-1
+  436,106 vs 279,326; footage RGB parity 5,127,813). ZX wins speed
+  (decode 16-125x hp6). Steal: named fast/compact presets, tiles,
+  constant-channel elision, decode-into-buffer. rivals/zx/REPORT.md
+- **NBLI/fNBLI v0.4 (GPL-3.0 ideas only, RGB no alpha)**: cathedral
+  708,244 best vs hp6 428,429; gradient catastrophe 31,630 vs 511;
+  footage-3 4,489,990 (-ga) beats hp6-fast, cjxl still wins; photo
+  beats hp6 ~1%. "Beat JXL" false vs e8/e9. Steal: few contexts +
+  rich bias correction, activity quantization, online LS predictor.
+  rivals/nbli/RESULTS.md
+- **Recursor RARE-V5: untestable** — no public code/license, author
+  abandoned; +41% ratio claim = -28.9% bytes vs FFV1 on 1s YUV clip,
+  x264 59.7% smaller than RARE. rivals/recursor/REPORT.md
+- **QLIC 1.5.0 (encoder AGPL, decoder Apache): NOT YET BENCHED** —
+  execution-risk block; needs Joshua explicit go to build/run cloned
+  Rust (rustup install + cargo build in rivals/qlic/). Claims RGB
+  -8.1%, RGBA -15.9% vs JXL e10 on their 5,997-image corpus.
+
+Next targets: fm4 is the size bar on cathedral/photo (context-mixing
+tier + OLS blend); cjxl remains bar on real alpha/footage frames;
+QLIC pending approval.
+
+### QLIC rival bench (2026-12-30, approved by Joshua)
+Built + benched hash-verified exact, workers=1 (rivals/qlic/REPORT.md,
+bench_raw.json). QLIC cathedral x6 442,734 vs hp6 428,429 (hp6 wins);
+photo 118,070 beats WebP/cjxl/hp6; footage-3 4,161,189 edges cjxl;
+gradient 8,752 / flat 901 / alpha-1 289,967 lose badly. Vendor
+−8.1%/−15.9% vs JXL claims do not generalize to our corpus. fm4 remains
+cathedral size bar (384,803). Ideas only (AGPL encoder).
+
+## Rivals + D+ merge + grain + audio + adopt round (2026-12-30)
+Creator: Joshua Garrett Watts / Holowatts. Philosophy (his words):
+learn from everyone, do better; take what's already better where
+license allows. Exact-vs-visual honesty, never-expand, honest batch
+copy are his design calls. Headline: "Lossless media compression,
+pushing towards the limit." Three fronts: images, video, audio.
+
+### Rivals measured on our corpus (hash-verified exact)
+- **fm4 (Apache-2.0)**: cathedral6 384,803 (hp6 428,429, WebP
+  474,580), gradient 460 (hp 511), photo 118,266 (beats WebP),
+  footage-3 4,256,137 (cjxl 4,179,538), alpha-1 bytes-mode 261,607.
+  Slow ~0.3 MB/s. Context-mixing archive tier — ADOPTED (below).
+- **QLIC 1.5.0 (encoder AGPL, ideas only)**: cathedral 442,734
+  (+3.3% vs hp6), photo 118,070 (win), footage-3 4,161,189 (win,
+  -0.44% vs cjxl), gradient 8,752 / flat 901 / alpha +24-25% vs cjxl
+  (weak). Vendor "16% under JXL" claim does not hold on our corpus.
+  Steal: fitted-predictor photo engine, budgeted tournament.
+- **ZX 2.2.2 (closed EULA, eval expires 2027-01-28, delete
+  rivals/zx venv/wheel/zxi then)**: ~2x hp6 size cathedral/alpha,
+  parity footage-3; wins speed 16-125x decode. Steal: named speed
+  tiers, tiles/parallel decode (public spec ideas).
+- **NBLI/fNBLI (GPL-3.0, ideas only)**: cathedral ~722k total,
+  gradient 31-39k — not size-competitive here; photo ~118.8k tie.
+- **Recursor RARE-V5**: no public code, untestable; claim audit in
+  rivals/recursor/REPORT.md (ratio-vs-size framing trap noted).
+
+### Mode D+ merged into holopress6.c
+Trial-encode original D + both D+ configs + all modes, smallest wins,
+never worse by construction; tilepred argmin bug fixed. Fast tier:
+alpha-1 242,074 (+4.8% vs cjxl, was +20.9%), alpha-3 306,201
+(+5.8%), footage-3 4,483,503 (+7.3%); cathedral fast total 448,714
+(beats WebP fast). Default sweep byte-identical (cathedral 428,429).
+Details work-cjxl/MERGE.md.
+
+### fm4 archive tier adopted (work-adopt/)
+License audit: fm4 Apache-2.0 code usable w/ attribution; QLIC
+encoder AGPL / NBLI GPL ideas-only; ZX closed. Vendored fm4 verbatim
++ LICENSE/NOTICE, tournament hpmax.py: cathedral6 384,899;
+**alpha-1 split routing 229,762 beats cjxl 230,995 exact** (needs
+alpha-2/3/4 verification); footage-3 4,256,153. Never-worse by
+construction. Integration: hdr[3]=2 signaling, --archive flag,
+scout gate. Plan work-adopt/PLAN.md.
+
+### Grain footage vs FFV1: discrepancy resolved, -18.6%
+89.27M was wrong-dims encode (portrait stream, landscape header).
+Real hp8 67,170,109 (-6.2% vs FFV1 71,639,232). Bugs fixed: PREV
+stride (W%32!=0), top-right uncoded reads, const-alpha coding.
+hpG grain config (fitted 8-tap predictor, per-channel predictors,
+adapt 1/64, cross-channel ctx): **58,310,474 PASS, -18.6% vs FFV1**;
+GOP1 all-intra 58,864,207 (-17.8%, seekability ~free). hp9 motion
+63,723,548 (-11%, 30min enc — wrong lever). Details work-grain/.
+
+### Audio front opened (work-audio/)
+Prototype hpa (LPC+LMS+context-mixed arithmetic) beats FLAC-12 on
+8/10 files hash PASS: sketch (his WAV, dual-mono) -9.1%,
+footage-aac -0.4% (exact vs decoded PCM, lossy source), pad -18.8%;
+loses syn-sweep +8%. fm4 audio beats hpa everywhere (empirical bar;
+FLAC->fm4 gap 6.5% footage / 11.4% sketch). Indie FLAC successors
+researched (FLQ, PETAL/Junco most credible, claims unverified, not
+run). Third bar justified as gap-to-best-known with caveats, after
+real stereo/24-bit masters + reference WavPack -hx.
+
+### Blindspot roadmap (handled vs queued, evidence only)
+1. Name collision: HoloPress exists (Holograph Press Works EPUB).
+   QUEUED: trademark/domain/package check before dissemination.
+2. Rival sandboxing/license audit: DONE above; ZX deletion
+   scheduled 2027-01-28 expiry.
+3. Decoder safety: PARTIAL (invalid cfg rejected, never-expand);
+   QUEUED fuzzing/corrupt/bomb tests.
+4. Metadata/color: QUEUED ICC/EXIF/16-bit/HDR/premultiply, GPS
+   strip option. (16-bit trap documented in hpbench.)
+5. Format governance: PARTIAL (header signaling, old-decoder
+   rejection verified); QUEUED frozen spec + conformance files.
+6. Corpus fairness/speed/memory/battery: PARTIAL (hpbench,
+   decode times); QUEUED broader corpus, memory/battery metrics.
+7. Batch safety: PARTIAL (hash PASS, copy-if-can't-beat, manifest);
+   QUEUED resume/>4GB/never-delete hardening tests.
+8. Adoption: QUEUED decoder distribution, thumbnails, seek
+   (GOP measured), error resilience.
+
+## Round 2026-12-30b — archive routing v2 beats cjxl on all real frames; hardening; audio parked
+Creator: Joshua Garrett Watts / Holowatts. Joshua: "Keep going", then
+audio waits until after image+video updates (parked, work-audio2/PARKED.md).
+
+### Images (work-img2/RESULTS.md, hash-exact PASS)
+Archive routing v2: alpha plane as fm4 image (width W/3) + level 5 beats
+cjxl e9 exact on all 4 alpha frames (225,852 / 212,337 / 286,915 /
+230,344; total 955,448 vs 974,409, -1.95%). Subtract-green + L5 beats
+cjxl on all 4 grain frames (8,597,127 / 3,976,677 / 3,995,490 /
+4,029,435; total -3.95%). SG is content-dependent (loses alpha, wins
+grain) — tournament, never force. Dead: per-plane bytes, RGBA-as-image,
+bands, bytes-RGBA, hybrid, L5 bytes. Archive decode ~241MB RSS,
+single-thread batch tier; remaining gap is speed, not size.
+Site IMAGES bar 96.6% -> ~97.8% (equal class weight vs best measured);
+VIDEO at best measured (true floor unknown, labeled as such).
+
+### Hardening (work-harden/RESULTS.md, SPEC.md, METADATA.md, conformance/)
+Original decoders crash-prone under fuzz (hp9: 100 crashes/200 iters).
+Hardened copies: hp6 300/300 + hp9 200/200 ASan/UBSan clean, 1778
+truncation/bit-flip variants 0 bad, 10/10 bombs rejected, valid files
+byte-identical (54 hp6 + 14 hp9), format unchanged. Image decode
+alpha-1 Mode G 0.285->0.152s (-47%); video decode neutral. SPEC v1
+frozen draft + 46 conformance vectors (hardened 46/46, orig 36/46).
+Metadata: HPM1 sidecar prototype, GPS stripped by default. Merge of
+hardened sources into holopress6.c/work-merge still pending decision.
+
+### Audio parked (work-audio2/)
+hpaudio2 Hann-windowed LPC: sweep -40.5%, pad -39.2%, 24-bit verified;
+beats FLAC-12 17/19 (18/19 tournament), 167 rows hash-PASS. No headline
+bar: no true-stereo/24-bit master on VM, dirty-mp3 +3.1% vs FLAC-12,
+fm4 audio still ahead. Resume conditions in PARKED.md.

@@ -101,30 +101,31 @@ def main():
     a = by_id["alpha-vj"]
     # alpha-1 archive 229,762 (beats cjxl 230,995); alpha-2/3/4 fast tier
     # Mode D+ 225,122 / 306,201 / 250,940 vs cjxl 215,648 / 289,370 / 238,396.
-    a["holopress"] = 229762 + 225122 + 306201 + 250940
-    a["floor"] = 229762 + 215648 + 289370 + 238396   # per-frame best measured
-    a["floor_note"] = ("per-frame best measured. Alpha-1 archive tier 229,762 B beats "
-                       "cjxl 230,995 B; alpha-2/3/4 fast tier (Mode D+) 225,122 / "
-                       "306,201 / 250,940 B vs cjxl 215,648 / 289,370 / 238,396 B. "
-                       "Archive tier not yet run on alpha-2/3/4; true floor is lower")
+    # Archive routing v2 (work-img2, 2026-12-30): alpha plane as fm4 image
+    # (width W/3) + level 5 beats cjxl e9 exact on all 4 frames.
+    a["holopress"] = 225852 + 212337 + 286915 + 230344
+    a["floor"] = a["holopress"]   # per-frame best measured is now HoloPress
+    a["floor_note"] = ("archive tier routing v2 (alpha plane as image + level 5) beats "
+                       "JPEG XL exact on all 4 frames, total -1.95%. Floor = best "
+                       "measured; true floor is lower")
     g = by_id["grain-camera"]
     # footage-3 archive 4,256,153 (fast 4,483,503) vs cjxl 4,179,538;
     # footage-1/2/4 fast tier re-measured (hash PASS) 9,435,879 / 4,484,628 /
     # 4,542,669 vs cjxl 8,907,548 / 4,164,041 / 4,194,614.
-    g["holopress"] = 9435879 + 4484628 + 4256153 + 4542669
-    g["floor"] = 8907548 + 4164041 + 4179538 + 4194614  # per-frame best = cjxl total
-    g["floor_note"] = ("per-frame best measured (cjxl on all four). Footage-3 archive "
-                       "tier 4,256,153 B (fast tier 4,483,503 B) vs cjxl 4,179,538 B; "
-                       "footage-1/2/4 fast tier (Mode D+) re-measured 9,435,879 / "
-                       "4,484,628 / 4,542,669 B. Archive tier not yet run on "
-                       "footage-1/2/4; true floor is lower")
+    # Archive routing v2: subtract-green + fm4 level 5 beats cjxl e9 exact
+    # on all 4 grain frames (work-img2, hash PASS).
+    g["holopress"] = 8597127 + 3976677 + 3995490 + 4029435
+    g["floor"] = g["holopress"]
+    g["floor_note"] = ("archive tier (subtract-green routing + level 5) beats JPEG XL "
+                       "exact on all 4 frames, total -3.95%. Floor = best measured; "
+                       "true floor is lower")
     rows.sort(key=lambda r: (r["holopress"] - r["floor"]) / r["floor"])
 
     data = {
         "creator": "Joshua Garrett Watts / Holowatts",
         "updated": datetime.date.today().isoformat(),
-        "bench_finished": "2026-12-30 (hpbench cross-test + Mode D+ / archive-tier / "
-                          "grain-video / audio-prototype re-measures, hash PASS)",
+        "bench_finished": "2026-12-30 (archive routing v2 beats JPEG XL on all 8 real frames; "
+                          "decoder hardened + fuzzed; audio parked, hash PASS)",
         "image_classes": rows,
         "video": [
             {"id": "alpha-video", "label": "Alpha VJ video, full clip 250 frames exact",
@@ -167,7 +168,7 @@ def main():
         ],
         "speed": [
             {"label": "Video decode, 1080p alpha", "value": "7.9 fps", "note": "single thread; edit tier needs faster"},
-            {"label": "Image decode, 1080p alpha frame", "value": "~0.25-0.30 s", "note": "about WebP speed, faster than cjxl"},
+            {"label": "Image decode, 1080p alpha frame", "value": "~0.15 s", "note": "hardened decoder, -47% vs before; faster than WebP/cjxl here"},
             {"label": "Image encode, 1080p alpha frame (fast tier)", "value": "~2 s", "note": "full sweep is minutes; fast tier is the practical one"},
             {"label": "Video encode, 250-frame alpha clip", "value": "~4 min", "note": "archive tier, not realtime"},
             {"label": "Image archive tier decode (fm4 engine)", "value": "minutes on big frames",

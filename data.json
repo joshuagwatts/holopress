@@ -1,7 +1,7 @@
 {
  "creator": "Joshua Garrett Watts / Holowatts",
  "updated": "2026-12-30",
- "bench_finished": "2026-12-30 (hpbench cross-test + Mode D+ / archive-tier / grain-video / audio-prototype re-measures, hash PASS)",
+ "bench_finished": "2026-12-30 (archive routing v2 beats JPEG XL on all 8 real frames; decoder hardened + fuzzed; audio parked, hash PASS)",
  "image_classes": [
   {
    "id": "gradient",
@@ -28,6 +28,30 @@
    "floor_note": "archive tier (fm4 engine) on all 6 pieces; fast tier alone 428,429 B. Floor = best measured; true floor is lower"
   },
   {
+   "id": "alpha-vj",
+   "label": "Alpha VJ frames (real, exact)",
+   "items": 4,
+   "holopress": 955448,
+   "best_competitor": 974409,
+   "webp": null,
+   "webp_exact_fail": true,
+   "cjxl": 974409,
+   "floor": 955448,
+   "floor_note": "archive tier routing v2 (alpha plane as image + level 5) beats JPEG XL exact on all 4 frames, total -1.95%. Floor = best measured; true floor is lower"
+  },
+  {
+   "id": "grain-camera",
+   "label": "4K grain footage frames",
+   "items": 4,
+   "holopress": 20598729,
+   "best_competitor": 21445741,
+   "webp": 26541746,
+   "webp_exact_fail": false,
+   "cjxl": 21445741,
+   "floor": 20598729,
+   "floor_note": "archive tier (subtract-green routing + level 5) beats JPEG XL exact on all 4 frames, total -3.95%. Floor = best measured; true floor is lower"
+  },
+  {
    "id": "noise",
    "label": "Pure noise (worst case)",
    "items": 1,
@@ -52,18 +76,6 @@
    "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
   },
   {
-   "id": "alpha-vj",
-   "label": "Alpha VJ frames (real, exact)",
-   "items": 4,
-   "holopress": 1012025,
-   "best_competitor": 974409,
-   "webp": null,
-   "webp_exact_fail": true,
-   "cjxl": 974409,
-   "floor": 973176,
-   "floor_note": "per-frame best measured. Alpha-1 archive tier 229,762 B beats cjxl 230,995 B; alpha-2/3/4 fast tier (Mode D+) 225,122 / 306,201 / 250,940 B vs cjxl 215,648 / 289,370 / 238,396 B. Archive tier not yet run on alpha-2/3/4; true floor is lower"
-  },
-  {
    "id": "photo",
    "label": "Photo-like images",
    "items": 1,
@@ -74,18 +86,6 @@
    "cjxl": 119596,
    "floor": 113800,
    "floor_note": "model floor: iid noise sigma6 alone is ~113.8 KB"
-  },
-  {
-   "id": "grain-camera",
-   "label": "4K grain footage frames",
-   "items": 4,
-   "holopress": 22719329,
-   "best_competitor": 21445741,
-   "webp": 26541746,
-   "webp_exact_fail": false,
-   "cjxl": 21445741,
-   "floor": 21445741,
-   "floor_note": "per-frame best measured (cjxl on all four). Footage-3 archive tier 4,256,153 B (fast tier 4,483,503 B) vs cjxl 4,179,538 B; footage-1/2/4 fast tier (Mode D+) re-measured 9,435,879 / 4,484,628 / 4,542,669 B. Archive tier not yet run on footage-1/2/4; true floor is lower"
   },
   {
    "id": "flat",
@@ -167,8 +167,8 @@
   },
   {
    "label": "Image decode, 1080p alpha frame",
-   "value": "~0.25-0.30 s",
-   "note": "about WebP speed, faster than cjxl"
+   "value": "~0.15 s",
+   "note": "hardened decoder, -47% vs before; faster than WebP/cjxl here"
   },
   {
    "label": "Image encode, 1080p alpha frame (fast tier)",
