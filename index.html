@@ -4,14 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
-<title>HoloPress — closing the gap to entropy</title>
+<title>HoloPress — smallest files, zero pixels lost</title>
 <style>
   :root{--bg:#0b0b0d;--card:#15151a;--line:#2a2a33;--txt:#f2ead8;--mut:#a49a83;--gold:#fcb507;--win:#7ee787;--lose:#ff9d5c}
   *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,sans-serif}
   main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
-  h1{font-size:2.2rem;margin:.2em 0 .1em;letter-spacing:.02em} h1 span{color:var(--gold)}
-  h2{margin:2em 0 .6em;font-size:1.25rem;color:var(--gold)}
+  h1{font-size:2.4rem;margin:.2em 0 .1em;letter-spacing:.02em} h1 span{color:var(--gold)}
+  h2{margin:2em 0 .6em;font-size:1.35rem;color:var(--gold)}
+  .tag{font-size:1.25rem;line-height:1.45;margin:.4em 0}
   .sub{color:var(--mut)} .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+  .goals{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+  @media(max-width:640px){.goals{grid-template-columns:1fr}}
+  .goal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .goal .num{color:var(--gold);font-weight:700;font-size:.85rem;letter-spacing:.12em}
+  .goal h3{margin:.25em 0 .35em;font-size:1.2rem}
+  .goal p{margin:0;color:var(--mut)}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:.92rem;margin:10px 0 2px}
+  .sw{display:inline-block;width:26px;height:10px;border-radius:3px;vertical-align:middle;margin-right:6px}
   .row{margin:18px 0} .lab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .lab b{font-weight:650} .gap{font-variant-numeric:tabular-nums}
   .win{color:var(--win)} .lose{color:var(--lose)}
@@ -27,41 +36,60 @@
 <body>
 <main>
   <h1>Holo<span>Press</span></h1>
-  <p class="sub">Lossless compression by <b>Joshua Garrett Watts / Holowatts</b>.
-  Every number on this page is hash-verified: decompressed output is bit-identical to the original, alpha included.</p>
+  <p class="tag"><b>The smallest possible image and video files — without losing a single pixel.</b></p>
+  <p>Every file has a smallest size it can possibly be. HoloPress is closing the gap to that
+  minimum, for images and for video. Smaller files mean cheaper storage, cheaper editing and
+  rendering, and files that just play — everywhere, for everyone.</p>
+  <p class="sub">By <b>Joshua Garrett Watts / Holowatts</b>. Every number here is verified:
+  unzip a HoloPress file and you get the original back, pixel for pixel, transparency included.</p>
 
-  <div class="card">
-    <h2 style="margin-top:0">What is the "entropy floor"?</h2>
-    <p>Every file has a theoretical minimum size — the point where all the actual information is packed
-    as tight as physics and math allow, with zero waste. That's the <b>entropy floor</b>. Nobody can go below it.
-    Think Morse code: the letter E is the most common, so it gets one dot. Z is rare, so it gets a long code.
-    Compression is that idea at full power — guess what's probable, charge almost nothing for it,
-    charge more for surprises. The better the guesses, the closer to the floor.</p>
-    <p>These bars show <b>how close HoloPress is to the floor</b> for each kind of content.
-    A full bar means we're at the best size anyone has measured. The white tick is the best competitor
-    (WebP lossless, JPEG XL, or FFV1). Where we have a true model of the floor (photo noise, pure noise)
-    the bar is measured against that. Everywhere else the floor estimate is "best measured so far" —
-    the real floor is lower, and the bars move as we learn. This page reads a data file regenerated
-    from the bench, so it updates as results land.</p>
+  <div class="goals">
+    <div class="goal">
+      <div class="num">GOAL 1</div>
+      <h3>Best lossless image compression</h3>
+      <p>Beat WebP and JPEG XL — the current champions — on real artwork, photos, and
+      transparent (alpha) images.</p>
+    </div>
+    <div class="goal">
+      <div class="num">GOAL 2</div>
+      <h3>Best lossless video compression</h3>
+      <p>Beat FFV1 — the archive standard — on real video, including transparent VJ clips
+      that most formats can't even store.</p>
+    </div>
   </div>
 
-  <h2>Images — gap to entropy</h2>
+  <div class="card">
+    <p style="margin-top:0"><b>How to read the bars:</b> a full gold bar means HoloPress is at the
+    smallest size anyone has measured for that kind of content. The white tick is the best
+    competitor. If gold passes the tick, we're winning.</p>
+    <div class="legend">
+      <span><span class="sw" style="background:linear-gradient(90deg,#b97f04,var(--gold))"></span>HoloPress</span>
+      <span><span class="sw" style="background:#e8e8e8;width:4px"></span>best competitor</span>
+      <span>full bar = smallest size measured so far</span>
+    </div>
+    <p style="margin-bottom:0"><b>Honest by design:</b> "exact" means every pixel comes back,
+    even invisible ones under transparency; "visual" is the cheaper tier that drops only what
+    nobody can see. Both are named, never silent.</p>
+  </div>
+
+  <h2>Goal 1 — Images</h2>
   <div id="images"><p class="note">Loading bench data…</p></div>
 
-  <h2>Video — gap to entropy</h2>
+  <h2>Goal 2 — Video</h2>
   <div id="video"></div>
 
-  <h2>Speed (the other half of the fight)</h2>
+  <h2>Speed matters too</h2>
+  <p class="sub">A tiny file nobody can open fast enough doesn't help editors. So decode speed is tracked like size.</p>
   <div id="speed" class="card"></div>
 
   <h2>What's beaten, what's left</h2>
   <div class="card">
     <ul>
       <li><b>Beaten:</b> WebP lossless on shader/cathedral art (−9.7%), gradients (−67%), flat shapes (−19%).
-          FFV1 on alpha VJ video (−16.5%, exact alpha). WebP fails exact-alpha hash on every alpha frame — it silently rewrites invisible pixels. HoloPress has named <i>exact</i> and <i>visual</i> tiers instead.</li>
-      <li><b>Left:</b> JPEG XL still wins real photo/alpha frames (gap down to +4.8% on alpha-1 after the latest fix).
+          FFV1 on alpha VJ video (−16.5%, exact alpha). WebP fails the exact-alpha check on every alpha frame — it silently rewrites invisible pixels. HoloPress names its exact and visual tiers instead.</li>
+      <li><b>Left:</b> JPEG XL still wins real photo/alpha frames (gap down to +4.8% on the latest fix).
           4K grain is hard for everyone. Video decode at 7.9 fps needs to get faster for editing.</li>
-      <li><b>Honest rules, Joshua's design calls:</b> exact-vs-visual named, never-expand (output never bigger than raw + 9 bytes),
+      <li><b>Honest rules:</b> exact-vs-visual named, never-expand (output never bigger than the raw file + 9 bytes),
           and if we can't beat your file, the converter says "keep your original" and copies it instead.</li>
     </ul>
   </div>
@@ -70,14 +98,29 @@
   <div class="card">
     <p>Source downloads (single-file C, no build system):</p>
     <ul>
-      <li><a href="src/holopress6.c">holopress6.c</a> — image codec (beats WebP on shader content)</li>
-      <li><a href="src/holopress9.c">holopress9.c</a> — video codec (beats FFV1 on alpha video)</li>
+      <li><a href="src/holopress6.c">holopress6.c</a> — image codec</li>
+      <li><a href="src/holopress9.c">holopress9.c</a> — video codec</li>
       <li><a href="REPORT.md">REPORT.md</a> — full measured history &nbsp;·&nbsp; <a href="BENCH.md">BENCH.md</a> — bench environment</li>
     </ul>
     <pre>cc -O3 -o holopress6 holopress6.c -lm -l:libzstd.so.1
 cc -O3 -o holopress9 holopress9.c -lm -l:libzstd.so.1</pre>
-    <p class="note">No in-browser (WASM) demo yet — the codec links libzstd and needs an Emscripten port.
-    That's on the list, not faked here. Until then: download, compile, press.</p>
+    <p class="note">No in-browser demo yet — that's on the list, not faked here. Until then: download, compile, press.</p>
+  </div>
+
+  <h2>The technical version</h2>
+  <div class="card">
+    <p style="margin-top:0">The "smallest possible size" is the <b>entropy floor</b>: all the real
+    information packed as tight as math allows, zero waste. Nobody goes below it. Think Morse code —
+    E is the most common letter, so it gets one dot; Z is rare, so it gets a long code. Compression
+    is that idea at full power: guess what's probable, charge almost nothing for it, charge more for
+    surprises. Better guesses = closer to the floor.</p>
+    <p>Bars are measured against a true model floor where one is known (photo noise, pure noise),
+    and against the best size anyone has measured everywhere else — the real floor is lower, and the
+    bars move as we learn. This page reads a data file regenerated from the bench
+    (<code>hpbench.py</code>), hash-verified exact RGBA on every row, so it updates as results land.</p>
+    <p style="margin-bottom:0">Under the hood: context modeling + rANS entropy coding, DP optimal
+    token parse, palette/symmetry modes for images; motion-compensated residuals with alpha-class
+    contexts for video. Full detail in <a href="REPORT.md">REPORT.md</a>.</p>
   </div>
 
   <p class="stamp" id="stamp"></p>
@@ -91,13 +134,16 @@ function row(r, compName){
   const compPos = comp ? Math.min(100, r.floor / comp * 100) : null;
   const vs = comp ? (r.holopress - comp) / comp * 100 : null;
   const cls = vs !== null && vs <= 0 ? 'win' : 'lose';
+  const verdict = vs === null ? '' :
+    vs <= 0 ? `<span class="win">winning — ${Math.abs(vs).toFixed(1)}% smaller than ${compName}</span>` :
+              `<span class="lose">${vs.toFixed(1)}% behind ${compName}</span>`;
   return `<div class="row">
     <div class="lab"><b>${r.label}</b>
-      <span class="gap">${gap <= 0.05 ? 'at best-known floor' : '+' + gap.toFixed(1) + '% above floor'}
-      ${vs !== null ? ` · <span class="${cls}">${vs <= 0 ? '−' : '+'}${Math.abs(vs).toFixed(1)}% vs ${compName}</span>` : ''}</span></div>
+      <span class="gap">${gap <= 0.05 ? 'smallest size measured' : '+' + gap.toFixed(1) + '% above smallest measured'}
+      ${verdict ? ' · ' + verdict : ''}</span></div>
     <div class="bar"><div class="fill" style="width:${fill}%"></div>
       ${compPos !== null ? `<div class="comp" style="left:${compPos}%" title="${compName}"></div>` : ''}</div>
-    <div class="note">HoloPress ${fmt(r.holopress)} B · floor est. ${fmt(r.floor)} B${comp ? ` · ${compName} ${fmt(comp)} B` : ''}${r.webp_exact_fail ? ' · WebP FAILS exact alpha here' : ''} — ${r.floor_note}</div>
+    <div class="note">HoloPress ${fmt(r.holopress)} B · smallest measured ${fmt(r.floor)} B${comp ? ` · ${compName} ${fmt(comp)} B` : ''}${r.webp_exact_fail ? ' · WebP fails exact alpha here' : ''} — ${r.floor_note}</div>
   </div>`;
 }
 fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(d => {
@@ -108,7 +154,7 @@ fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(
   document.getElementById('speed').innerHTML =
     d.speed.map(s => `<p><b>${s.label}:</b> ${s.value} <span class="note">— ${s.note}</span></p>`).join('');
   document.getElementById('stamp').textContent =
-    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 1`;
+    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 2`;
 }).catch(e => {
   document.getElementById('images').innerHTML = '<p class="note">Bench data failed to load — see REPORT.md.</p>';
 });
