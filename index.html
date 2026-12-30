@@ -289,15 +289,10 @@
 
   <h2>Get the compressor</h2>
   <div class="card">
-    <p>Source downloads (single-file C, no build system):</p>
-    <ul>
-      <li><a href="src/holopress6.c">holopress6.c</a> — image codec</li>
-      <li><a href="src/holopress9.c">holopress9.c</a> — video codec</li>
-      <li><a href="REPORT.md">REPORT.md</a> — full measured history &nbsp;·&nbsp; <a href="BENCH.md">BENCH.md</a> — bench environment</li>
-    </ul>
-    <pre>cc -O3 -o holopress6 holopress6.c -lm -l:libzstd.so.1
-cc -O3 -o holopress9 holopress9.c -lm -l:libzstd.so.1</pre>
-    <p class="note">No in-browser demo yet — that's on the list, not faked here. Until then: download, compile, press.
+    <p>One download. Everything in it: image codec, video codec, measured report, one-command build.</p>
+    <p><a href="holopress.zip" download style="display:inline-block;padding:14px 34px;border-radius:10px;font-weight:800;letter-spacing:.08em;color:#060814;background:linear-gradient(92deg,var(--purple),var(--blue) 30%,var(--teal) 55%,var(--green) 78%,var(--yellow));text-decoration:none">Download HoloPress (.zip)</a></p>
+    <pre>unzip holopress.zip &amp;&amp; cd holopress &amp;&amp; ./build.sh</pre>
+    <p class="note">No in-browser demo yet — that's on the list, not faked here. Until then: download, build, press.
     Audio is a measured prototype; there is no audio download yet.</p>
   </div>
 
@@ -424,7 +419,7 @@ fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(
   document.getElementById('speed').innerHTML =
     d.speed.map(s => `<p><b>${disp(s.label)}:</b> ${s.value} <span class="note">— ${s.note}</span></p>`).join('');
   document.getElementById('stamp').textContent =
-    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 12`;
+    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 13`;
 }).catch(e => {
   document.getElementById('images').innerHTML = '<p class="note">Bench data failed to load — see REPORT.md.</p>';
 });

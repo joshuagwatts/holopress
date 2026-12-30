@@ -702,3 +702,96 @@ hpaudio2 Hann-windowed LPC: sweep -40.5%, pad -39.2%, 24-bit verified;
 beats FLAC-12 17/19 (18/19 tournament), 167 rows hash-PASS. No headline
 bar: no true-stereo/24-bit master on VM, dirty-mp3 +3.1% vs FLAC-12,
 fm4 audio still ahead. Resume conditions in PARKED.md.
+
+## Research batches 2+3 (2026-12-30) — classical + neural steals, adoption
+Full docs: research/batch2-classical-adoption.md, research/batch3-neural.md.
+Batch 2 ranked: CALIC/JPEG-LS bias cancellation retry with texture+energy
+contexts (prior HP_BIAS/GAP dead on wrong contexts); online OLS multi-tap
+fixed-point deterministic (zero transmitted coeffs, float desyncs — int
+only); JXL weighted predictor + MA-tree properties (WGH, Prev-channel,
+local diffs; learned tree vs 221k-context dilution; BSD-3 ideas); delta
+palette (143 exact entries) + large palette to 4096 RGBA for flat gap
+(+10.7%); interleaved rANS lanes (Giesen, bounded renorm) + slices for
+decode speed. Adoption decoder-first: frozen spec+vectors+fuzz (have
+draft+46), single-file C reference decoder Apache-2.0 (dual-license
+LGPL-2.1+ for FFmpeg path — Apache alone blocks it), WASM viewer,
+FFmpeg decoder+FATE, royalty-free patent pledge modeled on libjxl
+PATENTS, name-collision check before dissemination.
+Batch 3 ranked: value sets (PerLIC arXiv:2611.37389 / FLIF) cheapest big
+win alpha/shader — membership+escape adaptation to binary coder, zero
+transmitted set; tiny int8 MLP head ~11.5k params integer-only (offset+
+scale, FMT integer CDF costs 0.0023 b/v); per-image/GOP low-rank adapter
+archive tier bytes honestly counted, tournament vs fm4; online logistic
+mixing + APM over existing models. Avoid transformers/LLM predictors.
+Exact alpha untested in lit = differentiator bench. Audio parked
+(FLQ/PETAL later). Nothing claimed until hash-exact measured.
+
+## Drive corpus broadening (2026-12-30c, corpus-drive/)
+Joshua approved grabbing test material from his Drive. 12 items under
+generic class labels only (privacy: aggregate numbers published, no file
+contents/names): 6 photos, 5 flat/logo (4 measured + 24MP logo), 1
+screenshot. hp6-fast + archive (hpmax fm4 routing L4, <=6.5MP only) vs
+WebP lossless vs cjxl e9, SHA-256 exact RGBA8 (JPEG sources: exact vs
+decoded pixels). Data: corpus-drive/results-drive.json, bench_drive.py.
+- PHOTO (6): HoloPress smallest on ALL 6. Total ours 11,920,961 vs
+  cjxl 13,252,266 (-10.0%) vs WebP 13,967,540 (-14.7%). Archive only
+  ran on 2/6 (>6.5MP skipped), so more headroom unmeasured.
+- SCREENSHOT (1): archive 242,714 smallest, -17.1% vs cjxl 292,922,
+  -19.6% vs WebP.
+- FLAT/LOGO (4 measured): ours 773,148 vs best-per-item 764,193
+  (+1.17%); cjxl wins 2 transparent logos, we win flat-art + 1 logo.
+  WebP FAILs exact alpha on transparent logos (again). 24MP logo:
+  hp6 encode timed out 900s / OOM under parallel load (not measured
+  solo); cjxl 57,633 exact, WebP 57,426 FAIL. Encode speed/memory on
+  huge flat alpha is a real gap.
+- Site build 12: real photo/flat/screenshot classes added alongside
+  synthetic (no swapping), IMAGES bar 97.8% -> 98.3% (equal class
+  weight vs best measured; floor=best measured, true floor lower).
+
+## Implementation round 2026-12-30c — ranked steals + flat swarm + encode speed
+Creator: Joshua Garrett Watts / Holowatts. Audio parked. All rows
+hash-exact SHA-256 PASS, never-worse tournament, measured only.
+
+### Images (work-img3/RESULTS.md, 168/168 PASS)
+- **Value sets KEEP** (win of round): per-class auto-off membership
+  model; alpha-1..4 total 1,024,337 -> 1,017,041 (-0.71% vs fast),
+  alpha-photo -0.96%, neutral gradient/grain/noise controls. Still
+  behind cjxl/archive on alpha-1 (240,313 vs 230,995/225,852). Next:
+  host in G literal path (D-hosting caps cathedral).
+- **CALIC bias KILL**: wins photo only; cathedral +3.4%, alpha +1.1%.
+- **Online OLS KILL raw** (RLS diverges, collinear taps), tile form
+  marginal (cathedral -1.5% vs D base, alpha-photo +8.4%).
+- **Delta+large palette KEEP gated**: flat-shapes 439 (hp6 444,
+  cjxl 401 still ahead); gated out >16,384 uniques.
+
+### Grain video (work-vid3/RESULTS.md)
+- **Variance-scale contexts KEEP**: 8 activity buckets replacing
+  gradient dimension; foot8 58,310,474 -> **57,946,080 PASS
+  (-19.1% vs FFV1)**, GOP1 seekable -0.92% on crop4, alpha control
+  -0.44%. Dec +15-25% (inline set_var before integration).
+- **Clean-reference prediction KILL**: all forms lose (grain is
+  correlated texture MC exploits, not independent noise).
+
+### Interleaved rANS (work-rans/RESULTS.md)
+Real alpha-1 symbol stream: 4 lanes decode 3.07x single-lane,
++0.003% size (+4B/lane); 8 lanes 3.92x. Entropy ~63% of plane
+decode => end-to-end est. 1.75x @4 lanes (predictor-bound after).
+Per-slice static CDFs shrink alpha-1 -6.9% (8 slices). Adopt
+4-lane + alias decode in hp6 ANS; slices = parallel tier.
+
+### Flat logos (work-flat/RESULTS.md)
+13 real items: hp6flat 1,478,608 vs cjxl 1,472,436 (+0.42%);
+best-known per item incl archive 1,384,738 (-5.96%). **24MP
+flat-alpha timeout/OOM fixed: 42,774 PASS vs cjxl 57,633 (-25.8%)**.
+New site class (bar dips honestly as corpus broadens).
+
+### Encode speed (work-speed/RESULTS.md)
+Hotspot: fast tier trial-encoded 8 modes, ~95% losing-mode time on
+photo. Exact fixes byte-identical 1.4-1.9x; tiers: fast 4.0-7.4x
+less CPU size delta 0 (cathedral +100B), edit 18-32x less CPU.
+610s photo -> edit tier identical 1,521,633 B at 2.39s enc_cpu.
+24MP encodes all tiers, RSS bounded. Parallel bands need >=512 rows.
+
+### Packaging
+Single zip + one Download button on site (Joshua direction):
+holopress.zip = README + build.sh + image/video sources + REPORT.

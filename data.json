@@ -1,7 +1,7 @@
 {
  "creator": "Joshua Garrett Watts / Holowatts",
  "updated": "2026-12-30",
- "bench_finished": "2026-12-30 (Drive corpus broadening: 12 real items \u2014 photos/screenshot/flat logos, hash PASS; photo+screenshot smallest measured)",
+ "bench_finished": "2026-12-30 (value sets + flat mode + variance contexts measured; encode 4-32x faster tiers; single-zip download)",
  "image_classes": [
   {
    "id": "gradient",
@@ -67,7 +67,7 @@
    "id": "alpha-synthetic",
    "label": "Alpha images (synthetic)",
    "items": 4,
-   "holopress": 848455,
+   "holopress": 846267,
    "best_competitor": 826726,
    "webp": null,
    "webp_exact_fail": true,
@@ -91,7 +91,7 @@
    "id": "flat",
    "label": "Flat shapes / graphics (synthetic)",
    "items": 1,
-   "holopress": 444,
+   "holopress": 439,
    "best_competitor": 401,
    "webp": 548,
    "webp_exact_fail": false,
@@ -134,6 +134,18 @@
    "cjxl": 811319,
    "floor": 764193,
    "floor_note": "4 of 5 logo/flat items measured (24MP logo HoloPress encode timed out/OOM parallel; JPEG XL 57,633 exact); WebP fails exact alpha on transparent logos"
+  },
+  {
+   "id": "flat-drive",
+   "label": "Flat logos / graphics (real files)",
+   "items": 13,
+   "holopress": 1478608,
+   "best_competitor": 1472436,
+   "webp": null,
+   "webp_exact_fail": false,
+   "cjxl": 1472436,
+   "floor": 1384738,
+   "floor_note": "new class: hp6 flat mode total vs JPEG XL exact total (+0.42%); floor = best HoloPress size measured per item incl. archive routing (-5.96% vs cjxl), integration pending. Floor = best measured; true floor is lower"
   }
  ],
  "video": [
@@ -149,11 +161,11 @@
   {
    "id": "grain-video",
    "label": "4K grain video, 8 frames exact",
-   "holopress": 58310474,
+   "holopress": 57946080,
    "best_competitor": 71639232,
    "competitor_name": "FFV1",
-   "floor": 58310474,
-   "floor_note": "hpG grain config, hash PASS; earlier 89.3 MB run was wrong dimensions fed to the encoder (resolved). Floor = best measured; true floor is lower"
+   "floor": 57946080,
+   "floor_note": "hpG + variance-scale contexts, hash PASS, -19.1% vs FFV1. Floor = best measured; true floor is lower"
   }
  ],
  "audio": {
