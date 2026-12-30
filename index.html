@@ -27,6 +27,14 @@
   .bar{position:relative;height:22px;background:#23232b;border-radius:6px;margin:6px 0 4px;overflow:hidden}
   .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#b97f04,var(--gold));border-radius:6px}
   .comp{position:absolute;top:0;bottom:0;width:3px;background:#e8e8e8;opacity:.85}
+  .mainbars{margin:22px 0 6px}
+  .mainbar{margin:0 0 20px}
+  .mainbar .lab{align-items:baseline}
+  .mainbar .lab b{font-size:1.45rem;letter-spacing:.04em}
+  .mainbar .pct{font-size:1.45rem;font-weight:750;color:var(--gold);font-variant-numeric:tabular-nums}
+  .mainbar .bar{height:42px;border-radius:10px}
+  .mainbar .fill{border-radius:10px}
+  .mainbar .note{font-size:.92rem}
   .note{color:var(--mut);font-size:.88rem}
   code{background:#23232b;padding:1px 6px;border-radius:5px}
   pre{background:#101014;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto}
@@ -42,6 +50,8 @@
   rendering, and files that just play — everywhere, for everyone.</p>
   <p class="sub">By <b>Joshua Garrett Watts / Holowatts</b>. Every number here is verified:
   unzip a HoloPress file and you get the original back, pixel for pixel, transparency included.</p>
+
+  <div class="mainbars" id="mainbars"><p class="note">Loading progress…</p></div>
 
   <div class="goals">
     <div class="goal">
@@ -146,7 +156,27 @@ function row(r, compName){
     <div class="note">HoloPress ${fmt(r.holopress)} B · smallest measured ${fmt(r.floor)} B${comp ? ` · ${compName} ${fmt(comp)} B` : ''}${r.webp_exact_fail ? ' · WebP fails exact alpha here' : ''} — ${r.floor_note}</div>
   </div>`;
 }
+function mainBar(title, rows, sub){
+  // Equal weight per content class, so one huge class can't swamp the rest.
+  const pct = rows.reduce((s,r) => s + Math.min(100, r.floor / r.holopress * 100), 0) / rows.length;
+  const gap = rows.reduce((s,r) => s + (r.holopress - r.floor) / r.floor * 100, 0) / rows.length;
+  const reading = gap <= 0.05 ? 'at the smallest size measured so far'
+    : `+${gap.toFixed(1)}% above the smallest size measured, on average`;
+  return `<div class="mainbar">
+    <div class="lab"><b>${title}</b><span class="pct">${pct.toFixed(1)}%</span></div>
+    <div class="bar"><div class="fill" style="width:${pct}%"></div></div>
+    <div class="note">${reading} — ${sub}</div>
+  </div>`;
+}
 fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(d => {
+  document.getElementById('mainbars').innerHTML =
+    mainBar('IMAGES — gap to entropy', d.image_classes,
+      'full bar = entropy floor, the smallest a file can possibly be') +
+    mainBar('VIDEO — gap to entropy', d.video,
+      'full bar = entropy floor; grain-video row is provisional, re-measuring') +
+    `<p class="note">Main bars average every content class equally (detail below);
+     floors are the best size anyone has measured, or a true model floor where known —
+     the real entropy floor is lower, so these bars can only be chased, never finished.</p>`;
   document.getElementById('images').innerHTML =
     d.image_classes.map(r => row(r, 'best competitor')).join('');
   document.getElementById('video').innerHTML =
@@ -154,7 +184,7 @@ fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(
   document.getElementById('speed').innerHTML =
     d.speed.map(s => `<p><b>${s.label}:</b> ${s.value} <span class="note">— ${s.note}</span></p>`).join('');
   document.getElementById('stamp').textContent =
-    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 2`;
+    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 3`;
 }).catch(e => {
   document.getElementById('images').innerHTML = '<p class="note">Bench data failed to load — see REPORT.md.</p>';
 });
