@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="assets/logo_keyed.png">
 <title>HoloPress — Lossless media compression, pushing towards the limit.</title>
-<meta name="description" content="HoloPress: Lossless media compression, pushing towards the limit. Three fronts — images, video, and audio (new front, being measured). Smaller files for storage, editing, and rendering, with nothing thrown away. By Joshua Garrett Watts / Holowatts.">
+<meta name="description" content="HoloPress: Lossless media compression, pushing towards the limit. Three fronts — images, video, and audio (prototype measured; no headline audio bar yet). Smaller files for storage, editing, and rendering, with nothing thrown away. By Joshua Garrett Watts / Holowatts.">
 <style>
   :root{
     --bg:#000;--txt:#fff;--mut:#c3cbe8;--dim:#8b93b8;
@@ -166,15 +166,19 @@
   rendering, and files that play everywhere, with nothing thrown away to get there.</p>
   <p class="sub">By <b>Joshua Garrett Watts / Holowatts</b>. Every number here is verified:
   unzip a HoloPress file and you get the original back, pixel for pixel, transparency included.
-  Audio is the new third front — in progress and being measured now, so it has no numbers
-  or bar here yet.</p>
+  Audio is the new third front: a prototype is measured below, but it gets no headline
+  bar yet — the test files carry caveats (dual-mono, AAC-decoded) and no true-stereo
+  master has been measured, so a bar would overclaim.</p>
 
 
 
   <div class="mainbars" id="mainbars"><p class="note">Loading progress…</p></div>
   <div class="front-note">
-    <div class="lab"><b>AUDIO — gap to entropy</b><span class="state">New front · being measured</span></div>
-    <div class="note">Third front, in progress. No bar and no numbers until the measurements are real.</div>
+    <div class="lab"><b>AUDIO — gap to best-known</b><span class="state">Prototype measured · no main bar yet</span></div>
+    <div class="note">Prototype beats FLAC-12 on 8 of 10 test files (hash-verified), but fm4's
+    audio mode is still smaller, and the real-ish files are caveated (sketch is dual-mono,
+    footage audio is AAC-decoded; no true-stereo / 24-bit master measured yet).
+    Numbers in Goal 3 below — no headline bar until that corpus exists.</div>
   </div>
 
   <div class="goals">
@@ -190,7 +194,7 @@
       <h3>Not one kind of file</h3>
       <p>Cathedral art, photos, smooth gradients, flat graphics, grainy 4K footage, transparent
       images and clips, even pure noise as the worst case. Each kind is measured separately
-      below — no cherry-picked demo file. Audio joins as the third front, being measured now.</p>
+      below — no cherry-picked demo file. Audio joins as the third front, prototype measured with caveats named.</p>
     </div>
   </div>
 
@@ -225,8 +229,9 @@
       <div class="num">GOAL 3 · NEW FRONT</div>
       <h3>Best lossless audio compression</h3>
       <p>Chase the smallest possible lossless audio files — music, stems, samples, and
-      recordings — with every sample kept. In progress: being measured now, with no
-      numbers or bar until the measurements are real.</p>
+      recordings — with every sample kept. Prototype measured: beats FLAC-12 on
+      8 of 10 files, fm4 audio still ahead, caveats named below. No headline
+      bar until true-stereo masters are measured.</p>
     </div>
   </div>
 
@@ -239,6 +244,11 @@
       <span><span class="sw" style="background:#ffe95a;width:4px;box-shadow:0 0 8px rgba(255,233,90,.9)"></span>best competitor</span>
       <span>full bar = smallest size measured so far</span>
     </div>
+    <p><b>Two size tiers, named:</b> the <b>fast tier</b> is the practical one; the
+    <b>archive tier</b> (a tournament against the fm4 engine) squeezes smallest but decodes
+    in minutes on big frames. Archive results so far cover cathedral art, one transparent
+    frame, and one grain frame — each row says which tier produced its number, and rows
+    without an archive run say so.</p>
     <p style="margin-bottom:0"><b>Honest by design:</b> "exact" means every pixel comes back,
     even invisible ones under transparency; "visual" is the cheaper tier that drops only what
     nobody can see. Both are named, never silent.</p>
@@ -251,12 +261,7 @@
   <div id="video"></div>
 
   <h2>Goal 3 — Audio</h2>
-  <div class="card">
-    <p style="margin:0"><b>New front, in progress — being measured.</b> Audio is the third
-    HoloPress front, alongside images and video. There are no audio numbers and no audio
-    bar on this page yet: they appear here only when they are measured and verified the
-    same way as the image and video rows above.</p>
-  </div>
+  <div class="card" id="audio"><p style="margin:0">Loading audio prototype data…</p></div>
 
   <h2>Speed matters too</h2>
   <p class="sub">A tiny file nobody can open fast enough doesn't help editors. So decode speed is tracked like size.</p>
@@ -265,12 +270,16 @@
   <h2>What's beaten, what's left</h2>
   <div class="card">
     <ul>
-      <li><b>Beaten:</b> WebP lossless on cathedral art (−9.7%), gradients (−67%), flat shapes (−19%).
-          FFV1 on a transparent (alpha) video clip (−16.5%, exact alpha) — one test among the
-          photos, gradients, and grain footage above. WebP fails the exact-alpha check on every transparent frame — it silently rewrites invisible pixels. HoloPress names its exact and visual tiers instead.</li>
-      <li><b>Left:</b> JPEG XL still wins real photo/alpha frames (gap down to +4.8% on the latest fix).
-          4K grain is hard for everyone. Video decode at 7.9 fps needs to get faster for editing.
-          Audio, the new third front, is being measured — no numbers claimed yet.</li>
+      <li><b>Beaten:</b> WebP lossless on cathedral art (−18.9% archive tier; −9.7% fast tier),
+          gradients (−67%), flat shapes (−19%). FFV1 on a transparent (alpha) video clip
+          (−16.5%, exact alpha) and on 4K grain video (−18.6%, 8 frames exact). One transparent
+          frame (alpha-1, archive tier) now beats JPEG XL. WebP fails the exact-alpha check on every transparent frame — it
+          silently rewrites invisible pixels. HoloPress names its exact and visual tiers instead.</li>
+      <li><b>Left:</b> JPEG XL still wins the transparent-frame class overall (+3.9% behind)
+          and the grain-frame class (+5.9% behind); archive tier hasn't run on most of those
+          frames yet. Video decode at 7.9 fps needs to get faster for editing, and archive-tier
+          image decode is minutes on big frames. Audio: prototype beats FLAC-12 on 8 of 10
+          files, but fm4 audio is still the bar and the corpus needs true-stereo masters.</li>
       <li><b>Honest rules:</b> exact-vs-visual named, never-expand (output never bigger than the raw file + 9 bytes),
           and if we can't beat your file, the converter says "keep your original" and copies it instead.</li>
     </ul>
@@ -287,7 +296,7 @@
     <pre>cc -O3 -o holopress6 holopress6.c -lm -l:libzstd.so.1
 cc -O3 -o holopress9 holopress9.c -lm -l:libzstd.so.1</pre>
     <p class="note">No in-browser demo yet — that's on the list, not faked here. Until then: download, compile, press.
-    Audio is the new front being measured; there is no audio download yet.</p>
+    Audio is a measured prototype; there is no audio download yet.</p>
   </div>
 
   <h2>The technical version</h2>
@@ -303,7 +312,7 @@ cc -O3 -o holopress9 holopress9.c -lm -l:libzstd.so.1</pre>
     (<code>hpbench.py</code>), hash-verified exact RGBA on every row, so it updates as results land.</p>
     <p style="margin-bottom:0">Under the hood: context modeling + rANS entropy coding, DP optimal
     token parse, palette/symmetry modes for images; motion-compensated residuals with alpha-class
-    contexts for video; the audio front is being measured now. Full detail in <a href="REPORT.md">REPORT.md</a>.</p>
+    contexts for video; the audio prototype is measured with its caveats named above. Full detail in <a href="REPORT.md">REPORT.md</a>.</p>
   </div>
 
   <div class="foot">
@@ -387,7 +396,7 @@ fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(
     mainBar('IMAGES — gap to entropy', d.image_classes,
       'full bar = entropy floor, the smallest a file can possibly be') +
     mainBar('VIDEO — gap to entropy', d.video,
-      'full bar = entropy floor; grain-video row is provisional, re-measuring') +
+      'full bar = entropy floor; both rows hash-verified exact vs FFV1') +
     `<p class="note">Main bars average every content class equally (detail below);
      floors are the best size anyone has measured, or a true model floor where known —
      the real entropy floor is lower, so these bars can only be chased, never finished.</p>`;
@@ -395,10 +404,25 @@ fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(
     d.image_classes.map(r => row(r, 'best competitor')).join('');
   document.getElementById('video').innerHTML =
     d.video.map(r => row(r, r.competitor_name)).join('');
+  if (d.audio) {
+    const a = d.audio;
+    const arow = r => {
+      const vsFlac = (r.holopress - r.flac12) / r.flac12 * 100;
+      const vsBest = (r.holopress - r.best_known) / r.best_known * 100;
+      return `<p><b>${r.label}:</b> HoloPress prototype ${fmt(r.holopress)} B ·
+        ${Math.abs(vsFlac).toFixed(1)}% ${vsFlac <= 0 ? 'smaller than' : 'bigger than'} FLAC-12
+        (${fmt(r.flac12)} B) · <span class="lose">${vsBest.toFixed(1)}% behind
+        ${r.best_known_name}</span> (${fmt(r.best_known)} B, best known)</p>`;
+    };
+    document.getElementById('audio').innerHTML =
+      `<p style="margin-top:0"><b>Prototype measured — no headline bar yet.</b> ${a.summary}</p>` +
+      a.rows.map(arow).join('') +
+      `<p class="note" style="margin-bottom:0">${a.caveats}</p>`;
+  }
   document.getElementById('speed').innerHTML =
     d.speed.map(s => `<p><b>${disp(s.label)}:</b> ${s.value} <span class="note">— ${s.note}</span></p>`).join('');
   document.getElementById('stamp').textContent =
-    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 9`;
+    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 10`;
 }).catch(e => {
   document.getElementById('images').innerHTML = '<p class="note">Bench data failed to load — see REPORT.md.</p>';
 });

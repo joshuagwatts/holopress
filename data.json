@@ -1,7 +1,7 @@
 {
  "creator": "Joshua Garrett Watts / Holowatts",
  "updated": "2026-12-30",
- "bench_finished": "2026-12-30T05:09:49",
+ "bench_finished": "2026-12-30 (hpbench cross-test + Mode D+ / archive-tier / grain-video / audio-prototype re-measures, hash PASS)",
  "image_classes": [
   {
    "id": "gradient",
@@ -19,13 +19,13 @@
    "id": "shader/cathedral",
    "label": "Shader / cathedral art (Joshua's content)",
    "items": 6,
-   "holopress": 428429,
+   "holopress": 384899,
    "best_competitor": 474580,
    "webp": 474580,
    "webp_exact_fail": false,
    "cjxl": 585260,
-   "floor": 428429,
-   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
+   "floor": 384899,
+   "floor_note": "archive tier (fm4 engine) on all 6 pieces; fast tier alone 428,429 B. Floor = best measured; true floor is lower"
   },
   {
    "id": "noise",
@@ -52,6 +52,18 @@
    "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
   },
   {
+   "id": "alpha-vj",
+   "label": "Alpha VJ frames (real, exact)",
+   "items": 4,
+   "holopress": 1012025,
+   "best_competitor": 974409,
+   "webp": null,
+   "webp_exact_fail": true,
+   "cjxl": 974409,
+   "floor": 973176,
+   "floor_note": "per-frame best measured. Alpha-1 archive tier 229,762 B beats cjxl 230,995 B; alpha-2/3/4 fast tier (Mode D+) 225,122 / 306,201 / 250,940 B vs cjxl 215,648 / 289,370 / 238,396 B. Archive tier not yet run on alpha-2/3/4; true floor is lower"
+  },
+  {
    "id": "photo",
    "label": "Photo-like images",
    "items": 1,
@@ -64,6 +76,18 @@
    "floor_note": "model floor: iid noise sigma6 alone is ~113.8 KB"
   },
   {
+   "id": "grain-camera",
+   "label": "4K grain footage frames",
+   "items": 4,
+   "holopress": 22719329,
+   "best_competitor": 21445741,
+   "webp": 26541746,
+   "webp_exact_fail": false,
+   "cjxl": 21445741,
+   "floor": 21445741,
+   "floor_note": "per-frame best measured (cjxl on all four). Footage-3 archive tier 4,256,153 B (fast tier 4,483,503 B) vs cjxl 4,179,538 B; footage-1/2/4 fast tier (Mode D+) re-measured 9,435,879 / 4,484,628 / 4,542,669 B. Archive tier not yet run on footage-1/2/4; true floor is lower"
+  },
+  {
    "id": "flat",
    "label": "Flat shapes / graphics",
    "items": 1,
@@ -73,30 +97,6 @@
    "webp_exact_fail": false,
    "cjxl": 401,
    "floor": 401,
-   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
-  },
-  {
-   "id": "grain-camera",
-   "label": "4K grain footage frames",
-   "items": 4,
-   "holopress": 25454957,
-   "best_competitor": 21445741,
-   "webp": 26541746,
-   "webp_exact_fail": false,
-   "cjxl": 21445741,
-   "floor": 21445741,
-   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
-  },
-  {
-   "id": "alpha-vj",
-   "label": "Alpha VJ frames (real, exact)",
-   "items": 4,
-   "holopress": 1169695,
-   "best_competitor": 974409,
-   "webp": null,
-   "webp_exact_fail": true,
-   "cjxl": 974409,
-   "floor": 974409,
    "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
   }
  ],
@@ -112,12 +112,51 @@
   },
   {
    "id": "grain-video",
-   "label": "4K grain video, 8 frames (re-measuring: two runs disagree)",
-   "holopress": 67170109,
+   "label": "4K grain video, 8 frames exact",
+   "holopress": 58310474,
    "best_competitor": 71639232,
    "competitor_name": "FFV1",
-   "floor": 67170109,
-   "floor_note": "hpbench run; earlier run measured 89.3 MB \u2014 discrepancy unresolved, treat as provisional"
+   "floor": 58310474,
+   "floor_note": "hpG grain config, hash PASS; earlier 89.3 MB run was wrong dimensions fed to the encoder (resolved). Floor = best measured; true floor is lower"
+  }
+ ],
+ "audio": {
+  "status": "prototype measured; no main bar yet",
+  "summary": "Prototype beats FLAC-12 on 8 of 10 corpus files (hash PASS); fm4 audio mode is still the bar to chase.",
+  "rows": [
+   {
+    "label": "sketch (dual-mono WAV, 63.8 s)",
+    "holopress": 2957583,
+    "flac12": 3253356,
+    "best_known": 2883865,
+    "best_known_name": "fm4 audio"
+   },
+   {
+    "label": "footage-aac (AAC-decoded ambient, 18.0 s)",
+    "holopress": 1200841,
+    "flac12": 1205250,
+    "best_known": 1126760,
+    "best_known_name": "fm4 audio"
+   }
+  ],
+  "caveats": "Exact = vs decoded PCM. Sketch is dual-mono (L==R), footage-aac is AAC-decoded; no true-stereo or 24-bit master measured yet, so no headline AUDIO bar until that corpus exists."
+ },
+ "journey": [
+  {
+   "label": "IMAGES \u2014 shader/cathedral art, 6 pieces",
+   "raw": 3110400,
+   "raw_note": "raw pixels",
+   "competitor": 474580,
+   "competitor_name": "WebP lossless",
+   "holopress": 384899
+  },
+  {
+   "label": "VIDEO \u2014 alpha VJ clip, 250 frames",
+   "raw": 2073600000,
+   "raw_note": "raw pixels",
+   "competitor": 79409634,
+   "competitor_name": "FFV1",
+   "holopress": 66285868
   }
  ],
  "speed": [
@@ -140,24 +179,16 @@
    "label": "Video encode, 250-frame alpha clip",
    "value": "~4 min",
    "note": "archive tier, not realtime"
-  }
- ],
- "journey": [
-  {
-   "label": "IMAGES \u2014 shader/cathedral art, 6 pieces",
-   "raw": 3110400,
-   "raw_note": "raw pixels",
-   "competitor": 474580,
-   "competitor_name": "WebP lossless",
-   "holopress": 428429
   },
   {
-   "label": "VIDEO \u2014 alpha VJ clip, 250 frames",
-   "raw": 2073600000,
-   "raw_note": "raw pixels",
-   "competitor": 79409634,
-   "competitor_name": "FFV1",
-   "holopress": 66285868
+   "label": "Image archive tier decode (fm4 engine)",
+   "value": "minutes on big frames",
+   "note": "alpha-1 ~110 s, footage-3 ~256 s decode \u2014 size tier, not edit tier; fast tier is the practical one"
+  },
+  {
+   "label": "Audio prototype decode",
+   "value": "36-74x realtime",
+   "note": "encode ~1.4x realtime on sketch; FLAC-12 encode is far faster"
   }
  ]
 }
