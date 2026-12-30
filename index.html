@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>HoloPress — smallest files, zero pixels lost</title>
+<meta name="description" content="HoloPress: lossless image and video compression for everyone — smaller files for storage, editing, and rendering, with every pixel kept. By Joshua Garrett Watts / Holowatts.">
 <style>
   :root{--bg:#0b0b0d;--card:#15151a;--line:#2a2a33;--txt:#f2ead8;--mut:#a49a83;--gold:#fcb507;--win:#7ee787;--lose:#ff9d5c}
   *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,sans-serif}
@@ -60,15 +61,36 @@
   <h1>Holo<span>Press</span></h1>
   <p class="tag"><b>The smallest possible image and video files — without losing a single pixel.</b></p>
   <p>Every file has a smallest size it can possibly be. HoloPress is closing the gap to that
-  minimum, for images and for video. Smaller files mean cheaper storage, cheaper editing and
-  rendering, and files that just play — everywhere, for everyone.</p>
+  minimum, for images and for video — for anyone who stores, shoots, edits, renders, or shares
+  pictures and footage. Smaller lossless files mean cheaper storage, lighter editing, cheaper
+  rendering, and files that play everywhere, with nothing thrown away to get there.</p>
   <p class="sub">By <b>Joshua Garrett Watts / Holowatts</b>. Every number here is verified:
   unzip a HoloPress file and you get the original back, pixel for pixel, transparency included.</p>
 
+
   <div class="mainbars" id="mainbars"><p class="note">Loading progress…</p></div>
 
+  <div class="goals">
+    <div class="goal">
+      <div class="num">WHY SMALLER MATTERS</div>
+      <h3>Storage, editing, rendering</h3>
+      <p>Photo libraries, camera footage, artwork, and archives all cost money to keep and
+      time to move. Every percent saved is paid back on every drive, upload, edit, and render —
+      without giving up a single pixel.</p>
+    </div>
+    <div class="goal">
+      <div class="num">TESTED ON REAL CONTENT</div>
+      <h3>Not one kind of file</h3>
+      <p>Cathedral art, photos, smooth gradients, flat graphics, grainy 4K footage, transparent
+      images and clips, even pure noise as the worst case. Each kind is measured separately
+      below — no cherry-picked demo file.</p>
+    </div>
+  </div>
+
   <div class="journey card">
-    <p style="margin-top:0"><b>Where we are, where we're going.</b> Each step down is a
+    <p style="margin-top:0"><b>Where we are, where we're going — two worked examples.</b>
+    One image set, one video clip, picked from the wider test set below (photos, gradients,
+    grain footage, and the rest). Each step down is a
     smaller file. The last step is the honest part: the true smallest size (the entropy
     floor) is somewhere below where we are now, and nobody knows exactly where.
     Every improvement shrinks our gold bar toward it.</p>
@@ -82,14 +104,15 @@
     <div class="goal">
       <div class="num">GOAL 1</div>
       <h3>Best lossless image compression</h3>
-      <p>Beat WebP and JPEG XL — the current champions — on real artwork, photos, and
-      transparent (alpha) images.</p>
+      <p>Beat WebP and JPEG XL — the current champions — across the board: artwork, photos,
+      gradients, graphics, and transparent (alpha) images.</p>
     </div>
     <div class="goal">
       <div class="num">GOAL 2</div>
       <h3>Best lossless video compression</h3>
-      <p>Beat FFV1 — the archive standard — on real video, including transparent VJ clips
-      that most formats can't even store.</p>
+      <p>Beat FFV1 — the archive standard — on real footage of every kind: grainy camera
+      video, screen and graphics content, and transparent clips that most formats
+      can't even store.</p>
     </div>
   </div>
 
@@ -120,8 +143,9 @@
   <h2>What's beaten, what's left</h2>
   <div class="card">
     <ul>
-      <li><b>Beaten:</b> WebP lossless on shader/cathedral art (−9.7%), gradients (−67%), flat shapes (−19%).
-          FFV1 on alpha VJ video (−16.5%, exact alpha). WebP fails the exact-alpha check on every alpha frame — it silently rewrites invisible pixels. HoloPress names its exact and visual tiers instead.</li>
+      <li><b>Beaten:</b> WebP lossless on cathedral art (−9.7%), gradients (−67%), flat shapes (−19%).
+          FFV1 on a transparent (alpha) video clip (−16.5%, exact alpha) — one test among the
+          photos, gradients, and grain footage above. WebP fails the exact-alpha check on every transparent frame — it silently rewrites invisible pixels. HoloPress names its exact and visual tiers instead.</li>
       <li><b>Left:</b> JPEG XL still wins real photo/alpha frames (gap down to +4.8% on the latest fix).
           4K grain is hard for everyone. Video decode at 7.9 fps needs to get faster for editing.</li>
       <li><b>Honest rules:</b> exact-vs-visual named, never-expand (output never bigger than the raw file + 9 bytes),
@@ -162,6 +186,20 @@ cc -O3 -o holopress9 holopress9.c -lm -l:libzstd.so.1</pre>
 </main>
 <script>
 const fmt = n => n.toLocaleString('en-US');
+// Plain-language display names for bench rows (numbers in data.json unchanged):
+// the transparent clip is one test example among many, not the headline.
+const DISPLAY_LABELS = {
+  'Shader / cathedral art (Joshua\'s content)': 'Cathedral art (6 pieces)',
+  'Alpha VJ frames (real, exact)': 'Transparent (alpha) frames — real clip frames, exact',
+  'Alpha VJ video, full clip 250 frames exact': 'Transparent (alpha) video — full 250-frame clip, exact',
+  'IMAGES — shader/cathedral art, 6 pieces': 'IMAGES — cathedral art, 6 pieces',
+  'VIDEO — alpha VJ clip, 250 frames': 'VIDEO — transparent clip, 250 frames (one test example)',
+  'Video decode, 1080p alpha': 'Video decode, 1080p transparent clip',
+  'Image decode, 1080p alpha frame': 'Image decode, 1080p transparent frame',
+  'Image encode, 1080p alpha frame (fast tier)': 'Image encode, 1080p transparent frame (fast tier)',
+  'Video encode, 250-frame alpha clip': 'Video encode, 250-frame transparent clip'
+};
+const disp = label => DISPLAY_LABELS[label] || label;
 function row(r, compName){
   const gap = (r.holopress - r.floor) / r.floor * 100;
   const fill = Math.min(100, r.floor / r.holopress * 100);
@@ -173,7 +211,7 @@ function row(r, compName){
     vs <= 0 ? `<span class="win">winning — ${Math.abs(vs).toFixed(1)}% smaller than ${compName}</span>` :
               `<span class="lose">${vs.toFixed(1)}% behind ${compName}</span>`;
   return `<div class="row">
-    <div class="lab"><b>${r.label}</b>
+    <div class="lab"><b>${disp(r.label)}</b>
       <span class="gap">${gap <= 0.05 ? 'smallest size measured' : '+' + gap.toFixed(1) + '% above smallest measured'}
       ${verdict ? ' · ' + verdict : ''}</span></div>
     <div class="bar"><div class="fill" style="width:${fill}%"></div>
@@ -207,7 +245,7 @@ function journeyBar(j){
       <div class="lab"><span class="who">${who}</span><span class="size">${size}</span></div>
       <div class="jbar"><div class="${cls}" style="width:${width}%"></div></div>
     </div>`;
-  return `<h3>${j.label}</h3>` +
+  return `<h3>${disp(j.label)}</h3>` +
     step(`<b>Raw</b> — ${j.raw_note}, uncompressed`, mb(j.raw), 'raw', 100) +
     `<div class="jarrow">↓ best competitor squeezes it to</div>` +
     step(`<b>${j.competitor_name}</b> — best competitor`, mb(j.competitor), 'compb', w(j.competitor)) +
@@ -231,9 +269,9 @@ fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(
   document.getElementById('video').innerHTML =
     d.video.map(r => row(r, r.competitor_name)).join('');
   document.getElementById('speed').innerHTML =
-    d.speed.map(s => `<p><b>${s.label}:</b> ${s.value} <span class="note">— ${s.note}</span></p>`).join('');
+    d.speed.map(s => `<p><b>${disp(s.label)}:</b> ${s.value} <span class="note">— ${s.note}</span></p>`).join('');
   document.getElementById('stamp').textContent =
-    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 5`;
+    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 6`;
 }).catch(e => {
   document.getElementById('images').innerHTML = '<p class="note">Bench data failed to load — see REPORT.md.</p>';
 });
