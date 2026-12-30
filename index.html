@@ -9,55 +9,106 @@
 <title>HoloPress — Lossless media compression, pushing towards the limit.</title>
 <meta name="description" content="HoloPress: Lossless media compression, pushing towards the limit. Three fronts — images, video, and audio (new front, being measured). Smaller files for storage, editing, and rendering, with nothing thrown away. By Joshua Garrett Watts / Holowatts.">
 <style>
-  :root{--bg:#000;--card:#0a0a0a;--line:#262626;--txt:#fff;--mut:#a8a8a8;--dim:#6f6f6f}
+  :root{
+    --bg:#000;--txt:#fff;--mut:#c3cbe8;--dim:#8b93b8;
+    --teal:#19f2d6;--blue:#38b6ff;--purple:#a855ff;--green:#5df06b;--yellow:#ffe95a;
+    --iri:linear-gradient(90deg,var(--purple),var(--blue),var(--teal),var(--green),var(--yellow));
+    --iri-diag:linear-gradient(135deg,var(--purple),var(--blue) 30%,var(--teal) 55%,var(--green) 78%,var(--yellow));
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  html{background:#000}
+  body{margin:0;color:var(--txt);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(900px 520px at 12% -80px,rgba(25,242,214,.20),transparent 62%),
+      radial-gradient(900px 560px at 88% -60px,rgba(168,85,255,.24),transparent 62%),
+      radial-gradient(760px 620px at 50% 780px,rgba(56,182,255,.13),transparent 65%),
+      radial-gradient(820px 700px at 6% 62%,rgba(93,240,107,.08),transparent 65%),
+      radial-gradient(820px 700px at 96% 84%,rgba(255,233,90,.07),transparent 65%),
+      #000}
+  ::selection{background:rgba(25,242,214,.4)}
   main{max-width:880px;margin:0 auto;padding:0 20px 72px}
-  .topbar{display:flex;align-items:center;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
-  .topbar img{width:26px;height:auto;display:block}
+  .topbar{display:flex;align-items:center;gap:12px;padding:22px 0;position:relative}
+  .topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--iri);opacity:.85;box-shadow:0 0 14px rgba(25,242,214,.55)}
+  .topbar img{width:26px;height:auto;display:block;filter:drop-shadow(0 0 7px rgba(25,242,214,.8)) drop-shadow(0 0 14px rgba(168,85,255,.55))}
   .topbar .brand{font-weight:700;letter-spacing:.34em;font-size:.82rem}
-  .topbar .where{margin-left:auto;color:var(--dim);letter-spacing:.22em;font-size:.72rem;font-weight:600}
+  .topbar .where{margin-left:auto;letter-spacing:.22em;font-size:.72rem;font-weight:700;
+    background:var(--iri);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero{text-align:center;padding:52px 0 8px}
-  .hero .logo{width:104px;height:auto;display:block;margin:0 auto 26px}
-  h1{font-size:clamp(2.6rem,9vw,4.4rem);line-height:1;margin:0;letter-spacing:.14em;font-weight:800;text-transform:uppercase}
-  h1 span{color:var(--txt)}
-  .tag{font-size:clamp(1.12rem,3.4vw,1.4rem);line-height:1.45;margin:22px auto 0;max-width:640px;font-weight:600}
-  .lede{color:#d9d9d9;max-width:680px;margin:18px auto 0}
+  .hero .logo{width:104px;height:auto;display:block;margin:0 auto 26px;
+    filter:drop-shadow(0 0 10px rgba(25,242,214,.85)) drop-shadow(0 0 30px rgba(168,85,255,.65)) drop-shadow(0 0 54px rgba(56,182,255,.4))}
+  h1{font-size:clamp(2.6rem,9vw,4.4rem);line-height:1;margin:0 auto;width:fit-content;max-width:100%;letter-spacing:.14em;font-weight:800;text-transform:uppercase;
+    background:linear-gradient(92deg,var(--purple),var(--blue) 28%,var(--teal) 52%,var(--green) 76%,var(--yellow));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 22px rgba(56,182,255,.35));animation:iri-shift 9s ease-in-out infinite alternate}
+  @keyframes iri-shift{from{filter:drop-shadow(0 0 22px rgba(56,182,255,.35)) hue-rotate(-14deg)}to{filter:drop-shadow(0 0 22px rgba(168,85,255,.4)) hue-rotate(14deg)}}
+  @media(prefers-reduced-motion:reduce){h1{animation:none}}
+  .tag{font-size:clamp(1.12rem,3.4vw,1.4rem);line-height:1.45;margin:22px auto 0;max-width:640px;font-weight:600;color:#fff;
+    text-shadow:0 0 18px rgba(25,242,214,.35)}
+  .lede{color:#e6eaff;max-width:680px;margin:26px auto 0}
   .sub{color:var(--mut);max-width:680px;margin:14px auto 0}
   .sub b{color:var(--txt)}
-  .art{margin:38px 0 6px}
-  .art .strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-  .art img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#000}
-  .art figcaption{color:var(--dim);font-size:.85rem;margin-top:10px;text-align:center;letter-spacing:.04em}
-  @media(max-width:640px){.art .strip{grid-template-columns:1fr}.art .strip img:nth-child(n+2){display:none}}
-  h2{margin:2.4em 0 .7em;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:.45em}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin:14px 0}
+  .art{margin:34px 0 6px}
+  .art .strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .art .frame{padding:2px;border-radius:12px;background:var(--iri-diag);
+    box-shadow:0 0 26px rgba(25,242,214,.35),0 0 58px rgba(168,85,255,.28),0 14px 40px rgba(0,0,0,.7)}
+  .art .frame:nth-child(2){background:linear-gradient(135deg,var(--blue),var(--purple) 45%,var(--teal) 80%,var(--green));
+    box-shadow:0 0 26px rgba(168,85,255,.4),0 0 58px rgba(56,182,255,.3),0 14px 40px rgba(0,0,0,.7)}
+  .art .frame:nth-child(3){background:linear-gradient(135deg,var(--teal),var(--green) 40%,var(--yellow) 75%,var(--purple));
+    box-shadow:0 0 26px rgba(93,240,107,.32),0 0 58px rgba(255,233,90,.2),0 14px 40px rgba(0,0,0,.7)}
+  .art img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:10px;background:#000}
+  .art figcaption{color:var(--dim);font-size:.85rem;margin-top:14px;text-align:center;letter-spacing:.04em}
+  @media(max-width:640px){
+    .art .strip{grid-template-columns:1fr 1fr}
+    .art .frame:first-child{grid-column:1/-1}
+  }
+  h2{margin:2.4em 0 .7em;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;padding-bottom:.45em;position:relative}
+  h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--iri);opacity:.75;box-shadow:0 0 12px rgba(56,182,255,.5)}
+  .card,.goal{border-radius:12px;padding:20px;position:relative;
+    background:linear-gradient(160deg,rgba(56,182,255,.09),rgba(168,85,255,.07) 45%,rgba(25,242,214,.05)),rgba(6,8,20,.88);
+    border:1px solid rgba(96,140,255,.32);
+    box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 26px rgba(56,182,255,.12),0 16px 44px rgba(0,0,0,.55)}
+  .card{margin:14px 0}
   .goals{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
   .goals.three{grid-template-columns:1fr 1fr 1fr}
   @media(max-width:640px){.goals,.goals.three{grid-template-columns:1fr}}
-  .front-note{border:1px dashed #3a3a3a;border-radius:6px;padding:16px 18px;margin:0 0 6px}
+  .front-note{border-radius:12px;padding:16px 18px;margin:0 0 6px;
+    border:1.5px dashed rgba(168,85,255,.65);
+    background:linear-gradient(150deg,rgba(168,85,255,.13),rgba(25,242,214,.07)),rgba(6,8,20,.85);
+    box-shadow:0 0 26px rgba(168,85,255,.22)}
   .front-note .lab{align-items:baseline}
   .front-note .lab b{font-size:1.3rem;letter-spacing:.1em}
-  .front-note .state{color:var(--mut);font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase}
-  .goal{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
-  .goal .num{color:var(--dim);font-weight:700;font-size:.78rem;letter-spacing:.24em}
+  .front-note .state{font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase;
+    background:var(--iri);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .goal .num{font-weight:700;font-size:.78rem;letter-spacing:.24em;color:var(--teal);text-shadow:0 0 12px rgba(25,242,214,.6)}
+  .goals .goal:nth-child(2) .num{color:var(--purple);text-shadow:0 0 12px rgba(168,85,255,.65)}
+  .goals.three .goal:nth-child(1) .num{color:var(--teal)}
+  .goals.three .goal:nth-child(2) .num{color:var(--blue);text-shadow:0 0 12px rgba(56,182,255,.65)}
+  .goals.three .goal:nth-child(3) .num{color:var(--yellow);text-shadow:0 0 12px rgba(255,233,90,.55)}
   .goal h3{margin:.35em 0 .4em;font-size:1.18rem}
   .goal p{margin:0;color:var(--mut)}
   .legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:.92rem;margin:10px 0 2px}
   .sw{display:inline-block;width:26px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px}
   .row{margin:20px 0} .lab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .lab b{font-weight:650} .gap{font-variant-numeric:tabular-nums;color:var(--mut)}
-  .win{color:#fff;font-weight:650} .lose{color:var(--dim)}
-  .bar{position:relative;height:20px;background:#1c1c1c;border-radius:4px;margin:7px 0 5px;overflow:hidden}
-  .fill{position:absolute;inset:0 auto 0 0;background:#fff;border-radius:4px}
-  .comp{position:absolute;top:0;bottom:0;width:3px;background:#8a8a8a;box-shadow:0 0 0 1px #000}
-  .mainbars{margin:40px 0 6px;border-top:1px solid var(--line);padding-top:30px}
+  .win{color:var(--green);font-weight:650;text-shadow:0 0 12px rgba(93,240,107,.5)}
+  .lose{color:#c9a7ff}
+  .bar{position:relative;height:20px;border-radius:5px;margin:7px 0 5px;overflow:hidden;
+    background:linear-gradient(90deg,rgba(72,28,175,.35),rgba(35,80,235,.22) 55%,rgba(0,195,200,.16));
+    box-shadow:inset 0 0 0 1px rgba(96,140,255,.3)}
+  .fill{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--iri);
+    box-shadow:0 0 16px rgba(25,242,214,.65),0 0 34px rgba(168,85,255,.4)}
+  .comp{position:absolute;top:0;bottom:0;width:3px;background:var(--yellow);
+    box-shadow:0 0 0 1px #000,0 0 10px rgba(255,233,90,.95)}
+  .mainbars{margin:40px 0 6px;padding-top:30px;position:relative}
+  .mainbars::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--iri);opacity:.75;box-shadow:0 0 12px rgba(25,242,214,.5)}
   .mainbar{margin:0 0 26px}
   .mainbar .lab{align-items:baseline}
   .mainbar .lab b{font-size:1.3rem;letter-spacing:.1em}
-  .mainbar .pct{font-size:1.9rem;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
-  .mainbar .bar{height:38px;border-radius:6px}
-  .mainbar .fill{border-radius:6px}
+  .mainbar .pct{font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums;
+    background:var(--iri);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 14px rgba(25,242,214,.4))}
+  .mainbar .bar{height:38px;border-radius:8px}
+  .mainbar .fill{border-radius:8px}
   .mainbar .note{font-size:.92rem}
   .note{color:var(--mut);font-size:.88rem}
   .journey{margin:26px 0 8px}
@@ -67,20 +118,24 @@
   .jstep .lab .who{color:var(--mut)}
   .jstep .lab .who b{color:var(--txt)}
   .jstep .size{font-variant-numeric:tabular-nums;white-space:nowrap}
-  .jbar{height:16px;background:#161616;border-radius:3px;margin-top:4px;overflow:hidden}
-  .jbar>div{height:100%;border-radius:3px;min-width:6px}
-  .jbar .raw{background:#3d3d3d}
-  .jbar .compb{background:#8a8a8a}
-  .jbar .hpb{background:#fff}
-  .jbar .unk{background:repeating-linear-gradient(45deg,#333 0 8px,#1a1a1a 8px 16px);width:22%}
+  .jbar{height:16px;border-radius:4px;margin-top:4px;overflow:hidden;
+    background:rgba(35,50,120,.28);box-shadow:inset 0 0 0 1px rgba(96,140,255,.25)}
+  .jbar>div{height:100%;border-radius:4px;min-width:6px}
+  .jbar .raw{background:linear-gradient(90deg,#2a1660,#3b2a86)}
+  .jbar .compb{background:linear-gradient(90deg,#8a6d1f,var(--yellow));box-shadow:0 0 12px rgba(255,233,90,.45)}
+  .jbar .hpb{background:var(--iri);box-shadow:0 0 16px rgba(25,242,214,.65)}
+  .jbar .unk{background:repeating-linear-gradient(45deg,rgba(168,85,255,.5) 0 8px,rgba(20,10,50,.9) 8px 16px);width:22%}
   .jarrow{color:var(--dim);font-size:.85rem;margin:2px 0 2px 2px}
-  code{background:#1c1c1c;padding:1px 6px;border-radius:4px}
-  pre{background:#050505;border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto;font-size:.88rem}
-  a{color:#fff;text-decoration-color:#555;text-underline-offset:3px}
-  a:hover{text-decoration-color:#fff}
+  code{background:rgba(56,182,255,.14);color:#bfe9ff;padding:1px 6px;border-radius:4px}
+  pre{background:rgba(4,6,18,.92);border:1px solid rgba(96,140,255,.32);border-radius:10px;padding:14px;overflow:auto;font-size:.88rem;
+    box-shadow:0 0 22px rgba(56,182,255,.12)}
+  a{color:var(--teal);text-decoration-color:rgba(168,85,255,.7);text-underline-offset:3px}
+  a:hover{color:var(--yellow);text-decoration-color:var(--yellow);text-shadow:0 0 12px rgba(255,233,90,.5)}
   ul{padding-left:1.2em} li{margin:.4em 0}
-  .foot{margin-top:56px;border-top:1px solid var(--line);padding-top:28px;text-align:center}
-  .foot img{width:44px;height:auto;display:block;margin:0 auto 14px}
+  .foot{margin-top:56px;padding-top:28px;text-align:center;position:relative}
+  .foot::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--iri);opacity:.75;box-shadow:0 0 12px rgba(168,85,255,.5)}
+  .foot img{width:44px;height:auto;display:block;margin:0 auto 14px;
+    filter:drop-shadow(0 0 8px rgba(25,242,214,.8)) drop-shadow(0 0 20px rgba(168,85,255,.55))}
   .stamp{color:var(--dim);font-size:.85rem;margin:0}
 </style>
 </head>
@@ -96,6 +151,15 @@
     <h1>Holo<span>Press</span></h1>
     <p class="tag">Lossless media compression, pushing towards the limit.</p>
   </div>
+
+  <figure class="art">
+    <div class="strip">
+      <div class="frame"><img src="assets/cathedral-coffer-iri.jpg" alt="Cathedral artwork by Holowatts, glowing teal, blue, purple, green, and yellow on black"></div>
+      <div class="frame"><img src="assets/cathedral-mirror-iri.jpg" alt="Cathedral artwork by Holowatts, glowing purple and blue on black" loading="lazy"></div>
+      <div class="frame"><img src="assets/cathedral-rose-iri.jpg" alt="Cathedral artwork by Holowatts, glowing teal and green on black" loading="lazy"></div>
+    </div>
+    <figcaption>Cathedral art — one of the real test sets below, in its iridescent colours.</figcaption>
+  </figure>
   <p class="lede">Every file has a smallest size it can possibly be. HoloPress is closing the gap to that
   minimum on three fronts — images, video, and audio — for anyone who stores, shoots, edits, renders, or shares
   pictures, footage, and sound. Smaller lossless files mean cheaper storage, lighter editing, cheaper
@@ -106,14 +170,6 @@
   or bar here yet.</p>
 
 
-  <figure class="art">
-    <div class="strip">
-      <img src="assets/cathedral-coffer.jpg" alt="Cathedral artwork by Holowatts, in black and white" loading="lazy">
-      <img src="assets/cathedral-mirror.jpg" alt="Cathedral artwork by Holowatts, in black and white" loading="lazy">
-      <img src="assets/cathedral-rose.jpg" alt="Cathedral artwork by Holowatts, in black and white" loading="lazy">
-    </div>
-    <figcaption>Cathedral art — one of the real test sets below, shown in black and white.</figcaption>
-  </figure>
 
   <div class="mainbars" id="mainbars"><p class="note">Loading progress…</p></div>
   <div class="front-note">
@@ -144,7 +200,7 @@
     grain footage, and the rest). Each step down is a
     smaller file. The last step is the honest part: the true smallest size (the entropy
     floor) is somewhere below where we are now, and nobody knows exactly where.
-    Every improvement shrinks our white bar toward it.</p>
+    Every improvement shrinks our iridescent bar toward it.</p>
     <div id="journey"></div>
     <p class="note" style="margin-bottom:0">Bar lengths are squeezed so the huge raw size
     and the tiny compressed sizes fit on one screen — the numbers are the real measured
@@ -175,12 +231,12 @@
   </div>
 
   <div class="card">
-    <p style="margin-top:0"><b>How to read the bars:</b> a full white bar means HoloPress is at the
-    smallest size anyone has measured for that kind of content. The white tick is the best
-    competitor. If white passes the tick, we're winning.</p>
+    <p style="margin-top:0"><b>How to read the bars:</b> a full iridescent bar means HoloPress is at the
+    smallest size anyone has measured for that kind of content. The yellow tick is the best
+    competitor. If the iridescent bar passes the tick, we're winning.</p>
     <div class="legend">
-      <span><span class="sw" style="background:#fff"></span>HoloPress</span>
-      <span><span class="sw" style="background:#8a8a8a;width:4px"></span>best competitor</span>
+      <span><span class="sw" style="background:linear-gradient(90deg,#a855ff,#38b6ff,#19f2d6,#5df06b,#ffe95a);box-shadow:0 0 10px rgba(25,242,214,.7)"></span>HoloPress</span>
+      <span><span class="sw" style="background:#ffe95a;width:4px;box-shadow:0 0 8px rgba(255,233,90,.9)"></span>best competitor</span>
       <span>full bar = smallest size measured so far</span>
     </div>
     <p style="margin-bottom:0"><b>Honest by design:</b> "exact" means every pixel comes back,
@@ -342,7 +398,7 @@ fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(
   document.getElementById('speed').innerHTML =
     d.speed.map(s => `<p><b>${disp(s.label)}:</b> ${s.value} <span class="note">— ${s.note}</span></p>`).join('');
   document.getElementById('stamp').textContent =
-    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 8`;
+    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 9`;
 }).catch(e => {
   document.getElementById('images').innerHTML = '<p class="note">Bench data failed to load — see REPORT.md.</p>';
 });
