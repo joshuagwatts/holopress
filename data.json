@@ -1,7 +1,7 @@
 {
  "creator": "Joshua Garrett Watts / Holowatts",
  "updated": "2026-12-30",
- "bench_finished": "2026-12-30 (archive routing v2 beats JPEG XL on all 8 real frames; decoder hardened + fuzzed; audio parked, hash PASS)",
+ "bench_finished": "2026-12-30 (Drive corpus broadening: 12 real items \u2014 photos/screenshot/flat logos, hash PASS; photo+screenshot smallest measured)",
  "image_classes": [
   {
    "id": "gradient",
@@ -77,7 +77,7 @@
   },
   {
    "id": "photo",
-   "label": "Photo-like images",
+   "label": "Photo-like images (synthetic)",
    "items": 1,
    "holopress": 120391,
    "best_competitor": 118816,
@@ -89,7 +89,7 @@
   },
   {
    "id": "flat",
-   "label": "Flat shapes / graphics",
+   "label": "Flat shapes / graphics (synthetic)",
    "items": 1,
    "holopress": 444,
    "best_competitor": 401,
@@ -98,6 +98,42 @@
    "cjxl": 401,
    "floor": 401,
    "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
+  },
+  {
+   "id": "screenshot",
+   "label": "Screenshot (real)",
+   "items": 1,
+   "holopress": 242714,
+   "best_competitor": 292922,
+   "webp": 301920,
+   "webp_exact_fail": false,
+   "cjxl": 292922,
+   "floor": 242714,
+   "floor_note": "archive tier smallest measured; exact vs decoded pixels (JPEG source)"
+  },
+  {
+   "id": "photo-real",
+   "label": "Photos (real, 6 images)",
+   "items": 6,
+   "holopress": 11920961,
+   "best_competitor": 13252266,
+   "webp": 13967540,
+   "webp_exact_fail": false,
+   "cjxl": 13252266,
+   "floor": 11920961,
+   "floor_note": "real photo corpus (JPEG/PNG sources, exact vs decoded pixels); HoloPress smallest on all 6 vs WebP/JPEG XL; archive tier only on 2 of 6 (rest >6.5MP), true floor lower"
+  },
+  {
+   "id": "flat-real",
+   "label": "Flat graphics / logos (real)",
+   "items": 4,
+   "holopress": 773148,
+   "best_competitor": 811319,
+   "webp": null,
+   "webp_exact_fail": true,
+   "cjxl": 811319,
+   "floor": 764193,
+   "floor_note": "4 of 5 logo/flat items measured (24MP logo HoloPress encode timed out/OOM parallel; JPEG XL 57,633 exact); WebP fails exact alpha on transparent logos"
   }
  ],
  "video": [
