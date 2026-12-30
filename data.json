@@ -13,7 +13,8 @@
    "webp_exact_fail": false,
    "cjxl": 14313,
    "floor": 511,
-   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
+   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower",
+   "tier": "mainline tier \u2014 no archive-tier run"
   },
   {
    "id": "shader/cathedral",
@@ -25,7 +26,8 @@
    "webp_exact_fail": false,
    "cjxl": 585260,
    "floor": 384899,
-   "floor_note": "archive tier (fm4 engine) on all 6 pieces; fast tier alone 428,429 B. Floor = best measured; true floor is lower"
+   "floor_note": "archive tier (fm4 engine) on all 6 pieces; fast tier alone 428,429 B. Floor = best measured; true floor is lower",
+   "tier": "ARCHIVE TIER (fm4 engine, slow decode) \u2014 fast tier alone 428,429 B"
   },
   {
    "id": "alpha-vj",
@@ -37,7 +39,8 @@
    "webp_exact_fail": true,
    "cjxl": 974409,
    "floor": 955448,
-   "floor_note": "archive tier routing v2 (alpha plane as image + level 5) beats JPEG XL exact on all 4 frames, total -1.95%. Floor = best measured; true floor is lower"
+   "floor_note": "archive tier routing v2 (alpha plane as image + level 5) beats JPEG XL exact on all 4 frames, total -1.95%. Floor = best measured; true floor is lower",
+   "tier": "ARCHIVE TIER (routing v2, slow decode)"
   },
   {
    "id": "grain-camera",
@@ -49,7 +52,8 @@
    "webp_exact_fail": false,
    "cjxl": 21445741,
    "floor": 20598729,
-   "floor_note": "archive tier (subtract-green routing + level 5) beats JPEG XL exact on all 4 frames, total -3.95%. Floor = best measured; true floor is lower"
+   "floor_note": "archive tier (subtract-green routing + level 5) beats JPEG XL exact on all 4 frames, total -3.95%. Floor = best measured; true floor is lower",
+   "tier": "ARCHIVE TIER (subtract-green routing, slow decode)"
   },
   {
    "id": "noise",
@@ -61,7 +65,8 @@
    "webp_exact_fail": false,
    "cjxl": 629236,
    "floor": 589824,
-   "floor_note": "model floor: raw bytes; noise has no structure to remove"
+   "floor_note": "model floor: raw bytes; noise has no structure to remove",
+   "tier": "mainline tier \u2014 no archive-tier run"
   },
   {
    "id": "alpha-synthetic",
@@ -73,7 +78,8 @@
    "webp_exact_fail": true,
    "cjxl": 838166,
    "floor": 826726,
-   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
+   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower",
+   "tier": "mainline tier \u2014 no archive-tier run \u00b7 STILL BEHIND"
   },
   {
    "id": "photo",
@@ -85,7 +91,8 @@
    "webp_exact_fail": false,
    "cjxl": 119596,
    "floor": 113800,
-   "floor_note": "model floor: iid noise sigma6 alone is ~113.8 KB"
+   "floor_note": "model floor: iid noise sigma6 alone is ~113.8 KB",
+   "tier": "mainline tier \u2014 no archive-tier run \u00b7 STILL BEHIND"
   },
   {
    "id": "flat",
@@ -97,7 +104,8 @@
    "webp_exact_fail": false,
    "cjxl": 401,
    "floor": 401,
-   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower"
+   "floor_note": "floor estimate = best size anyone has measured here; true floor is lower",
+   "tier": "mainline tier \u2014 no archive-tier run \u00b7 STILL BEHIND"
   },
   {
    "id": "screenshot",
@@ -109,7 +117,8 @@
    "webp_exact_fail": false,
    "cjxl": 292922,
    "floor": 242714,
-   "floor_note": "archive tier smallest measured; exact vs decoded pixels (JPEG source)"
+   "floor_note": "archive tier smallest measured; exact vs decoded pixels (JPEG source)",
+   "tier": "ARCHIVE TIER (slow decode)"
   },
   {
    "id": "photo-real",
@@ -121,7 +130,8 @@
    "webp_exact_fail": false,
    "cjxl": 13252266,
    "floor": 11920961,
-   "floor_note": "real photo corpus (JPEG/PNG sources, exact vs decoded pixels); HoloPress smallest on all 6 vs WebP/JPEG XL; archive tier only on 2 of 6 (rest >6.5MP), true floor lower"
+   "floor_note": "real photo corpus (JPEG/PNG sources, exact vs decoded pixels); HoloPress smallest on all 6 vs WebP/JPEG XL; archive tier only on 2 of 6 (rest >6.5MP), true floor lower",
+   "tier": "ARCHIVE TIER on 2 of 6; rest mainline (archive skipped >6.5MP)"
   },
   {
    "id": "flat-real",
@@ -133,7 +143,8 @@
    "webp_exact_fail": true,
    "cjxl": 811319,
    "floor": 764193,
-   "floor_note": "4 of 5 logo/flat items measured (24MP logo HoloPress encode timed out/OOM parallel; JPEG XL 57,633 exact); WebP fails exact alpha on transparent logos"
+   "floor_note": "4 of 5 logo/flat items measured (24MP logo HoloPress encode timed out/OOM parallel; JPEG XL 57,633 exact); WebP fails exact alpha on transparent logos",
+   "tier": "mixed tiers \u2014 see note \u00b7 STILL BEHIND best-known"
   },
   {
    "id": "flat-drive",
@@ -145,7 +156,8 @@
    "webp_exact_fail": false,
    "cjxl": 1472436,
    "floor": 1384738,
-   "floor_note": "new class: hp6 flat mode total vs JPEG XL exact total (+0.42%); floor = best HoloPress size measured per item incl. archive routing (-5.96% vs cjxl), integration pending. Floor = best measured; true floor is lower"
+   "floor_note": "new class: hp6 flat mode total vs JPEG XL exact total (+0.42%); floor = best HoloPress size measured per item incl. archive routing (-5.96% vs cjxl), integration pending. Floor = best measured; true floor is lower",
+   "tier": "CANDIDATE flat mode \u2014 measured in lab, NOT installed in mainline/download \u00b7 STILL BEHIND cjxl total"
   }
  ],
  "video": [
@@ -156,7 +168,8 @@
    "best_competitor": 79409634,
    "competitor_name": "FFV1",
    "floor": 66285868,
-   "floor_note": "floor estimate = best measured (HoloPress v9, hash PASS); true floor lower"
+   "floor_note": "floor estimate = best measured (HoloPress v9, hash PASS); true floor lower",
+   "tier": "mainline v9"
   },
   {
    "id": "grain-video",
@@ -165,7 +178,8 @@
    "best_competitor": 71639232,
    "competitor_name": "FFV1",
    "floor": 57946080,
-   "floor_note": "hpG + variance-scale contexts, hash PASS, -19.1% vs FFV1. Floor = best measured; true floor is lower"
+   "floor_note": "hpG + variance-scale contexts, hash PASS, -19.1% vs FFV1. Floor = best measured; true floor is lower",
+   "tier": "CANDIDATE config (hpG + variance contexts) \u2014 NOT installed in mainline/download"
   }
  ],
  "audio": {
@@ -238,5 +252,6 @@
    "value": "36-74x realtime",
    "note": "encode ~1.4x realtime on sketch; FLAC-12 encode is far faster"
   }
- ]
+ ],
+ "status": "Candidates measured in the lab (merge round, cjxl-philosophy borrows, value-sets-in-G) are NOT installed in the mainline codec or the download zip yet. Rows labelled CANDIDATE are lab measurements; every other row is the installed mainline/archive tier named on the row."
 }

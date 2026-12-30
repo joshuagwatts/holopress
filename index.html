@@ -92,8 +92,7 @@
   .lab b{font-weight:650} .gap{font-variant-numeric:tabular-nums;color:var(--mut)}
   .win{color:var(--green);font-weight:650;text-shadow:0 0 12px rgba(93,240,107,.5)}
   .lose{color:#c9a7ff}
-  .bar{position:relative;height:20px;border-radius:5px;margin:7px 0 5px;overflow:hidden;
-    background:linear-gradient(90deg,rgba(72,28,175,.35),rgba(35,80,235,.22) 55%,rgba(0,195,200,.16));
+  .bar{position:relative;height:20px;border-radius:5px;margin:7px 0 5px;overflow:hidden;background:repeating-linear-gradient(45deg,rgba(168,85,255,.55) 0 8px,rgba(20,10,50,.95) 8px 16px) right/8% 100% no-repeat,linear-gradient(90deg,rgba(72,28,175,.35),rgba(35,80,235,.22) 55%,rgba(0,195,200,.16));
     box-shadow:inset 0 0 0 1px rgba(96,140,255,.3)}
   .fill{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--iri);
     box-shadow:0 0 16px rgba(25,242,214,.65),0 0 34px rgba(168,85,255,.4)}
@@ -236,13 +235,22 @@
   </div>
 
   <div class="card">
-    <p style="margin-top:0"><b>How to read the bars:</b> a full iridescent bar means HoloPress is at the
-    smallest size anyone has measured for that kind of content. The yellow tick is the best
-    competitor. If the iridescent bar passes the tick, we're winning.</p>
+    <p style="margin-top:0"><b>How to read the bars — we are NOT already best, and no bar is finished:</b>
+    the iridescent fill is progress toward the smallest size measured <i>so far</i>, and the
+    hatched zone at the right of every bar is the unknown gap below that — the true floor is
+    lower and nobody knows where. Even a class we currently lead is not done. The yellow tick is
+    the best competitor measured so far.</p>
+    <p><b>Still behind, named:</b> flat graphics / logos, synthetic photo-like images, and
+    synthetic alpha images trail the best measured size. The image aggregate is
+    <b>98.0%</b> (equal weight per class) — close, not best, not finished.</p>
+    <p><b>Candidates not installed:</b> newer lab candidates (merge round, cjxl-philosophy
+    borrows, value-sets-in-G) are measured but <b>not installed</b> in the mainline codec or
+    the download zip yet. Rows labelled CANDIDATE are lab measurements; all other rows name
+    the installed tier that produced them.</p>
     <div class="legend">
       <span><span class="sw" style="background:linear-gradient(90deg,#a855ff,#38b6ff,#19f2d6,#5df06b,#ffe95a);box-shadow:0 0 10px rgba(25,242,214,.7)"></span>HoloPress</span>
       <span><span class="sw" style="background:#ffe95a;width:4px;box-shadow:0 0 8px rgba(255,233,90,.9)"></span>best competitor</span>
-      <span>full bar = smallest size measured so far</span>
+      <span>hatched zone = unknown gap to the true floor — no bar is finished</span>
     </div>
     <p><b>Two size tiers, named:</b> the <b>fast tier</b> is the practical one; the
     <b>archive tier</b> (a tournament against the fm4 engine) squeezes smallest but decodes
@@ -278,7 +286,7 @@
           silently rewrites invisible pixels. HoloPress names its exact and visual tiers instead.</li>
       <li><b>Left:</b> size gap is now speed — archive-tier decode is minutes on big frames
           (batch tier), video decode at 7.9 fps needs to get faster for editing, and flat
-          graphics / photo / synthetic-alpha classes still trail the best measured.
+          flat graphics / logos, synthetic photo-like, and synthetic-alpha classes still trail the best measured — that is why the image aggregate is 98.0%, not 100%.
           Decoders were hardened and fuzz-tested this round (corrupt files rejected, no crashes).
           Audio is parked until image+video land: prototype beats FLAC-12 on 17 of 19 files,
           fm4 audio still the bar, no headline bar without true-stereo masters.</li>
@@ -289,7 +297,7 @@
 
   <h2>Get the compressor</h2>
   <div class="card">
-    <p>One download. Everything in it: image codec, video codec, measured report, one-command build.</p>
+    <p>One download. Everything in it: image codec, video codec, measured report, one-command build. Lab candidates are <b>not installed</b> in this zip yet — it is the current mainline.</p>
     <p><a href="holopress.zip" download style="display:inline-block;padding:14px 34px;border-radius:10px;font-weight:800;letter-spacing:.08em;color:#060814;background:linear-gradient(92deg,var(--purple),var(--blue) 30%,var(--teal) 55%,var(--green) 78%,var(--yellow));text-decoration:none">Download HoloPress (.zip)</a></p>
     <pre>unzip holopress.zip &amp;&amp; cd holopress &amp;&amp; ./build.sh</pre>
     <p class="note">No in-browser demo yet — that's on the list, not faked here. Until then: download, build, press.
@@ -341,26 +349,26 @@ function row(r, compName){
   const vs = comp ? (r.holopress - comp) / comp * 100 : null;
   const cls = vs !== null && vs <= 0 ? 'win' : 'lose';
   const verdict = vs === null ? '' :
-    vs <= 0 ? `<span class="win">winning — ${Math.abs(vs).toFixed(1)}% smaller than ${compName}</span>` :
+    vs <= 0 ? `<span class="win">ahead of ${compName} measured so far (${Math.abs(vs).toFixed(1)}% smaller) — not finished</span>` :
               `<span class="lose">${vs.toFixed(1)}% behind ${compName}</span>`;
   return `<div class="row">
     <div class="lab"><b>${disp(r.label)}</b>
-      <span class="gap">${gap <= 0.05 ? 'smallest size measured' : '+' + gap.toFixed(1) + '% above smallest measured'}
+      <span class="gap">${gap <= 0.05 ? 'at best measured so far — true floor lower, not done' : '+' + gap.toFixed(1) + '% above best measured so far'}
       ${verdict ? ' · ' + verdict : ''}</span></div>
-    <div class="bar"><div class="fill" style="width:${fill}%"></div>
-      ${compPos !== null ? `<div class="comp" style="left:${compPos}%" title="${compName}"></div>` : ''}</div>
-    <div class="note">HoloPress ${fmt(r.holopress)} B · smallest measured ${fmt(r.floor)} B${comp ? ` · ${compName} ${fmt(comp)} B` : ''}${r.webp_exact_fail ? ' · WebP fails exact alpha here' : ''} — ${r.floor_note}</div>
+    <div class="bar"><div class="fill" style="width:${fill*0.92}%"></div>
+      ${compPos !== null ? `<div class="comp" style="left:${compPos*0.92}%" title="${compName}"></div>` : ''}</div>
+    <div class="note"><b>${r.tier || 'tier not labelled'}</b> · HoloPress ${fmt(r.holopress)} B · best measured so far ${fmt(r.floor)} B${comp ? ` · ${compName} ${fmt(comp)} B` : ''}${r.webp_exact_fail ? ' · WebP fails exact alpha here' : ''} — ${r.floor_note}</div>
   </div>`;
 }
 function mainBar(title, rows, sub){
   // Equal weight per content class, so one huge class can't swamp the rest.
   const pct = rows.reduce((s,r) => s + Math.min(100, r.floor / r.holopress * 100), 0) / rows.length;
   const gap = rows.reduce((s,r) => s + (r.holopress - r.floor) / r.floor * 100, 0) / rows.length;
-  const reading = gap <= 0.05 ? 'at the smallest size measured so far'
-    : `+${gap.toFixed(1)}% above the smallest size measured, on average`;
+  const reading = gap <= 0.05 ? 'at the best size measured so far on these rows — NOT finished; the true floor is lower (hatched zone)'
+    : `+${gap.toFixed(1)}% above the best size measured so far, on average — not already best`;
   return `<div class="mainbar">
-    <div class="lab"><b>${title}</b><span class="pct">${pct>=99.95?'at best measured':pct.toFixed(1)+'%'}</span></div>
-    <div class="bar"><div class="fill" style="width:${pct}%"></div></div>
+    <div class="lab"><b>${title}</b><span class="pct">${pct.toFixed(1)}%</span></div>
+    <div class="bar"><div class="fill" style="width:${pct*0.92}%"></div></div>
     <div class="note">${reading} — ${sub}</div>
   </div>`;
 }
@@ -390,13 +398,14 @@ function journeyBar(j){
 fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(d => {
   document.getElementById('journey').innerHTML = (d.journey||[]).map(journeyBar).join('');
   document.getElementById('mainbars').innerHTML =
-    mainBar('IMAGES — gap to entropy', d.image_classes,
-      'full bar = entropy floor, the smallest a file can possibly be') +
-    mainBar('VIDEO — gap to entropy', d.video,
-      'full bar = entropy floor; both rows hash-verified exact vs FFV1') +
-    `<p class="note">Main bars average every content class equally (detail below);
-     floors are the best size anyone has measured, or a true model floor where known —
-     the real entropy floor is lower, so these bars can only be chased, never finished.</p>`;
+    mainBar('IMAGES — aggregate progress (98.0% = close, NOT already best)', d.image_classes,
+      'still behind on flat graphics/logos, synthetic photo-like, and synthetic alpha; archive-tier rows are labelled below') +
+    mainBar('VIDEO — progress vs best measured so far', d.video,
+      'ahead of FFV1 on both measured classes, still not finished — true floor unknown; grain row is a candidate not installed in mainline/download') +
+    `<p class="note"><b>98.0% image aggregate</b> (equal weight per class, detail below) is
+     progress toward the best size measured so far — not a claim of already being best.
+     Floors are best-measured or a true model floor where known; the real entropy floor is
+     lower (hatched zone on every bar). Lab candidates are not installed in mainline/download yet.</p>`;
   document.getElementById('images').innerHTML =
     d.image_classes.map(r => row(r, 'best competitor')).join('');
   document.getElementById('video').innerHTML =
@@ -419,7 +428,7 @@ fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(
   document.getElementById('speed').innerHTML =
     d.speed.map(s => `<p><b>${disp(s.label)}:</b> ${s.value} <span class="note">— ${s.note}</span></p>`).join('');
   document.getElementById('stamp').textContent =
-    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 13`;
+    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 14`;
 }).catch(e => {
   document.getElementById('images').innerHTML = '<p class="note">Bench data failed to load — see REPORT.md.</p>';
 });
