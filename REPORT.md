@@ -869,3 +869,52 @@ tournament vs combine base.
 Next: cascade in full Mode J, gctx in cascade D host, per-tile
 cascade gate, flat2 DP token choice, photo/footage predictor.
 Install/push still Joshua go.
+
+## Image round 2026-12-30g — 30f next levers (candidates only, no install/push)
+Creator: Joshua Garrett Watts / Holowatts. Five lanes on merge3 base,
+hash-exact SHA-256, never-worse tournament, site frozen. NOTE: four
+lanes independently took hdr[3]=14 — integrator must renumber
+(jcasc/cascgctx/tilegate/photopred); flatdp is format-free.
+- **Cascade in full Mode J (work-jcasc) KEEP gated**: stripped-J/SG
+  form wins, full-mask KILL (cluster init poison, RCT scout
+  cascade-blind). Fast 15 items -0.53%, archive 8 -1.25%;
+  alpha-photo 169,346 (cjxl gap +8.2%), cathedral six archive
+  404,200 (fm4 384,803, +5.0%). 356/356 PASS.
+- **Gctx in cascade D (work-cascgctx) KEEP**: max_error replaces
+  W/N-err slots + esc split; prevres KILL host-relative. Alpha-1..4
+  994,482->975,830 (-1.88%, cjxl gap +2.1%->+0.15%, fm4 +2.13%).
+  358/358 PASS.
+- **Per-tile cascade gate (work-tilegate) KEEP both-mode**: 64x64
+  tile-channel flags, fast 12 items -0.24%, flat-art-13 -4.0%
+  (cjxl +1.6%), alpha-cathedral 82,439. Replace-mode + encode-CPU
+  claim KILL; decode -12..-39%. 36/36 PASS.
+- **Flat2 DP tokens (work-flatdp) KEEP, no format change**: DP over
+  prev-token-class state, alternating empirical/true rANS costs.
+  Flat14 iso archive -2.67%, screenshot 281,070 (cjxl -4.0%),
+  flat-logo-10 71,628 (gap closed, cjxl -7.6%). 71/71 PASS.
+  Encode trial 4-5x greedy, decode unchanged.
+- **Photo/footage Mode P (work-photopred) KEEP**: per-channel x24
+  regime LS correction on MED, 25-tap stencil + cross-channel
+  terms. Footage-1 262,933 beats cjxl -1.5% (was +11-12% loss),
+  footage-3 +1.4%, alpha-photo 166,287 (+6.3%), photo-ish 116,727
+  beats cjxl/WebP. Guards tie; B/px gate skips cascade content.
+Next: merge five lanes (renumber hdr14s, resolve overlaps:
+jcasc vs tilegate vs cascgctx alpha/cathedral wins, photopred vs
+jcasc alpha-photo), full-corpus bench, fitted predictor inside
+G/cascade host. Install/push still Joshua go.
+
+## Image merge4 round 2026-12-30h (candidate only, no install/site push)
+Five 30g lanes merged into ONE candidate (work-merge4), hdr14
+collisions renumbered: jcasc=14, cascgctx=15 (9B, byte8 gctx),
+tilegate=16 (12B, hdr[8]=32), photopred=17, flatdp format-free
+(hdr13). HP_MERGE4=1 all lanes; plain/HP_MERGE3=1 byte-identical
+to merge3. Chained asserted patch scripts, regen byte-identical.
+Flatdp cascade-skip gate bug found by smoke + fixed (mirror
+regressed before fix). Full corpus hash-exact 140/140 PASS,
+never-worse vs merge3: fast 34 items 6,170,195 vs 6,311,036
+(-2.23%, 27W/7T/0L); archive 32 items 4,604,162 vs 4,717,338
+(-2.40%, 23/9/0); edit subset -0.13%. Cathedral six archive
+404,200 (fm4 384,803 bar, +5.0%); alpha-1..4 975,830 (-1.88%).
+Encode CPU up (more trials); scout-gate tuning next. Pushed to
+github joshuagwatts/holopress lab/ for Grok. Install/site still
+Joshua go.
