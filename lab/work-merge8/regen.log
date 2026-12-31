@@ -1,0 +1,24 @@
+patched holopress6.c 14 hunks
+patched mixg.inc.c 38 hunks
+patched mixg.inc.c 1 hunks
+patched holopress6.c 1 hunks
+patched mixg.inc.c 1 hunks
+patched mixg.inc.c 1 hunks
+ok
+patched ok 452297
+patched holopress6.c
+patched holopress6.c 487486
+patched holopress6.c 5 hunks
+merge8 wiring ok
+regen-built
+fe2c1369c2a93bb813a8f31a1d0336d8  holopress6.c
+94487d52cb5d9bda8c2ad95b1c1005c9  cascade.inc.c
+69e173eefb373bce6bf350d980cec2c3  cath.inc.c
+18eae064a276d274992440f7dd1e7400  escmix.inc.c
+cfdd79db77b78d8e065ec9d265eeefa6  fitpred.inc.c
+f8846e5fd3a7d4fd36e3180841a838ed  flat2.inc.c
+0ea6f05bd25840a31c5957ca518ffb33  mixg.inc.c
+f87c7d4c4e6b4a7d42c9aa8aa9d15457  photo.inc.c
+45a158c40d7fde23caebdf1e8a822de0  vs2.inc.c
+f40baaa06dd2bf3a14dc1983d7a98ffb  pixbit.inc.c
+c835422d230a96f63b885e71a3039b04  holes.inc.c

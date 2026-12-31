@@ -1,0 +1,45 @@
+PASS plain-identical cathedral-nave-mirror 69206 vs 69206
+PASS merge7only-identical cathedral-nave-mirror 54807 vs 54807
+PASS plain-identical alpha-photo 225027 vs 225027
+PASS merge7only-identical alpha-photo 155675 vs 155675
+PASS plain-identical flat-shapes 325 vs 325
+PASS merge7only-identical flat-shapes 325 vs 325
+PASS plain-identical photo-ish 124722 vs 124722
+PASS merge7only-identical photo-ish 117033 vs 117033
+PASS plain-identical alpha-1 240313 vs 240313
+PASS merge7only-identical alpha-1 228675 vs 228675
+PASS merge8-fast flat-art-1 hdr24 358052 got 358052 hdr24 rc0/0
+PASS merge8-archive flat-art-1 hdr24 358053 got 358053 hdr24 rc0/0
+PASS merge8-fast screenshot-1 hdr26 278644 got 278644 hdr26 rc0/0
+PASS merge8-archive screenshot-1 hdr26 273743 got 273743 hdr26 rc0/0
+PASS merge8-fast flat-logo-3 hdr25 23417 got 23417 hdr25 rc0/0
+PASS merge8-archive flat-logo-3 hdr25 23417 got 23417 hdr25 rc0/0
+PASS merge8-fast cathedral-nave-helix hdr27 63180 got 63180 hdr27 rc0/0
+PASS merge8-fast photo-ish hdr22 117033 got 117033 hdr22 rc0/0
+PASS HP_JLM_DELTA=1 flat-art-1 archive 358120 hdr24 got 358120 hdr24
+PASS deterministic flat-logo-3 fast 
+PASS hdr24 in merge7 decoder no crash rc=0
+PASS hdr24 trunc-half reject rc=1
+PASS hdr24 trunc-20B reject rc=1
+PASS hdr24 bitflip no crash rc=1
+PASS hdr25 in merge7 decoder no crash rc=0
+PASS hdr25 trunc-half reject rc=1
+PASS hdr25 trunc-20B reject rc=1
+PASS hdr25 bitflip no crash rc=1
+PASS hdr26 in merge7 decoder no crash rc=0
+PASS hdr26 trunc-half reject rc=1
+PASS hdr26 trunc-20B reject rc=1
+PASS hdr26 bitflip no crash rc=1
+PASS hdr27 in merge7 decoder no crash rc=0
+PASS hdr27 trunc-half reject rc=1
+PASS hdr27 trunc-20B reject rc=1
+PASS hdr27 bitflip no crash rc=1
+PASS HP_MERGE8 + all lanes off = merge7 bytes 117033 vs 117033
+PASS HP_PIXBIT=0 flat-logo-3 fast 26132 hdr22 got 26132 hdr22
+PASS merge7 archive file in merge8 decoder size 54807 hdr19
+PASS edit-identical flat-shapes 329 vs 329
+PASS edit-identical screenshot-1 294028 vs 294028
+PASS edit-identical cathedral-nave-mirror 68421 vs 68421
+PASS edit-identical alpha-photo 256256 vs 256256
+
+43/43 PASS

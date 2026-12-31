@@ -1010,3 +1010,44 @@ both proved non-binding), mixg-vs-cjxl Kodak predictor, lm
 loser-trial CPU on cathedral class. Pushed to github
 joshuagwatts/holopress lab/ for Grok. Install/site still
 Joshua go.
+
+## Image merge8 round 2026-12-31l (candidate only, no install/site push)
+Creator: Joshua Garrett Watts / Holowatts. jlm (hdr24) + pixbit
+(hdr25) + holes (hdr26) + kodak3 (hdr27) merged into ONE
+candidate (work-merge8) on merge7 base. HP_MERGE8=1 all lanes;
+plain/HP_MERGE7 byte-identical merge7 (compat 43/43, ASan 4/4
+incl hdr24/hdr25, regen byte-identical). Tournament: mixg ->
+kodak3 -> mixg-lm -> escmix -> holes -> pixbit -> jlm, final
+min-selection. Wiring: jlm delta default OFF verified
+(flat-art-1 archive 358,053 exact-only vs 358,120 delta-on;
+fast 358,052); pixbit gate tightened measured (n<=4M,
+<=0.5bpp, <=1024 uniq — lane gate spent trials on every loser;
+probe showed pixbit wins whole flat-logo class + flat-art-13,
+not only flat-logo-3, still kill as fm4-hole closer); kodak3
+state bug found by bench + fixed (k3 trial overwrote
+g_mix_best_xf, flat-ui-12 archive lm xf0 instead of xf2 =
++810 loss; save/restore, back to 87,777 tie, never-worse
+restored). Full corpus hash-exact 70/70 PASS, never-worse vs
+merge7, ties file-identical: fast 34 items 6,061,719 vs
+6,076,031 (-0.24%, 11W/23T/0L, enc_cpu 524.5 vs pub 443.5,
+dec 17.82 vs 11.54 pixbit decode price); archive 32 items
+4,503,439 vs 4,512,450 (-0.20%, 10/22/0, enc_cpu 1,152.1 vs
+940.1); edit identical. Wins: hdr24 flat-art-1, hdr25
+flat-logo class + flat-art-13 38,928, hdr26 screenshot
+(archive 273,743) + flat-logo-10 archive 71,305, hdr27 helix
+fast 63,180. Cathedral six archive 367,474 unchanged (-4.50%
+vs fm4). Kodak fast all-24 10,038,328 (+0.25% vs cjxl e9,
+held +0.56%, tune -0.06%, hdr27 20/24, other lanes 0 trials
+spent; per-item identical to kodak3 lane), archive held-out
+5,058,761 (+0.31% vs cjxl, -16,415 vs merge7 archive held;
+Kodak images not redistributed, aggregates only). Honest
+5-10% gap status: NOT achieved on all fronts. Archive corpus
+-0.28% vs best-rival-per-item (merge7 -0.08%), fast ~tied,
+Kodak +0.25% behind cjxl. Remaining holes vs fm4 archive:
+flat-art-1 +15.16% (358,053 vs 310,913), helix +13.43%
+(unchanged), screenshot +12.79%, gradient +11.09%. Next:
+host token/literal coding cost (all four lanes proved their
+mechanism is not the binding constraint), k3 archive best-xf
+trial, pixbit cfg/CPU trim, jlm flag-cost. Pushed to github
+joshuagwatts/holopress lab/ for Grok. Install/site still
+Joshua go.
