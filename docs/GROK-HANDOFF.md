@@ -126,3 +126,41 @@ A learned codec is the only surveyed method with a published gain large enough t
 3. Keep the short large-image path unless a slower search wins on tuning files by enough to justify the time.
 4. Treat learned codecs as a separate decoder project. Do not quote their paper bitrates as HoloPress results.
 
+## Neural photo mode
+
+This is an independent implementation in the spirit of PerLIC (arXiv 2611.37389). PerLIC code is not public. This is not PerLIC, and it does not reproduce PerLIC's reported 8.4% gain.
+
+- Decoder and encoder of the neural stream are integer C in `src/hp_neural.c`. The binary arithmetic coder, feature extractor, and logistic table are integer-only.
+- The Python trainer is `tools/hp_neural_train.py`. It uses CUDA when `torch.cuda.is_available()`, otherwise CPU.
+- `tools/hp_photo.py` encodes with the classical codec and the neural mode, verifies the neural stream with the C decoder, and keeps the smaller file. A neural file is prefixed with `HP10`. Older HP4–HP9 files still decode through the classical decoder.
+- The base model was trained for 40 CPU steps on Kodak tuning images 01–04 only. Those images are from the Kodak unrestricted release. Held-out images were not used for training.
+- This VM has no GPU: `nvidia-smi` is missing and `torch.cuda.is_available()` is false. Timings below are CPU timings.
+
+Held-out neural results, opaque images only. Two held-out files with non-opaque alpha were not sent through the neural mode.
+
+| Class | Classical HoloPress | Neural | Neural / classical |
+|---|---:|---:|---:|
+| Kodak photos | 5,202,701 | 18,286,203 | 3.515 |
+| CLIC 2024 photos | 19,979,226 | 102,756,839 | 5.143 |
+| Medical gray | 124,557 | 3,920,739 | 31.477 |
+| Gradient | 113 | 482,145 | 4266.770 |
+
+The neural mode won on 0 of 38 held-out files. The combined encoder therefore kept the classical size, 28,449,567 bytes, still 1.036 times JPEG XL 27,465,702. Neural held-out encode took 399.5 s and decode took 395.7 s on this CPU. Every opaque held-out neural stream round-tripped, and a flipped checksum was rejected.
+
+A 15-step adapter fit on tuning `kodak-01` changed the neural size from 1,288,835 to 1,288,883. The float fit did not survive as a useful integer adapter.
+
+### How to run on a GPU
+
+```bash
+# CUDA build of PyTorch matching the installed driver
+pip install torch --index-url https://download.pytorch.org/whl/cu124
+python3 -c "import torch; print(torch.cuda.is_available())"
+cc -O3 -o hpneural src/hp_neural.c
+cc -O3 -o holopress src/holopress6.c -lm -l:libzstd.so.1
+python3 tools/hp_neural_train.py train --images path.rgba:W:H --steps 200 --out models/hp_neural_base.bin
+python3 tools/hp_photo.py e W H --classical ./holopress --neural ./hpneural < image.rgba > image.hp
+python3 tools/hp_photo.py d --classical ./holopress --neural ./hpneural < image.hp > image.rgba
+```
+
+Use only freely licensed training images, and keep the held-out set out of training and adapter tuning.
+
