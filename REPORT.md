@@ -795,3 +795,77 @@ less CPU size delta 0 (cathedral +100B), edit 18-32x less CPU.
 ### Packaging
 Single zip + one Download button on site (Joshua direction):
 holopress.zip = README + build.sh + image/video sources + REPORT.
+
+## Image get-better round 2026-12-30d (candidates only, no install/push)
+Joshua: get better first. Five lanes on work-cjxl2 base, hash-exact,
+never-worse tournament, mainline/site untouched.
+- **Value sets in G (work-vs2) KEEP big**: mirror fast 69,672->65,321,
+  archive 65,680->64,397; coffer archive 75,659->72,571; alpha-photo
+  archive 213,392->177,581 (cjxl 156,445 ahead). Exact-G keyed sets lever.
+  Alpha-1..4/screenshot gated (=base). 175/175 PASS.
+- **G contexts (work-gctx) KEEP small**: prevres cathedral6 -0.30%
+  isolation, maxerr+prevres alpha isolation -5.1%; tournament wins
+  mirror fast 69,342, alpha-photo fast 225,027. Product contexts KILL.
+- **fm4 predictor mid-tier (work-mid) KILL**: never wins, +36-45% vs
+  fm4 except photo +6.6%; premise corrected — fm4 gain is bit-mixer
+  contexts, not predictor alone. Decode 4.6-6.5 MB/s/core.
+- **Tiny int8 MLP (work-mlp) KILL standalone**: loses everywhere
+  (+6.4% photo to +77.6% alpha-photo), decode 0.4 MP/s. Revival only
+  as context/mixer inside G/D.
+- **Per-image adapter (work-adapt) KILL ship**: 0.2-1.9% vs G base,
+  0/7 vs fm4; photo near-miss 118,495 vs fm4 118,282.
+Next: combine VS2+Gctx candidate, exact-G cascade in D+/J host for
+real alpha, cathedral remaining six, then Joshua go for install/push.
+
+## Image round 2026-12-30e (candidates only, no install/push)
+Joshua parallel with Grok — measured, hash-exact, never-worse, clean
+for cross-learning. Mainline/site untouched.
+- **Cathedral six (work-cath6) 48/48 PASS**: VS2 generalizes all six.
+  vs2-archive total 410,985 vs base-archive 424,949 (-3.29%), WebP
+  474,580 (-13.40%), cjxl e9 585,260 (-29.78%); vs2-fast 417,514
+  (-5.52% vs base-fast). Gctx-fast -0.32% only. fm4 384,803 still bar
+  (+6.80% behind). Keep both VS2 channel orders.
+- **Combine VS2+Gctx (work-combine) 102/102 PASS**: union+fusion.
+  Cathedral6 fast 417,453; alpha-photo fast 174,128, archive 171,393
+  (cjxl 156,445, gap +9.6%); alpha-cathedral 94,627 beats cjxl/WebP;
+  mirror archive 64,135. Maxerr-in-VS2 KEEP, prevres-in-VS2 KILL
+  (redundant with exact-G key). CPU cost ~5x base-fast; scout gate next.
+- **Exact-G cascade (work-cascade) 217/217 PASS**: D+ host wins real
+  alpha, J-core wins alpha-photo/cathedral. Alpha-1..4 fast total
+  1,017,041->994,482 (-2.2%, +2.1% vs cjxl); alpha-photo 173,892
+  (+11.2% vs cjxl); mirror 63,613. Mechanism: low prob floor 1..4095
+  flipped alpha-1 247,792->239,378 (membership tax).
+- **Flat2 (work-flat2) gaps closed**: flat-shapes archive 423->324
+  (cjxl 401), screenshot 294,028->291,999 (cjxl 292,922), 13-item
+  flat/logo best-known 1,402,190 (-4.77% vs cjxl), fast -2.51%
+  never-worse 14/14. Eq6 neighbor-equality main lever. Remaining
+  cjxl wins: flat-art-13, flat-logo-10 (+0.4%), alpha-4.
+Next: merge combine+cascade+flat2 into one candidate (hdr12 collision
+cascade vs flat2 to resolve), scout gates for CPU, then Joshua go
+for install/push.
+
+## Image merge3 round 2026-12-30f (candidate only, no install/push, site frozen)
+Joshua: codec only, keep getting better toward perfect lossless.
+combine+cascade+flat2 merged into ONE candidate (work-merge3):
+cascade hdr[3]=12, flat2 renumbered 12->13, HP_MERGE3=1 enables all,
+cand_hdr8 reset fixed, exact-token HP_CAND. Hash-exact, never-worse
+tournament vs combine base.
+- Fast 34 items 68/68 PASS: total 6,311,036 vs base 6,396,700
+  (-1.34%), 24 wins/10 ties/0 losses. Alpha-cathedral 83,825,
+  alpha-1..4 994,482, flat-shapes 325, screenshot 291,999.
+- Archive 32 items 64/64 PASS: 4,714,479 vs 4,769,169 (-1.15%),
+  16/16/0. Cathedral six 408,568 (WebP -14.7%, cjxl -30.2%, fm4
+  384,803 still bar +6.2%). Archive photo-phone-1 1,484,249 Mode J
+  (-5.7% vs cjxl), 24MP logo archive 38,135.
+- Vs fresh cjxl e9/WebP exact: best-of-tiers 6,265,334 vs public
+  best-per-item 6,416,109 (-2.35%), win 22/lose 12. Flat14 -4.89%
+  vs cjxl. Losses: footage crops +11-12%, alpha-photo +9.6%,
+  art-13 +4.8%, alpha frames +2.1% total.
+- Scout gates CPU: fused VS2 only if plain<=tournament best;
+  cascade skipped when flat2 winning (lost 9/9); cascade single-host
+  (J if VS2 winning or const alpha, D if alpha-varying; first rule
+  regressed photo-phone, caught+fixed+reverified); flat2 var44 skip
+  uniq<=4096. Scout re-bench sizes identical, wall sum ~halved.
+Next: cascade in full Mode J, gctx in cascade D host, per-tile
+cascade gate, flat2 DP token choice, photo/footage predictor.
+Install/push still Joshua go.
