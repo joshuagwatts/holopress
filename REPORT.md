@@ -918,3 +918,25 @@ never-worse vs merge3: fast 34 items 6,170,195 vs 6,311,036
 Encode CPU up (more trials); scout-gate tuning next. Pushed to
 github joshuagwatts/holopress lab/ for Grok. Install/site still
 Joshua go.
+
+## Image merge5 round 2026-12-30i (candidate only, no install/site push)
+Creator: Joshua Garrett Watts / Holowatts. fitpred (hdr18) +
+cathfm4 (hdr19) + alpha2 (hdr20) + scout2 salvage merged into ONE
+candidate (work-merge5) on merge4 base. HP_MERGE5=1 all lanes +
+scout level 2; plain/HP_MERGE4 byte-identical merge4 (compat
+38/38). Chained asserted patches, regen byte-identical, ASan 4/4.
+Full corpus hash-exact 66/66 PASS, never-worse vs merge4: fast 34
+items 6,106,996 vs 6,170,195 (-1.02%, 14W/20T/0L, enc_cpu 312.4 vs
+merge4-fast 439.8 scout-lane measure = 0.71x); archive 32 items
+4,541,667 vs 4,604,162 (-1.36%, 12/20/0); edit subset identical.
+Lane headlines reproduced: alpha-photo archive 155,659 hdr18 beats
+cjxl 156,445; cathedral six archive 368,504 beats fm4 384,803
+(-4.24%); alpha-1..4 970,857 hdr20 beats cjxl 974,409. New wins:
+alpha-logo fast fitpred -52, flat-art-13 alpha2 41,882.
+Scout2 recovered honestly: lane errored, final-fast only 23/34
+(ties, 0.50x cpu same-23), archive never benched. Salvaged gates
+corpus-measured size-preserving here; GGATE/GSWEEP demoted
+turbo-only (G pre-runs perturb shared state: flat-ui-12 fast
++25,251 measured, flat-shapes archive +1 mtf leak fixed).
+Fitpred const-alpha scout gate added. Pushed to github
+joshuagwatts/holopress lab/ for Grok. Install/site still Joshua go.
