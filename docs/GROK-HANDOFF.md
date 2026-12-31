@@ -74,4 +74,55 @@ The remaining byte gap is high-resolution photos. On tuning `clic22-01`, HoloPre
 
 The useful next step is a photo path closer to JPEG XL effort 9: a learned MA tree that picks both predictor and context, a wider RCT search, and hybrid-uint ANS with per-context split settings. A cheap weighted-predictor pass is not enough. Learned lossless codecs report larger gains than JPEG XL, but they need trained models and are a separate project from this C codec.
 
-Research notes from the follow-up survey are added below when that survey is done.
+## Follow-up survey
+
+These are published claims or measurements on the tuning split. They are not new held-out HoloPress results.
+
+### JPEG XL modular mode
+
+Lossless JPEG XL uses modular mode. Effort 9, the comparison setting, adds more reversible color transforms, more MA-tree properties, and more weighted-predictor parameters on top of effort 8. The MA tree chooses both the predictor and the entropy context. Predictors include clamped gradient, the weighted self-correcting predictor, and a fixed set of neighbor averages. There are 42 RCT variants: 7 transforms times 6 channel permutations. Residuals use hybrid unsigned integers and ANS, with LZ77 available at higher effort. JPEG XL uses static signaled histograms, not a continuously mixed context model.
+
+Measured on the tuning split only, `cjxl -d 0`:
+
+| File | HoloPress | e3 | e4 | e5 | e7 | e9 |
+|---|---:|---:|---:|---:|---:|---:|
+| kodak-01 | 465,611 | 496,291 | 489,289 | 488,775 | 469,919 | 461,741 |
+| clic22-01 | 3,102,438 | 3,145,976 | 3,097,410 | 3,034,255 | 2,972,498 | 2,958,496 |
+
+On `kodak-01`, this branch already beats JPEG XL through effort 7 and loses to effort 9 by 3,870 bytes. On `clic22-01`, it beats effort 3, loses to effort 4 by 5,028 bytes, and loses to effort 9 by 143,942 bytes. Effort 9 took 73.2 s on `clic22-01`. Effort 7 took 7.1 s and wrote 2,972,498 bytes, still 129,940 bytes smaller than HoloPress.
+
+A full Mode G sweep on tuning `clic22-01` wrote 3,055,531 bytes in 286 s. That is between JPEG XL effort 4 and effort 5, and still 97,035 bytes behind effort 9.
+
+### Local palette check
+
+On tuning photos, a 32x32 local palette is rarely small. Median unique colors per tile: `clic22-01` 803, `kodak-01` 505, `kodak-08` 660. Tiles with at most 64 colors: 29 of 2,752 on `clic22-01`, 0 of 384 on `kodak-01`, 2 of 384 on `kodak-08`. Local palette is not the CLIC gap.
+
+### Cheap previous-channel probe
+
+A tuning-only entropy estimate of weighted-predictor residuals, not a compressed file:
+
+| File | WP + previous residual | Plus previous channel | Current HoloPress file | JPEG XL e9 |
+|---|---:|---:|---:|---:|
+| kodak-01 | 505,794 | 503,984 | 465,611 | 461,741 |
+| clic22-01 | 3,251,583 | 3,178,703 | 3,102,438 | 2,958,496 |
+| clic22-00 | 3,832,515 | 3,635,340 | 3,483,337 | 3,107,999 |
+
+Previous-channel context reduced the estimate by about 2% on `clic22-01` and 5% on `clic22-00`. The estimate still lost to the current HoloPress file on every tuning photo above. Held-out files were not encoded with this probe, because it did not beat the current codec on tuning images.
+
+### Learned codecs
+
+These numbers are from the papers. They were not reproduced here.
+
+- DLPR, TPAMI 2024, reports 2.55 bits per subpixel on DIV2K and 2.86 on Kodak, against JPEG XL 2.79 and 2.87 in that table.
+- A 2025 LLM residual model, arXiv 2502.16163, reports 2.29 bpsp on DIV2K and 2.83 on Kodak. The paper says training took 3 days on 4 A100 GPUs, and Kodak encode/decode for the 8B model is 21.12 s / 495.6 s.
+- PerLIC, arXiv 2611.37389, November 2026, reports PerLIC-S 8.4% smaller than JPEG XL on 250 images, with decode about as fast as JPEG XL on eight AVX-512 cores. Encoding the adapted model takes 2.15 s per image on an H20 GPU. The paper evaluates 8-bit RGB only.
+
+A learned codec is the only surveyed method with a published gain large enough to beat JPEG XL by more than the current 5.5% CLIC gap. It is not a small patch to this C codec. The practical classical target remains JPEG XL effort 7 to 9: learned MA trees, wider RCT search, and better hybrid-uint ANS. On the tuning CLIC file, reaching effort 7 would need about 4% fewer bytes than the current HoloPress file. Reaching effort 9 would need about 4.6% fewer bytes.
+
+### Updated next direction
+
+1. Build a photo mode whose MA tree can choose predictor and context, including weighted-predictor error and the previous channel. Measure it on tuning CLIC before any held-out run.
+2. Search more than the current three color transforms.
+3. Keep the short large-image path unless a slower search wins on tuning files by enough to justify the time.
+4. Treat learned codecs as a separate decoder project. Do not quote their paper bitrates as HoloPress results.
+
