@@ -240,11 +240,9 @@
     hatched zone at the right of every bar is the unknown gap below that — the true floor is
     lower and nobody knows where. Even a class we currently lead is not done. The yellow tick is
     the best competitor measured so far.</p>
-    <p><b>Still behind, named:</b> flat graphics / logos, synthetic photo-like images, and
-    synthetic alpha images trail the best measured size. The image aggregate is
-    <b>98.0%</b> (equal weight per class) — close, not best, not finished.</p>
-    <p><b>Candidates not installed:</b> newer lab candidates (merge round, cjxl-philosophy
-    borrows, value-sets-in-G) are measured but <b>not installed</b> in the mainline codec or
+    <p><b>Still behind, named:</b> flat graphics / logos, synthetic photo-like, synthetic alpha, and Kodak photos (+0.25% vs cjxl, candidate) trail the best measured size. The image aggregate is
+    <b>98.1%</b> (equal weight per class) — close, not best, not finished.</p>
+    <p><b>Candidates not installed:</b> newer lab candidates (merge8 candidate, Kodak corpus) are measured but <b>not installed</b> in the mainline codec or
     the download zip yet. Rows labelled CANDIDATE are lab measurements; all other rows name
     the installed tier that produced them.</p>
     <div class="legend">
@@ -284,9 +282,10 @@
           (−16.5%, exact alpha) and on 4K grain video (−18.6%, 8 frames exact).
           WebP fails the exact-alpha check on every transparent frame — it
           silently rewrites invisible pixels. HoloPress names its exact and visual tiers instead.</li>
+      <li><b>New corpus:</b> Kodak photos, 24 images, tune/held-out split — merge8 candidate fast tier 10,038,328 B, +0.25% behind cjxl e9 all-24, +0.56% held-out; candidate only, not mainline. Merge8 lab corpus fast 6,061,719 / archive 4,503,439, cathedral six archive 367,474 (−4.50% vs fm4). <b>5–10% better on all fronts: not achieved.</b> Holes vs fm4: flat-art-1 +15.16%, helix +13.43%, screenshot +12.79%, gradient +11.09%.</li>
       <li><b>Left:</b> size gap is now speed — archive-tier decode is minutes on big frames
           (batch tier), video decode at 7.9 fps needs to get faster for editing, and flat
-          flat graphics / logos, synthetic photo-like, and synthetic-alpha classes still trail the best measured — that is why the image aggregate is 98.0%, not 100%.
+          flat graphics / logos, synthetic photo-like, and synthetic-alpha classes still trail the best measured — that is why the image aggregate is 98.1%, not 100%.
           Decoders were hardened and fuzz-tested this round (corrupt files rejected, no crashes).
           Audio is parked until image+video land: prototype beats FLAC-12 on 17 of 19 files,
           fm4 audio still the bar, no headline bar without true-stereo masters.</li>
@@ -398,11 +397,11 @@ function journeyBar(j){
 fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(d => {
   document.getElementById('journey').innerHTML = (d.journey||[]).map(journeyBar).join('');
   document.getElementById('mainbars').innerHTML =
-    mainBar('IMAGES — aggregate progress (98.0% = close, NOT already best)', d.image_classes,
-      'still behind on flat graphics/logos, synthetic photo-like, and synthetic alpha; archive-tier rows are labelled below') +
+    mainBar('IMAGES — aggregate progress (98.1% = close, NOT already best)', d.image_classes,
+      'still behind on flat graphics/logos, synthetic photo-like, synthetic alpha, and Kodak photos; merge8/Kodak rows are candidates; archive-tier rows are labelled below') +
     mainBar('VIDEO — progress vs best measured so far', d.video,
       'ahead of FFV1 on both measured classes, still not finished — true floor unknown; grain row is a candidate not installed in mainline/download') +
-    `<p class="note"><b>98.0% image aggregate</b> (equal weight per class, detail below) is
+    `<p class="note"><b>98.1% image aggregate</b> (equal weight per class, detail below) is
      progress toward the best size measured so far — not a claim of already being best.
      Floors are best-measured or a true model floor where known; the real entropy floor is
      lower (hatched zone on every bar). Lab candidates are not installed in mainline/download yet.</p>`;
@@ -428,7 +427,7 @@ fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(
   document.getElementById('speed').innerHTML =
     d.speed.map(s => `<p><b>${disp(s.label)}:</b> ${s.value} <span class="note">— ${s.note}</span></p>`).join('');
   document.getElementById('stamp').textContent =
-    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 14`;
+    `Creator: ${d.creator} · data updated ${d.updated} · bench finished ${d.bench_finished || 'n/a'} · build 15`;
 }).catch(e => {
   document.getElementById('images').innerHTML = '<p class="note">Bench data failed to load — see REPORT.md.</p>';
 });

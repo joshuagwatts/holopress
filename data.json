@@ -1,7 +1,7 @@
 {
  "creator": "Joshua Garrett Watts / Holowatts",
- "updated": "2026-12-30",
- "bench_finished": "2026-12-30 (value sets + flat mode + variance contexts measured; encode 4-32x faster tiers; single-zip download)",
+ "updated": "2026-12-31",
+ "bench_finished": "2026-12-31 (Kodak held-out corpus added; merge8 candidate measured, not installed)",
  "image_classes": [
   {
    "id": "gradient",
@@ -158,6 +158,19 @@
    "floor": 1384738,
    "floor_note": "new class: hp6 flat mode total vs JPEG XL exact total (+0.42%); floor = best HoloPress size measured per item incl. archive routing (-5.96% vs cjxl), integration pending. Floor = best measured; true floor is lower",
    "tier": "CANDIDATE flat mode \u2014 measured in lab, NOT installed in mainline/download \u00b7 STILL BEHIND cjxl total"
+  },
+  {
+   "id": "kodak-photos",
+   "label": "Kodak photos (held-out corpus, 24 images)",
+   "items": 24,
+   "holopress": 10038328,
+   "best_competitor": 10013159,
+   "webp": null,
+   "webp_exact_fail": false,
+   "cjxl": 10013159,
+   "floor": 10013159,
+   "floor_note": "NEW corpus: classic Kodak photo set, tune/held-out split (odd/even); merge8 candidate fast tier all-24 +0.25% vs cjxl e9 (10,038,328 vs 10,013,159), held-out 12 +0.56%, archive held-out +0.31%; 12 of 24 beat cjxl; aggregates only, images not redistributed. Floor = best measured; true floor lower",
+   "tier": "CANDIDATE merge8 fast tier \u2014 lab only, NOT installed in mainline/download \u00b7 STILL BEHIND cjxl"
   }
  ],
  "video": [
@@ -253,5 +266,5 @@
    "note": "encode ~1.4x realtime on sketch; FLAC-12 encode is far faster"
   }
  ],
- "status": "Candidates measured in the lab (merge round, cjxl-philosophy borrows, value-sets-in-G) are NOT installed in the mainline codec or the download zip yet. Rows labelled CANDIDATE are lab measurements; every other row is the installed mainline/archive tier named on the row."
+ "status": "Merge8 candidate (fast 6,061,719 / archive 4,503,439 on lab corpus; cathedral six archive 367,474, -4.50% vs fm4; alpha frames beat cjxl -0.36% candidate) and Kodak held-out corpus are measured in the lab, NOT installed in mainline/download. 5-10% better on all fronts NOT achieved: holes vs fm4 flat-art-1 +15.16%, helix +13.43%, screenshot +12.79%, gradient +11.09%; Kodak +0.25% behind cjxl."
 }
