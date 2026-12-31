@@ -1094,3 +1094,36 @@ probability modeling of literals; pattern copy killed by
 oracle; learned lane gated on clean grainy data. Pushed to
 github joshuagwatts/holopress lab/ for Grok. Install/site
 still Joshua go.
+
+## Leap lane2 + learned gate2 round 2026-12-31n (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts. Pattern copy oracle-killed
+(31m), so both leaps are probability modeling.
+(1) Full context-mixing bit engine archive tier (work-bitmix, hdr28,
+clean-room fixed-point, no rival code): all three fm4 holes beat
+merge8 archive, none reaches fm4. flat-art-1 358,053 -> 353,965
+(-1.14%, fm4 310,913 still +13.85%), helix 62,542 -> 60,304
+(-3.58%, fm4 55,135 +9.38%), screenshot 273,743 -> 265,279
+(-3.09%, fm4 242,698 +9.30%); flat-shapes 324 -> 279. Bench scope
+9 items 4W/5T/0L min-selection never-worse, 18/18 SHA-256 exact
+hostile decode; not full corpus. Palette-id coding biggest win;
+weight-saturation/adaptation fixes load-bearing. Cost: decode
+0.32-1.17 MB/s holes, RSS 53-68MB, archive enc CPU ~2x large
+items. Caveat: merge8 decoder segfaults on hdr28 (unknown mode);
+decoder ships with encoder. Lane2 direction proven, magnitude
+short of fm4 parity — model set/host still not fm4-class.
+(2) License-clean grainy corpus + learned gate rerun
+(work-leap-learn2): Open Images validation, 640 images selected
+(600/40 whole-image split, 221MB local only, not redistributed),
+every image verified CC BY 2.0 in metadata, manifest.jsonl with
+id/URLs/license/author/sha256/residual stats. Train G residual
+mean|r| 5.16 vs Kodak 5.81 (gate1 ~1.0) — distribution matched.
+Gate rerun pre-committed, YCoCg-R, 13,937 params, checkpoint by
+clean grainy val only: Kodak float 3.186, int-sim 3.185 bpsp vs
+gate <=2.80 FAILED (cjxl e9 2.885; gate1 3.629, data fix -0.44).
+Classical same-host 3.471, learned +8.2% over it; adapter oracle
+-0.07 only, no path to <=2.70. Verdict: this configuration killed;
+data exonerated, lane1 blocked on architecture/host (MED, no
+recurrent state/value sets, JPEG-vs-film-grain character), not
+data. 5-10% all fronts NOT achieved. Pushed to github
+joshuagwatts/holopress lab/ for Grok (manifest/results only, no
+corpus images/checkpoints). Install/site still Joshua go.
