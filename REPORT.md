@@ -971,3 +971,42 @@ mixer in fitpred/cath/photo escape residuals, screenshot/flat-art
 context mixing, Kodak property contexts, mixg gate CPU tightening.
 Pushed to github joshuagwatts/holopress lab/ for Grok. Install/site
 still Joshua go.
+
+## Image merge7 round 2026-12-31k (candidate only, no install/site push)
+Creator: Joshua Garrett Watts / Holowatts. escmix (hdr22) +
+longmatch (lane hdr22 renumbered hdr23, collision) + kodak2
+(photo ctx25/29/42) + cpugate merged into ONE candidate
+(work-merge7) on merge6 base. HP_MERGE7=1 all lanes; plain/
+HP_MERGE6 byte-identical merge6 (compat 33/33, ASan 4/4, regen
+byte-identical). Overlaps: tournament flat2-lm pool -> mixg ->
+mixg-lm -> search (cpugate-skipped, 0 trials) -> escmix host
+re-run; esc flat2 blocked on lm vars (screenshot keeps lm win
+exact); esc x kodak2 stack (photo-ish fast 117,033 hdr22,
+footage-1 262,343); cpugate GGATE x lm accepted loss: flat-art-1
+fast ties merge6 363,130 instead of lm lane 362,634 (cap64-proxy
+gate tried, reverted: screenshot CPU 21.3 -> 69.0, no bytes;
+HP_CPUGATE=0 recovers 362,634). Full corpus hash-exact 70/70
+PASS, never-worse vs merge6, ties file-identical: fast 34 items
+6,076,031 vs 6,088,816 (-0.21%, 9W/25T/0L, enc_cpu 443.5 vs pub
+490.8); archive 32 items 4,512,450 vs 4,521,766 (-0.21%,
+7/25/0, enc_cpu 940.1 vs pub 1,750.1, cpugate-alone 689.2);
+edit identical. Wins hdr23 screenshot (archive 274,093),
+flat-ui-12 (87,777), hdr22 photo/footage/logo stack. Cathedral
+six archive 367,474 unchanged (-4.50% vs fm4). Kodak held-out
+check for cpugate thresholds: fast all-24 10,091,405 (+0.78%
+vs cjxl e9, held +0.99%, 10/24 beat cjxl, worst +4.17%),
+HP_CPUGATE=0 ablation identical 24/24 fast and 12/12 archive
+held (archive held 5,075,176, +0.64% vs cjxl) — gates skip no
+Kodak winner, CJXL archive 1.70 included; Kodak images not
+redistributed, aggregates only. Honest 5-10% gap status: NOT
+achieved on all fronts. Archive corpus -0.08% vs
+best-rival-per-item (merge6 +0.12%), fast ~+0.22%, Kodak +0.78%
+behind cjxl. Remaining holes vs fm4 archive: flat-art-1
++15.63% (359,522 vs 310,913, unchanged), helix +13.43%
+(unchanged), screenshot +12.94% (was +15.81%), gradient
++11.09%. Next: long-match inside Mode J / pixel-bit context
+mode for screenshot/flat-art (entropy layer and match coverage
+both proved non-binding), mixg-vs-cjxl Kodak predictor, lm
+loser-trial CPU on cathedral class. Pushed to github
+joshuagwatts/holopress lab/ for Grok. Install/site still
+Joshua go.

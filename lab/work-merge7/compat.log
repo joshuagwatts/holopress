@@ -1,0 +1,35 @@
+PASS plain-identical cathedral-nave-mirror 69206 vs 69206
+PASS merge6only-identical cathedral-nave-mirror 54807 vs 54807
+PASS plain-identical alpha-photo 225027 vs 225027
+PASS merge6only-identical alpha-photo 155675 vs 155675
+PASS plain-identical flat-shapes 325 vs 325
+PASS merge6only-identical flat-shapes 325 vs 325
+PASS plain-identical photo-ish 124722 vs 124722
+PASS merge6only-identical photo-ish 117916 vs 117916
+PASS plain-identical alpha-1 240313 vs 240313
+PASS merge6only-identical alpha-1 228675 vs 228675
+PASS merge7-fast screenshot-1 hdr23 279516 got 279516 hdr23 rc0/0
+PASS merge7-fast flat-art-1 hdr16 363130 got 363130 hdr16 rc0/0
+PASS merge7-fast cathedral-nave-helix hdr23 63255 got 63255 hdr23 rc0/0
+PASS merge7-fast photo-ish hdr22 117033 got 117033 hdr22 rc0/0
+PASS merge7-fast flat-logo-3 hdr22 26132 got 26132 hdr22 rc0/0
+PASS merge7-archive cathedral-nave-helix hdr21 62542 got 62542 hdr21 rc0/0
+PASS merge7-archive flat-art-13 hdr21 40920 got 40920 hdr21 rc0/0
+PASS deterministic photo-ish fast 
+PASS hdr22 in merge6 decoder no crash rc=0
+PASS hdr22 trunc-half reject rc=1
+PASS hdr22 trunc-20B reject rc=1
+PASS hdr22 bitflip no crash rc=0
+PASS hdr23 in merge6 decoder no crash rc=0
+PASS hdr23 trunc-half reject rc=1
+PASS hdr23 trunc-20B reject rc=1
+PASS hdr23 bitflip no crash rc=1
+PASS HP_MERGE7 + all lanes off = merge6 bytes 117916 vs 117916
+PASS HP_CPUGATE=0 flat-art-1 fast 362634 got 362634 hdr23
+PASS merge6 archive file in merge7 decoder size 54807 hdr19
+PASS edit-identical flat-shapes 329 vs 329
+PASS edit-identical screenshot-1 294028 vs 294028
+PASS edit-identical cathedral-nave-mirror 68421 vs 68421
+PASS edit-identical alpha-photo 256256 vs 256256
+
+33/33 PASS

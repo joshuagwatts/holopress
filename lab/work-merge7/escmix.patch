@@ -1,0 +1,638 @@
+--- a/holopress6.c
++++ b/holopress6.c
+@@ -195,7 +195,21 @@
+ static int g_prob_floor=16; /* alpha2 hdr20: host prob floor */
+ static int g_adapt_num=1;   /* alpha2 hdr20: adapt = num>>shift */
+ #define HP_INLINE static inline __attribute__((always_inline))
++/* escmix (work-esc-mix): mixer entropy coder state, escmix.inc.c */
++static int g_esc_on=0, g_esc_ctx=0, g_esc_hyb=0, g_esc_extra_mode=0;
++static int g_esc_stash_v=0, g_esc_stash_valid=0;
++static size_t g_host_len[32];
++static int g_cath_best_cfg=-1, g_cj_best_ci=-1, g_flat2_best_var=-1;
++static void esc_bit_enc(Enc*e,uint16_t*prob,int bit,int shift,int num,int floor_);
++static void esc_bit_reset(void);
++static void esc_sym_dec_init(const uint8_t*data,size_t len);
++static int esc_dec_sym(void);
++static void esc_extra_observe_plain(int ctx,int v);
++static uint8_t*g_esc_pending_stream=NULL;
++static size_t g_esc_pending_len=0,g_esc_pending_nsym=0;
++static int g_esc_pending_nctx=0,g_esc_pending_alpha=0;
+ HP_INLINE void enc_bit(Enc*e, uint16_t *prob, int bit){
++    if(g_esc_on){ esc_bit_enc(e,prob,bit,g_adapt_shift,g_adapt_num,g_prob_floor); return; }
+     uint32_t bound = (e->range>>12) * (*prob);
+     if(bit){ e->low += e->range - bound; e->range = bound; }
+     else   { e->range -= bound; }
+@@ -210,7 +224,9 @@
+     d->data=data; d->len=len; d->pos=0; d->code=0; d->range=0xFFFFFFFFu;
+     for(int i=0;i<5;i++) d->code=(d->code<<8)|dec_byte(d);
+ }
++static int esc_bit_dec(Dec*d,uint16_t*prob,int shift,int num,int floor_);
+ HP_INLINE int dec_bit(Dec*d, uint16_t *prob){
++    if(g_esc_on) return esc_bit_dec(d,prob,g_adapt_shift,g_adapt_num,g_prob_floor);
+     int p=*prob;
+     uint32_t bound = (d->range>>12) * (uint32_t)p;
+     int bit;
+@@ -744,6 +760,7 @@
+ typedef struct { uint32_t x[8]; const uint8_t *data[8];
+                  size_t len[8],pos[8]; int lanes; unsigned ctr; } RDec;
+ static int rans_dec_init(RDec *d,const uint8_t*data,size_t len,int lanes){
++    if(g_esc_on&&!g_esc_extra_mode){ esc_sym_dec_init(data,len); d->lanes=1; d->ctr=0; return 1; }
+     d->lanes=lanes; d->ctr=0;
+     if(lanes<1||lanes>8||(lanes&(lanes-1))) return 0;
+     size_t off=(size_t)(lanes-1)*4;
+@@ -770,6 +787,7 @@
+         for(int q=hh->cum[j];q<hh->cum[j+1]&&q<4096;q++) hh->slot[q]=(uint16_t)j;
+ }
+ HP_INLINE int rans_dec_sym(RDec *d, Hist *hh){
++    if(g_esc_on&&!g_esc_extra_mode) return esc_dec_sym();
+     int lane=d->lanes>1?(int)(d->ctr++&(unsigned)(d->lanes-1)):0;
+     uint32_t slot=d->x[lane]&4095;
+     int lo; uint32_t c;
+@@ -794,8 +812,11 @@
+         d->pos[lane]=pos;
+     }
+     d->x[lane]=x;
++    if(g_esc_on&&g_esc_extra_mode&&!g_esc_hyb)
++        esc_extra_observe_plain(g_esc_ctx,lo);
+     return lo;
+ }
++#include "escmix.inc.c"
+ typedef struct { const uint8_t *data; size_t bitpos; size_t len; } BitRd;
+ HP_INLINE uint32_t bitrd(BitRd *b,int nbits){
+     size_t p=b->bitpos; b->bitpos=p+(size_t)nbits;
+@@ -812,6 +833,8 @@
+     return v;
+ }
+ HP_INLINE int hyb_decode(int t, BitRd *br){
++    if(g_esc_on&&g_esc_extra_mode) return esc_extra_hyb_decode(t);
++    if(g_esc_on&&g_esc_stash_valid){ g_esc_stash_valid=0; return g_esc_stash_v; }
+     int sp=g_hyb_split, direct=1<<sp;
+     if(t<direct) return t;
+     int u=t-direct, e=sp+(u>>sp), top=u&(direct-1);
+@@ -935,6 +958,24 @@
+                     (float)-log2((small[i2].counts[j]+0.25)/(tot+0.25*a));
+         }
+     }
++    if(g_esc_on&&nsmall==0&&esc_profile()->sym_warm==2){
++        /* extra-only: mixer-code extra bits, fall through to normal
++           rANS assembly with extras elided, wrap at return */
++        g_esc_pending_stream=esc_extra_encode(syms,nsym,nctx,extras,
++                                              nextra,
++                                              &g_esc_pending_len);
++        g_esc_pending_nsym=nsym; g_esc_pending_nctx=nctx;
++        g_esc_pending_alpha=alpha_res;
++        extras=NULL; nextra=0;
++    } else if(g_esc_on&&nsmall==0){
++        uint8_t *out=esc_ans_build(syms,nsym,nctx,alpha_res,extras,nextra,
++                                   cache_stream,cache_len,out_len);
++        for(int i=0;i<nhist;i++){ free(hists[i].freq); free(hists[i].cum); }
++        if(shrink>0) for(int i=0;i<Kc;i++) free(hists[i].counts);
++        for(int i=0;i<Kb;i++) free(clusters[i].counts);
++        free(hists); free(clusters); free(assign);
++        return out;
++    }
+     /* blob: u16 nhist, u16 Kc, per hist u8 alpha + alpha*u16 freq, assign */
+     size_t blob_cap=20+nctx;
+     for(int i=0;i<nhist;i++) blob_cap+=2+2*(size_t)hists[i].alpha;
+@@ -1028,6 +1069,32 @@
+     for(int i=0;i<Kb;i++) free(clusters[i].counts);
+     free(hists); free(clusters); free(assign); free(blob); free(zblob);
+     free(ans); free(extra_buf);
++    if(g_esc_pending_stream){
++        size_t wtotal=27+total+g_esc_pending_len;
++        uint8_t*wout=malloc(wtotal); size_t op=0;
++        wout[op++]='E'; wout[op++]='S'; wout[op++]='C'; wout[op++]='M';
++        wout[op++]=3;
++        wout[op++]=(uint8_t)g_hyb_split;
++        wout[op++]=(uint8_t)(g_ctx4|(g_palette?128:0));
++        wout[op++]=(uint8_t)g_cache_bits;
++        wout[op++]=(uint8_t)g_mtf_size;
++        wout[op++]=(uint8_t)g_pred;
++        wout[op++]=(uint8_t)g_xform;
++        wout[op++]=g_esc_pending_alpha&0xFF;
++        wout[op++]=(g_esc_pending_alpha>>8)&0xFF;
++        wout[op++]=g_esc_pending_nctx&0xFF;
++        wout[op++]=(g_esc_pending_nctx>>8)&0xFF;
++        uint32_t v32=(uint32_t)g_esc_pending_nsym;
++        memcpy(wout+op,&v32,4); op+=4;
++        v32=(uint32_t)g_esc_pending_len; memcpy(wout+op,&v32,4); op+=4;
++        v32=(uint32_t)total; memcpy(wout+op,&v32,4); op+=4;
++        memcpy(wout+op,out,total); op+=total;
++        memcpy(wout+op,g_esc_pending_stream,g_esc_pending_len);
++        free(out); free(g_esc_pending_stream);
++        g_esc_pending_stream=NULL; g_esc_pending_len=0;
++        *out_len=wtotal;
++        return wout;
++    }
+     *out_len=total;
+     return out;
+ }
+@@ -1069,6 +1136,26 @@
+     uint8_t *blob_raw;
+ } AnsPayload;
+ static int ans_parse(const uint8_t *data,size_t len,AnsPayload *ap){
++    if(len>=4&&!memcmp(data,"ESCM",4)&&len>=27&&data[4]==3){
++        uint32_t sl,il; memcpy(&sl,data+19,4); memcpy(&il,data+23,4);
++        int nctx=data[13]|(data[14]<<8);
++        if(27+(size_t)il+sl>len||nctx<1||nctx>8192) return 0;
++        if(!ans_parse(data+27,il,ap)) return 0;
++        esc_extra_arm(nctx,data+27+il,sl);
++        return 1;
++    }
++    if(len>=4&&!memcmp(data,"ESCM",4)){
++        EscHdr eh; if(!esc_ans_parse(data,len,&eh)) return 0;
++        ap->nhist=1; ap->Kc=1; ap->nctx=eh.nctx; ap->lanes=1; ap->mixer=0;
++        ap->hists=calloc(1,sizeof(Hist)); ap->hists[0].alpha=eh.alpha;
++        ap->hists[0].freq=calloc(eh.alpha?eh.alpha:1,2);
++        ap->hists[0].cum=calloc(eh.alpha+1,4);
++        ap->assign=calloc(eh.nctx,1); ap->blob_raw=NULL;
++        ap->ans=eh.stream; ap->ans_len=eh.stream_len;
++        ap->extra=NULL; ap->extra_len=0;
++        ap->cache=eh.cache; ap->cache_len=eh.cache_len;
++        return 1;
++    }
+     if(len<20) return 0;
+     uint32_t lens[5]; memcpy(lens,data,20);
+     int v2=(lens[2]>>31)!=0;
+@@ -4728,6 +4815,22 @@
+                     cand[8]=wp;
+                 }
+                 int pred=cand[pmode];
++                { /* escmix v3 spatial context */
++                    uint32_t h1=0x811C9DC5u;
++                    for(int q=0;q<4;q++){
++                        h1^=(uint32_t)(vw[q]+512); h1*=0x01000193u;
++                        h1^=(uint32_t)(vn[q]+512); h1*=0x01000193u; }
++                    g_esc_sp1=h1; g_esc_sp_ch=ch;
++                    g_esc_sp_ch_hash[ch]=esc_hash32(
++                        (uint32_t)(a+512)*0x9E3779B1u^
++                        (uint32_t)(b+512)*0x85EBCA6Bu^
++                        (uint32_t)(cc+512)*0xC2B2AE35u^
++                        (uint32_t)(d+512)*0x27D4EB2Fu^
++                        (uint32_t)(pred+512)*0x165667B1u^
++                        (uint32_t)(prev_res+512)*0x9E3779B1u^
++                        (uint32_t)pmode*0x85EBCA6Bu^(uint32_t)ch);
++                    g_esc_sp_ch_hash[4]=h1;
++                }
+                 int ctx,leaf;
+                 if(leaf_tree>=0){ ctx=leaf_tree; leaf=leaf_tree; }
+                 else {
+@@ -5334,6 +5437,7 @@
+     }
+     s.nprob_ctx=(s.assign&&!cfg.clmode)?s.Kc:nctx;
+     s.probs=malloc((size_t)s.nprob_ctx*24*2);
++    esc_register_base(s.probs,(size_t)s.nprob_ctx*24,6,cj_eb(&cfg),cj_pb(&cfg));
+     if(s.assign&&clinit_q){
+         if(cfg.clmode){
+             for(int ctx=0;ctx<nctx;ctx++){
+@@ -5351,6 +5455,7 @@
+     s.flag_prob=malloc((size_t)s.nleaf*2);
+     for(int i=0;i<s.nleaf;i++)s.flag_prob[i]=2048;
+     Enc enc={0}; enc.range=0xFFFFFFFFu; enc.cache=0; enc.cache_len=1;
++    if(g_esc_on) esc_bit_reset();
+     g_adapt_shift=cfg.adapt;
+     if(s.tmodes){ uint16_t mp[9][4];
+         for(int i=0;i<9;i++)for(int j=0;j<4;j++)mp[i][j]=2048;
+@@ -5537,6 +5642,7 @@
+     free(blob);
+     s.nprob_ctx=(s.assign&&!cfg.clmode)?Kc:nctx;
+     s.probs=malloc((size_t)s.nprob_ctx*24*2);
++    esc_register_base(s.probs,(size_t)s.nprob_ctx*24,6,cj_eb(&cfg),cj_pb(&cfg));
+     if(s.assign&&clinit_q){
+         if(cfg.clmode){
+             for(int ctx=0;ctx<nctx;ctx++){
+@@ -5696,12 +5802,13 @@
+     if(sym>b->maxsym)b->maxsym=sym;
+     if(b->n>=b->cap){ b->cap=b->cap?b->cap*2:1<<20;
+         b->s=realloc(b->s,sizeof(ASym)*b->cap); }
+-    b->s[b->n].sym=(uint16_t)sym; b->s[b->n].small=-1; b->s[b->n].ctx=ctx; b->n++;
++    b->s[b->n].sym=(uint16_t)sym; b->s[b->n].small=-1; b->s[b->n].ctx=ctx;
++    b->s[b->n].prop=0; b->n++;
+     res_cnt[ctx*256+sym]++;
+ }
+ static void f2_hyb(F2Buf*b,int v,int ctx,int *res_cnt){
+     uint32_t ex; int nb; int t=hyb_token(v,&ex,&nb);
+-    f2_sym(b,t,ctx,res_cnt);
++    f2_sym(b,t,ctx,res_cnt); b->s[b->n-1].prop=1; /* escmix hybrid mark */
+     if(nb){ if(b->ne>=b->cape){ b->cape=b->cape?b->cape*2:1<<20;
+                 b->e=realloc(b->e,sizeof(Extra)*b->cape); }
+             b->e[b->ne].val=ex; b->e[b->ne].nbits=(uint8_t)nb; b->ne++; }
+@@ -6755,8 +6862,8 @@
+     uint16_t *idx=malloc(n*2);
+     RDec rd; if(!rans_dec_init(&rd,ap.ans,ap.ans_len,ap.lanes)) return 1;
+     BitRd br={ap.extra,0,ap.extra_len};
+-    #define F2_DEC(ctx) rans_dec_sym(&rd,&ap.hists[ap.assign[ctx]])
+-    #define F2_HYB(ctx) hyb_decode(F2_DEC(ctx),&br)
++    #define F2_DEC(ctx) (g_esc_ctx=(ctx),g_esc_hyb=0,rans_dec_sym(&rd,&ap.hists[ap.assign[ctx]]))
++    #define F2_HYB(ctx) (g_esc_ctx=(ctx),g_esc_hyb=1,hyb_decode(rans_dec_sym(&rd,&ap.hists[ap.assign[ctx]]),&br))
+     int mtf[64]; int mtf_n=0; for(int k=0;k<64;k++)mtf[k]=-1;
+     int prevtok=3;
+     size_t i=0; int x=0, y=0;
+@@ -7440,6 +7547,8 @@
+             free(litcost); free(head); free(prev); free(events);
+             free(rstream);
+             uint8_t *cand=NULL; size_t cand_len=0; int cand_hdr3=0,cand_hdr8=0;
++            memset(g_host_len,0,sizeof(g_host_len));
++            g_cath_best_cfg=-1; g_cj_best_ci=-1; g_flat2_best_var=-1;
+             const char *cand_name="";
+             size_t vs_cand_len=0, vs2_cand_len=0, flat2_cand_len=0;
+             if(hp_cand("vs")){
+@@ -7485,6 +7594,7 @@
+                     uint8_t *p=flat2_encode(px,w,h,&len,&fvar);
+                     fprintf(stderr,"cand flat2 size=%zu var%d\n",p?len+9:0,fvar); hp_prof("cand-flat2");
+                     flat2_cand_len=p?len:0;
++                    if(p){ g_host_len[13]=len; g_flat2_best_var=fvar; }
+                     if(p&&(!cand||len<cand_len)){ free(cand); cand=p;
+                         cand_len=len; cand_hdr3=13; cand_hdr8=0;
+                         cand_name="flat2"; } else free(p);
+@@ -7527,6 +7637,8 @@
+                     size_t len=0;
+                     uint8_t *p=cj_encode_cfg(px,w,h,63,ci,&len);
+                     fprintf(stderr,"cand cjxl size=%zu\n",p?len+9:0); hp_prof("cand-cjxl");
++                    if(p&&(!g_host_len[10]||len<g_host_len[10])){
++                        g_host_len[10]=len; g_cj_best_ci=ci; }
+                     if(p&&(!cand||len<cand_len)){ free(cand); cand=p;
+                         cand_len=len; cand_hdr3=10; cand_hdr8=0; cand_name="cjxl"; }
+                     else free(p);
+@@ -7815,6 +7927,8 @@
+                                                    &ctrials[ti],&len);
+                         fprintf(stderr,"cand cath trial%d size=%zu\n",
+                                 ti,p?len+9:0); hp_prof("cand-cath-trial");
++                        if(p&&(!g_host_len[19]||len<g_host_len[19])){
++                            g_host_len[19]=len; g_cath_best_cfg=ti; }
+                         if(p&&(!cand||len<cand_len)){ free(cand);
+                             cand=p; cand_len=len; cand_hdr3=19;
+                             cand_hdr8=32; cand_name="cath"; }
+@@ -7851,6 +7965,7 @@
+                     size_t len=0;
+                     uint8_t *p=ph_encode(px,w,h,&len);
+                     fprintf(stderr,"cand photo size=%zu\n",p?len+9:0); hp_prof("cand-photo");
++                    if(p) g_host_len[17]=len;
+                     if(p&&(!cand||len<cand_len)){ free(cand); cand=p;
+                         cand_len=len; cand_hdr3=17; cand_hdr8=0;
+                         cand_name="photo"; }
+@@ -7877,6 +7992,7 @@
+                     size_t len=0;
+                     uint8_t *p=fp_encode(px,w,h,&len);
+                     fprintf(stderr,"cand fitpred size=%zu\n",p?len+9:0); hp_prof("cand-fitpred");
++                    if(p) g_host_len[18]=len;
+                     if(p&&(!cand||len<cand_len)){ free(cand); cand=p;
+                         cand_len=len; cand_hdr3=18; cand_hdr8=0;
+                         cand_name="fitpred"; }
+@@ -7919,6 +8035,155 @@
+                     cand_len=slen; cand_hdr3=0; cand_hdr8=2;
+                     cand_name="search"; } else free(sp);
+             }
++            if(getenv("HP_ESCMIX")&&atoi(getenv("HP_ESCMIX"))&&g_tier!=2){
++                /* escmix (work-esc-mix, hdr22): re-run winning host
++                   cfg/var with mixer entropy coder; min wins,
++                   never-worse vs merge6 winner by construction. */
++                size_t cur_best=cand&&cand_len<best_len?cand_len:best_len;
++                int winner=cand&&cand_len<best_len?cand_hdr3:-1;
++                int go=getenv("HP_ESCMIX_FORCE")!=NULL||
++                       (cur_best*64>n&&cur_best*2<=n*3);
++                const char *he=getenv("HP_ESCMIX_HOSTS");
++                int want_flat2,want_cj,want_cath,want_photo,want_fp,want_tg;
++                if(he){
++                    want_flat2=strstr(he,"flat2")!=NULL;
++                    want_cj=strstr(he,"cjxl")!=NULL;
++                    want_cath=strstr(he,"cath")!=NULL;
++                    want_photo=strstr(he,"photo")!=NULL;
++                    want_fp=strstr(he,"fitpred")!=NULL;
++                    want_tg=strstr(he,"tilegate")!=NULL;
++                } else {
++                    int flatclass=winner==10||winner==13||winner==14||
++                                  winner==15||winner==16||winner==19||
++                                  winner==21;
++                    /* cath bitmix measured kill vs exact-ctx host
++                       (helix/mirror/screenshot); tilegate bitmix
++                       +22,735 and cjxl bitmix +4,977 on flat-art-1
++                       fast (sweep9) also kills: tg off by default,
++                       cj only when it is the winner (archive
++                       flat-art-1). Extra-only symbol gain measured
++                       ~0.1% of host, so a flat2 host >0.3% behind
++                       cur_best cannot win: skip its re-run.
++                       Env HP_ESCMIX_HOSTS overrides all. */
++                    want_cath=0; (void)flatclass;
++                    want_flat2=winner==13||(g_host_len[13]&&
++                               g_host_len[13]<=cur_best*1003/1000);
++                    want_cj=winner==10;
++                    want_photo=winner==17;
++                    want_fp=winner==18;
++                    want_tg=0;
++                }
++                fprintf(stderr,"cand escmix gate cur=%zu winner=%d go=%d "
++                        "hosts flat2=%d cjxl=%d cath=%d photo=%d fitpred=%d\n",
++                        cur_best+9,winner,go,want_flat2,want_cj,want_cath,
++                        want_photo,want_fp);
++                (void)want_tg;
++                if(go&&(want_flat2||want_cj||want_cath||want_photo||want_fp||want_tg)){
++                    int full=getenv("HP_ESCMIX_FULL")&&
++                             atoi(getenv("HP_ESCMIX_FULL"));
++                    g_esc_profile=getenv("HP_ESC_PROFILE")?
++                        atoi(getenv("HP_ESC_PROFILE")):59;
++                    g_esc_on=1;
++                    /* cath: bit mixer over esc/tree/residual bits */
++                    if(want_cath){
++                        static const CathCfg ct[]={
++                            {14,32,0,16,3,1,4,1,1,4,4,0},
++                            {71,32,0,16,3,1,4,1,1,4,4,0},
++                            {135,32,0,16,3,1,4,1,1,4,4,0}};
++                        int ntr=full?(g_tier==0?3:2):1;
++                        for(int ti=0;ti<ntr;ti++){
++                            const CathCfg *cc=&ct[full?ti:
++                                (g_cath_best_cfg>=0?g_cath_best_cfg:0)];
++                            size_t len=0;
++                            uint8_t *p=cath_encode_cfg(px,w,h,cc,&len);
++                            fprintf(stderr,"cand escmix cath cfg%d size=%zu\n",
++                                    full?ti:g_cath_best_cfg,p?len+10:0);
++                            if(p&&(!cand||len+2<cand_len)){
++                                uint8_t *wp=malloc(len+2); wp[0]=19; wp[1]=(uint8_t)g_esc_profile;
++                                memcpy(wp+2,p,len); free(p); free(cand);
++                                cand=wp; cand_len=len+2; cand_hdr3=22;
++                                cand_hdr8=1; cand_name="escmix-cath";
++                            } else free(p);
++                        }
++                    }
++                    /* cjxl Mode-J: bit mixer */
++                    if(want_cj){
++                        int nci=full?(g_tier==0?2:1):1;
++                        for(int ci=0;ci<nci;ci++){
++                            int use_ci=full?ci:
++                                (g_cj_best_ci>=0?g_cj_best_ci:0);
++                            size_t len=0;
++                            uint8_t *p=cj_encode_cfg(px,w,h,63,use_ci,&len);
++                            fprintf(stderr,"cand escmix cjxl ci%d size=%zu\n",
++                                    use_ci,p?len+10:0);
++                            if(p&&(!cand||len+2<cand_len)){
++                                uint8_t *wp=malloc(len+2); wp[0]=10; wp[1]=(uint8_t)g_esc_profile;
++                                memcpy(wp+2,p,len); free(p); free(cand);
++                                cand=wp; cand_len=len+2; cand_hdr3=22;
++                                cand_hdr8=1; cand_name="escmix-cjxl";
++                            } else free(p);
++                        }
++                    }
++                    /* flat2: symbol mixer over token/escape syms */
++                    if(want_flat2){
++                        size_t len=0; int fvar=-1; uint8_t *p;
++                        if(full||g_flat2_best_var<0)
++                            p=flat2_encode(px,w,h,&len,&fvar);
++                        else { fvar=g_flat2_best_var;
++                               p=flat2_encode_var(px,w,h,fvar,&len); }
++                        fprintf(stderr,"cand escmix flat2 var%d size=%zu\n",
++                                fvar,p?len+10:0);
++                        if(p&&(!cand||len+2<cand_len)){
++                            uint8_t *wp=malloc(len+2); wp[0]=13; wp[1]=(uint8_t)g_esc_profile;
++                            memcpy(wp+2,p,len); free(p); free(cand);
++                            cand=wp; cand_len=len+2; cand_hdr3=22;
++                            cand_hdr8=1; cand_name="escmix-flat2";
++                        } else free(p);
++                    }
++                    /* photo: symbol mixer over residuals */
++                    if(want_photo){
++                        size_t len=0;
++                        uint8_t *p=ph_encode(px,w,h,&len);
++                        fprintf(stderr,"cand escmix photo size=%zu\n",
++                                p?len+10:0);
++                        if(p&&(!cand||len+2<cand_len)){
++                            uint8_t *wp=malloc(len+2); wp[0]=17; wp[1]=(uint8_t)g_esc_profile;
++                            memcpy(wp+2,p,len); free(p); free(cand);
++                            cand=wp; cand_len=len+2; cand_hdr3=22;
++                            cand_hdr8=1; cand_name="escmix-photo";
++                        } else free(p);
++                    }
++                    /* fitpred: bit mixer esc bits + symbol mixer
++                       escape residuals */
++                    if(want_fp){
++                        size_t len=0;
++                        uint8_t *p=fp_encode(px,w,h,&len);
++                        fprintf(stderr,"cand escmix fitpred size=%zu\n",
++                                p?len+10:0);
++                        if(p&&(!cand||len+2<cand_len)){
++                            uint8_t *wp=malloc(len+2); wp[0]=18; wp[1]=(uint8_t)g_esc_profile;
++                            memcpy(wp+2,p,len); free(p); free(cand);
++                            cand=wp; cand_len=len+2; cand_hdr3=22;
++                            cand_hdr8=1; cand_name="escmix-fitpred";
++                        } else free(p);
++                    }
++                    /* tilegate: bit mixer over per-tile cascade */
++                    if(want_tg){
++                        size_t len=0;
++                        uint8_t *p=tilegate_encode(px,w,h,&len);
++                        fprintf(stderr,"cand escmix tilegate size=%zu\n",
++                                p?len+10:0);
++                        if(p&&(!cand||len+2<cand_len)){
++                            uint8_t *wp=malloc(len+2); wp[0]=16; wp[1]=(uint8_t)g_esc_profile;
++                            memcpy(wp+2,p,len); free(p); free(cand);
++                            cand=wp; cand_len=len+2; cand_hdr3=22;
++                            cand_hdr8=1; cand_name="escmix-tilegate";
++                        } else free(p);
++                    }
++                    g_esc_on=0;
++                    hp_prof("cand-escmix");
++                }
++            }
+             int ca0=const_alpha(px,n);
+             if(cand&&(cand_len<best_len||getenv("HP_SEARCH_FORCE"))&&cand_len+9<n*4&&
+                !(ca0>=0&&cand_len+9>=n*3+10)){
+@@ -7978,6 +8243,21 @@
+         size_t r; while((r=fread(data+len,1,cap-len,stdin))>0){
+             len+=r; if(len==cap){cap*=2;data=realloc(data,cap);} }
+         int16_t *planes[NCH]={NULL,NULL,NULL,NULL}; /* lazy: hdr9-20 modes own theirs */
++        if(hdr[3]==22){ /* escmix wrapper (work-esc-mix) */
++            if(len<2){ fprintf(stderr,"escmix decode failed\n"); return 1; }
++            int host=data[0]; int rc=1;
++            g_esc_profile=data[1];
++            g_esc_on=1; esc_bit_reset();
++            if(host==19) rc=cath_decode(data+2,len-2,px,w,h);
++            else if(host==10) rc=cj_decode(data+2,len-2,px,w,h);
++            else if(host==13) rc=flat2_decode(data+2,len-2,px,w,h);
++            else if(host==17) rc=ph_decode(data+2,len-2,px,w,h);
++            else if(host==18) rc=fp_decode(data+2,len-2,px,w,h);
++            else if(host==16) rc=tilegate_decode(data+2,len-2,px,w,h);
++            g_esc_on=0;
++            if(rc){ fprintf(stderr,"escmix decode failed\n"); return 1; }
++            fwrite(px,4,n,stdout); return 0;
++        }
+         if(hdr[3]==21){ /* context mixing in G (work-mixg) */
+             if(mix_decode(data,len,px,w,h)){
+                 fprintf(stderr,"mixg decode failed\n"); return 1; }
+--- a/cascade.inc.c
++++ b/cascade.inc.c
+@@ -198,6 +198,10 @@
+         for(int i=0;i<ncls*escP;i++) s->esc[l][i]=2048;
+         for(size_t i=0;i<(size_t)ncls*escP*24;i++) s->tree[l][i]=2048;
+     }
++    esc_register_base(s->esc[0],(size_t)ncls*escP,2,escP,1);
++    esc_register_base(s->esc[1],(size_t)ncls*escP,3,escP,1);
++    esc_register_base(s->tree[0],(size_t)ncls*escP*24,4,escP,1);
++    esc_register_base(s->tree[1],(size_t)ncls*escP*24,5,escP,1);
+     return s;
+ }
+ static CascState *casc_new(int setmax,int escP){
+@@ -349,6 +353,8 @@
+    (range>>12)*4095 < 2^32, range>=2^24 invariant => bound in
+    [4096, range-4096]-ish, no overflow, no empty interval. */
+ HP_INLINE void casc_enc_bit(Enc*e,uint16_t*prob,int bit,const CascCfg*c){
++    if(g_esc_on&&(c->warm&2)){
++        esc_bit_enc(e,prob,bit,c->casc_adapt,1,1); return; }
+     if(!(c->warm&2)){ enc_bit(e,prob,bit); return; }
+     uint32_t bound=(e->range>>12)*(*prob);
+     if(bit){ e->low+=e->range-bound; e->range=bound; }
+@@ -358,6 +364,8 @@
+     while(e->range<0x1000000u){ e->range<<=8; enc_shift(e); }
+ }
+ HP_INLINE int casc_dec_bit(Dec*d,uint16_t*prob,const CascCfg*c){
++    if(g_esc_on&&(c->warm&2))
++        return esc_bit_dec(d,prob,c->casc_adapt,1,1);
+     if(!(c->warm&2)) return dec_bit(d,prob);
+     uint32_t bound=(d->range>>12)*(*prob);
+     int bit;
+@@ -1410,6 +1418,7 @@
+     if(!casc_cfg_valid(c)||c->gctx||c->xfsplit||!tg_cfg_valid(t)){
+         *out_len=0; return NULL; }
+     tg_oracle_init(w,h);
++    if(g_esc_on) esc_bit_reset();
+     size_t len=0;
+     uint8_t *body=c->host==0?casc_encode_d(px,w,h,c,t,&len)
+                             :casc_encode_j(px,w,h,c,t,&len);
+@@ -1481,6 +1490,7 @@
+     TgCfg t; memset(&t,0,sizeof(t));
+     t.tile=data[8]; t.update=data[9];
+     if(!casc_cfg_valid(&c)||!tg_cfg_valid(&t)) return -1;
++    if(g_esc_on) esc_bit_reset();
+     return c.host==0?casc_decode_d(data+12,len-12,px,w,h,&c,&t)
+                     :casc_decode_j(data+12,len-12,px,w,h,&c,&t);
+ }
+--- a/cath.inc.c
++++ b/cath.inc.c
+@@ -117,6 +117,12 @@
+     s->tmodes=malloc((size_t)4*s->tw*s->th);
+     s->nctx=4*729*s->eb*s->pb;
+     s->probs=calloc((size_t)s->nctx*NBIT,2);
++    esc_register_base(s->probs,(size_t)s->nctx*NBIT,1,s->eb,s->pb);
++    esc_register_base(&s->jesc[0][0],8*16,7,1,1);
++    esc_register_base(&s->jtree[0][0][0],8*16*24,8,1,1);
++    esc_register_base(&s->sesc[0][0],4*8,9,1,1);
++    esc_register_base(&s->stree[0][0][0],4*8*24,10,1,1);
++    esc_register_base(&s->mode_prob[0][0],16*4,11,1,1);
+     s->touched=calloc(s->nctx,1);
+     for(int i=0;i<16;i++)for(int j=0;j<4;j++)s->mode_prob[i][j]=2048;
+     s->cc=(CascCfg){1,c->key,64,c->casc_adapt,0,0,c->warm,0,0,0};
+@@ -357,6 +363,20 @@
+                 for(int q_=0;q_<NBIT;q_++)P0_[q_]=2048; } \
+             P[ch_]=&s->probs[(size_t)ctx_*NBIT]; \
+         }while(0)
++        { /* escmix v3 spatial context (decoder-identical) */
++            uint32_t h1=0x811C9DC5u;
++            for(int q=0;q<4;q++) for(int t=0;t<4;t++){
++                h1^=(uint32_t)(nab[q][t]+512); h1*=0x01000193u; }
++            g_esc_sp1=h1; g_esc_sp_ch=4;
++            for(int q=0;q<4;q++){
++                uint32_t hh=esc_hash32((uint32_t)(nab[q][0]+512)*0x9E3779B1u^
++                    (uint32_t)(nab[q][1]+512)*0x85EBCA6Bu^
++                    (uint32_t)(nab[q][2]+512)*0xC2B2AE35u^
++                    (uint32_t)(nab[q][3]+512)*0x27D4EB2Fu^
++                    (uint32_t)(pred[q]+512)*0x165667B1u^(uint32_t)q);
++                g_esc_sp_ch_hash[q]=hh; }
++            g_esc_sp_ch_hash[4]=h1;
++        }
+         if(mode==1){
+             prev_res=0;
+             for(int ch=0;ch<4;ch++){
+@@ -444,6 +464,7 @@
+                     casc_enc_bit(enc,ep,0,&s->ccj);
+                 }
+                 for(int ch=0;ch<4;ch++){
++                    g_esc_sp_ch=ch;
+                     if(use_sp[ch]){
+                         uint16_t*ep=(c->flags&32)?
+                             &s->sesc_b[ch][sbk[ch]]
+@@ -520,6 +541,7 @@
+             } else {
+                 prev_res=0;
+                 for(int ch=0;ch<4;ch++){
++                    g_esc_sp_ch=ch;
+                     CATH_CTX(ch,prev_res);
+                     int val,res;
+                     int sp_hit=0;
+@@ -584,6 +606,7 @@
+     }
+     cath_choose_modes(&s);
+     Enc ed={0}; ed.range=0xFFFFFFFFu; ed.cache=0; ed.cache_len=1;
++    if(g_esc_on) esc_bit_reset();
+     cath_modes_enc(&s,&ed);
+     if(cath_pass(&s,px,&ed,NULL,1)){ cath_free(&s); free(ed.out);
+         *out_len=0; return NULL; }
+--- a/fitpred.inc.c
++++ b/fitpred.inc.c
+@@ -262,6 +262,7 @@
+     g_fp_bias_q8=hp_env_int("HP_FP_BIAS_Q8",fc->bias_q8);
+     g_fp_trace=getenv("HP_FP_TRACE")!=NULL;
+     g_adapt_shift=fc->casc_adapt;
++    if(g_esc_on&&out_len) esc_bit_reset();
+     Enc ed={0}; ed.range=0xFFFFFFFFu; ed.cache=0; ed.cache_len=1;
+     int *res_cnt=calloc((size_t)nctx*alpha_res,sizeof(int));
+     ASym*syms=NULL; Extra*extras=NULL; size_t nsym=0,nextra=0;
+@@ -293,6 +294,12 @@
+             int res_q8=(int)(rcost*256+0.5);
+             int esc_prop=fp_esc_prop(fc,ch?RES[ch-1]:NULL,RES[ch],
+                                      w,x,y,ch,i);
++            g_esc_sp_ch=ch;
++            g_esc_sp_ch_hash[ch]=esc_hash32(
++                (uint32_t)(o.base+512)*0x9E3779B1u^
++                (uint32_t)o.act*0x85EBCA6Bu^(uint32_t)o.regime*0xC2B2AE35u^
++                (uint32_t)o.ctxbase*0x27D4EB2Fu^(uint32_t)ch);
++            g_esc_sp1=g_esc_sp_ch_hash[ch]; g_esc_sp_ch_hash[4]=g_esc_sp1;
+             int clsE,clsC,eE,eC,bestidx,cost_q8;
+             int best=fp_decide(cs,&cc,res_q8,cur[ch],ch,cur,gb,esc_prop,
+                                &clsE,&clsC,&eE,&eC,&bestidx,&cost_q8);
+@@ -331,7 +338,7 @@
+                 stat_esc[ch]++;
+                 if(out_len){
+                     syms[nsym].sym=(uint16_t)t; syms[nsym].small=-1;
+-                    syms[nsym].ctx=ctx; syms[nsym].prop=0; nsym++;
++                    syms[nsym].ctx=ctx; syms[nsym].prop=1; nsym++; /* escmix hybrid */
+                     res_cnt[(size_t)ctx*alpha_res+t]++;
+                     if(nb){ extras[nextra].val=ex;
+                             extras[nextra].nbits=(uint8_t)nb; nextra++; }
+@@ -484,6 +491,12 @@
+                      +(fc.bias?off[ch*cpc+o.ctxbase]:0);
+             int esc_prop=fp_esc_prop(&fc,ch?res[ch-1]:NULL,res[ch],
+                                      w,x,y,ch,i);
++            g_esc_sp_ch=ch;
++            g_esc_sp_ch_hash[ch]=esc_hash32(
++                (uint32_t)(o.base+512)*0x9E3779B1u^
++                (uint32_t)o.act*0x85EBCA6Bu^(uint32_t)o.regime*0xC2B2AE35u^
++                (uint32_t)o.ctxbase*0x27D4EB2Fu^(uint32_t)ch);
++            g_esc_sp1=g_esc_sp_ch_hash[ch]; g_esc_sp_ch_hash[4]=g_esc_sp1;
+             int clsE=fp_cls(&cc,0,ch,cur,gb);
+             int clsC=fp_cls(&cc,1,ch,cur,gb);
+             int eE=clsE>=0?clsE*cs->escP+esc_prop:-1;
+@@ -506,6 +519,7 @@
+             }
+             if(!path){
+                 int ctx=ch*cpc+o.ctxbase;
++                g_esc_ctx=ctx; g_esc_hyb=1;
+                 int t=rans_dec_sym(&rd,&ap.hists[ap.assign[ctx]]);
+                 int mm=hyb_decode(t,&br);
+                 int r=(mm&1)?-(mm/2)-1:mm/2;
+--- a/photo.inc.c
++++ b/photo.inc.c
+@@ -500,7 +500,7 @@
+             uint32_t ex;int nb;int t=hyb_token(mm,&ex,&nb);
+             int ctx=ch*cpc+o.ctxbase;
+             syms[nsym].sym=(uint16_t)t;syms[nsym].small=-1;
+-            syms[nsym].ctx=ctx;syms[nsym].prop=0;nsym++;
++            syms[nsym].ctx=ctx;syms[nsym].prop=1;nsym++; /* escmix hybrid */
+             res_cnt[(size_t)ctx*alpha_res+t]++;
+             if(nb){extras[nextra].val=ex;extras[nextra].nbits=(uint8_t)nb;
+                    nextra++;extra_bits+=nb;}
+@@ -626,6 +626,7 @@
+                              medres[ch],ch>1?res[ch-2]:NULL,
+                              w,h,x,y,ch,&o);
+             int ctx=ch*cpc+o.ctxbase;
++            g_esc_ctx=ctx; g_esc_hyb=1;
+             int t=rans_dec_sym(&rd,&ap.hists[ap.assign[ctx]]);
+             int mm=hyb_decode(t,&br);
+             int r=(mm&1)?-(mm/2)-1:mm/2;
