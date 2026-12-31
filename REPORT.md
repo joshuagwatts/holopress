@@ -1051,3 +1051,46 @@ mechanism is not the binding constraint), k3 archive best-xf
 trial, pixbit cfg/CPU trim, jlm flag-cost. Pushed to github
 joshuagwatts/holopress lab/ for Grok. Install/site still
 Joshua go.
+
+## Leap gates round 2026-12-31m (diagnostics only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts. Three kill gates from
+research/leap-2026-12-31.md, measured; candidates untouched.
+(1) Learned probability prototype (work-leap-learn): int-sim MLP
+11,541 params, 11,360 MACs/px, trained ONLY license-clean
+(Joshua corpus-drive photos + procedural; Kodak test-only, no
+downloads). Held-out Kodak float 3.620 bpsp, int-sim 3.629
+(+0.25% vs float — integer decode not the problem), gate
+<=2.80 FAILED and largely uninformative: training residual
+mean|r| ~1.0 (denoised phone JPEGs) vs Kodak G 8.7 film grain,
+a regime clean data never shows; learning curve ~0.08/doubling
+needs ~1000x same-distribution samples to reach 2.80 — not
+credible. Adapter oracle -0.42 bpsp (409 B counted) confirms
+miscalibration, no credible path to <=2.70 from this base.
+Blocker = license-clean grainy natural-photo corpus (Open
+Images CC subset + manifest), then re-run same gate. Lane 1
+neither proven nor killed.
+(2) Pattern dictionary oracle (work-leap-pattern): FAIL all
+three, do not build lane 3 as specified. Oracle upper-bound
+saving screenshot-1 1.07%, flat-art-1 0.48%, helix 1.00% vs
+>=5% gate; fm4 parity needs 11.3-13.2%. Exact/near/dihedral/
+delta/remap copies + correction + token honestly counted, 1D-LZ
+baseline credited first; sensitivities <=1.22%, double-counting
+max 2.40%. Expensive pixels are unique; hole-closer must be
+probability modeling (lane 2 mixing / lane 1 learned), not copy.
+(3) Bit-allocation/oracle diag (work-leap-diag, instrumented
+merge8 copy, sizes byte-exact, SHA PASS): photo/Kodak bits
+76-95% literal-residual (Kodak literal 76.4%, token 23.5%,
+side ~0%; alpha-1 95.1% literal; flat-art-1 ~93%); header/
+side <=1.6% everywhere; helix exception 75.6% event-coded;
+mirror 45.8% literal / 43.4% value-set / 10.1% escape.
+Quadrant oracle never beats whole-image (+1.5 to +22.3%);
+tile-64 predictor oracle headroom Kodak 0.65% of proxy literal
+stream, cathedral 3.9-4.6%; context-refinement proxy signal
+nearly exhausted on photos, structured gain mostly banked.
+fm4 ablation known only cathedral (OLS +14.2%, mixer/APM
++4.6%, 2D match +1.8%); screenshot/flat/helix attribution
+unknown, shares don't transfer. Net: leaps must come from
+probability modeling of literals; pattern copy killed by
+oracle; learned lane gated on clean grainy data. Pushed to
+github joshuagwatts/holopress lab/ for Grok. Install/site
+still Joshua go.

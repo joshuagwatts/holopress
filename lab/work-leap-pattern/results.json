@@ -1,0 +1,303 @@
+{
+ "cathedral-nave-helix": {
+  "item": "cathedral-nave-helix",
+  "path": "~/workspace/nye-shaders/cathedral-nave-helix-preview.png",
+  "w": 480,
+  "h": 270,
+  "merge8_archive_bytes": 62542,
+  "fm4_archive_bytes": 55135,
+  "merge8_bpp": 3.860617283950617,
+  "proxy_bpp_raw": 7.2488750266252815,
+  "proxy_bpp_lz_capped": 6.045442010829806,
+  "scale_s": 0.638599671791526,
+  "lz1d": {
+   "matches": 7416,
+   "covered_px": 61723,
+   "covered_frac": 0.4762577160493827
+  },
+  "oracle_saving_bits": 4984.290685839427,
+  "oracle_saving_bytes": 623.0363357299284,
+  "oracle_saving_pct": 0.9961886983625857,
+  "oracle_result_bytes": 61918.96366427007,
+  "gate_5pct": false,
+  "saving_needed_fm4_parity_pct": 11.843241341818299,
+  "saving_needed_fm4_minus5_pct": 16.251079274727385,
+  "by_type_bits": {
+   "delta": 14.160215246432927,
+   "delta-dihedral": 24.95153852200019,
+   "exact": 809.6137447960391,
+   "exact-dihedral": 272.7279965299758,
+   "near": 4413.113135676032,
+   "remap": 64.72405506907671
+  },
+  "by_size_bits": {
+   "4": 2817.1287752685566,
+   "8": 1623.2338072004222,
+   "16": 1158.928103370579
+  },
+  "copied_px": 11472,
+  "copied_px_frac": 0.08851851851851852,
+  "copied_lit_bits_frac": 0.03865434919871695,
+  "sensitivity": {
+   "flag0": {
+    "saving_pct": 1.1264663452639583
+   },
+   "flag2": {
+    "saving_pct": 0.6782729782803061
+   },
+   "token+12": {
+    "saving_pct": 0.5303829262783356
+   },
+   "corr_unscaled": {
+    "saving_pct": 0.49386153978508646
+   },
+   "no_lz_credit": {
+    "saving_pct": 2.395815340444013
+   },
+   "exact_only": {
+    "saving_pct": 0.23944599393597754
+   },
+   "no_near": {
+    "saving_pct": 0.25570223151182564
+   }
+  },
+  "top10pct_px_bit_share": 0.3621996654089694,
+  "glyph16": {
+   "blocks16_total": 540,
+   "blocks16_with_winning_copy": 20,
+   "lit_bits_frac_in_winning16": 0.004711927203280834
+  },
+  "laplace_scales": [
+   5.1592669753086415,
+   5.292978395061728,
+   1.4876234567901234
+  ],
+  "seconds": 38.983821392059326
+ },
+ "flat-art-1": {
+  "item": "flat-art-1",
+  "path": "~/workspace/holopress/corpus-drive/flat-art-1.png",
+  "w": 1350,
+  "h": 1080,
+  "merge8_archive_bytes": 358053,
+  "fm4_archive_bytes": 310913,
+  "merge8_bpp": 1.9646255144032923,
+  "proxy_bpp_raw": 2.2781541454519028,
+  "proxy_bpp_lz_capped": 2.193075307423655,
+  "scale_s": 0.8958313049045556,
+  "lz1d": {
+   "matches": 9604,
+   "covered_px": 514365,
+   "covered_frac": 0.3527880658436214
+  },
+  "oracle_saving_bits": 13658.970561999828,
+  "oracle_saving_bytes": 1707.3713202499785,
+  "oracle_saving_pct": 0.4768487682689374,
+  "oracle_result_bytes": 356345.62867975,
+  "gate_5pct": false,
+  "saving_needed_fm4_parity_pct": 13.16564866095243,
+  "saving_needed_fm4_minus5_pct": 17.507366227904814,
+  "by_type_bits": {
+   "delta": 43.99677886797872,
+   "delta-dihedral": 54.25559813700238,
+   "exact": 7392.658750172071,
+   "exact-dihedral": 7039.1567817789155,
+   "near": 621.3239905851141,
+   "remap": 35.07866245200057
+  },
+  "by_size_bits": {
+   "4": 1916.1477093213985,
+   "8": 750.3118496045804,
+   "16": 98.94684945574774,
+   "32": 12421.064153611362
+  },
+  "copied_px": 420672,
+  "copied_px_frac": 0.2885267489711934,
+  "copied_lit_bits_frac": 0.014276415214968328,
+  "sensitivity": {
+   "flag0": {
+    "saving_pct": 0.536759259635517
+   },
+   "flag2": {
+    "saving_pct": 0.35318132465856794
+   },
+   "token+12": {
+    "saving_pct": 0.2546826421257036
+   },
+   "corr_unscaled": {
+    "saving_pct": 0.46627528262558116
+   },
+   "no_lz_credit": {
+    "saving_pct": 0.644566181542965
+   },
+   "exact_only": {
+    "saving_pct": 0.4594069331116152
+   },
+   "no_near": {
+    "saving_pct": 0.46188669837080276
+   }
+  },
+  "top10pct_px_bit_share": 0.49019449267790105,
+  "glyph16": {
+   "blocks16_total": 5848,
+   "blocks16_with_winning_copy": 7,
+   "lit_bits_frac_in_winning16": 0.00012270982031626382
+  },
+  "laplace_scales": [
+   0.7478230452674897,
+   0.7530486968449932,
+   0.7472702331961592
+  ],
+  "seconds": 469.10378432273865
+ },
+ "screenshot-1": {
+  "item": "screenshot-1",
+  "path": "~/workspace/holopress/corpus-drive/screenshot-1.jpg",
+  "w": 1080,
+  "h": 2280,
+  "merge8_archive_bytes": 273743,
+  "fm4_archive_bytes": 242698,
+  "merge8_bpp": 0.8893534762833009,
+  "proxy_bpp_raw": 1.0795764047653558,
+  "proxy_bpp_lz_capped": 0.9594849441310639,
+  "scale_s": 0.9269071721482028,
+  "lz1d": {
+   "matches": 14020,
+   "covered_px": 253633,
+   "covered_frac": 0.10300235542560104
+  },
+  "oracle_saving_bits": 23518.02694448922,
+  "oracle_saving_bytes": 2939.7533680611523,
+  "oracle_saving_pct": 1.0739099695923375,
+  "oracle_result_bytes": 270803.24663193885,
+  "gate_5pct": false,
+  "saving_needed_fm4_parity_pct": 11.34092926577118,
+  "saving_needed_fm4_minus5_pct": 15.773882802482627,
+  "by_type_bits": {
+   "exact": 17700.18212153466,
+   "exact-dihedral": 1484.748480058472,
+   "near": 5267.186440962706,
+   "near-dihedral": 1984.067428294373,
+   "remap": 132.84247369996592
+  },
+  "by_size_bits": {
+   "4": 5435.772977590077,
+   "8": 9321.824323493358,
+   "16": 10000.111105633387,
+   "32": 1811.3185378333692
+  },
+  "copied_px": 73744,
+  "copied_px_frac": 0.029948018193632228,
+  "copied_lit_bits_frac": 0.02961292537166074,
+  "sensitivity": {
+   "flag0": {
+    "saving_pct": 1.2203223977496689
+   },
+   "flag2": {
+    "saving_pct": 0.7037408503456141
+   },
+   "token+12": {
+    "saving_pct": 0.6906627504753221
+   },
+   "corr_unscaled": {
+    "saving_pct": 1.0177941875206913
+   },
+   "no_lz_credit": {
+    "saving_pct": 1.3692140609277414
+   },
+   "exact_only": {
+    "saving_pct": 0.7927191511252878
+   },
+   "no_near": {
+    "saving_pct": 0.7945925426258528
+   }
+  },
+  "top10pct_px_bit_share": 0.8456491497757728,
+  "glyph16": {
+   "blocks16_total": 9792,
+   "blocks16_with_winning_copy": 190,
+   "lit_bits_frac_in_winning16": 0.01116858038056685
+  },
+  "laplace_scales": [
+   4.529703541260559,
+   0.5027046783625732,
+   0.5009377030539311
+  ],
+  "seconds": 1184.003846168518
+ },
+ "screenshot-1@2,2": {
+  "item": "screenshot-1@2,2",
+  "path": "~/workspace/holopress/corpus-drive/screenshot-1.jpg",
+  "w": 1082,
+  "h": 2282,
+  "merge8_archive_bytes": 273743,
+  "fm4_archive_bytes": 242698,
+  "merge8_bpp": 0.8869315595328545,
+  "proxy_bpp_raw": 1.0766667181755225,
+  "proxy_bpp_lz_capped": 0.9569061724398238,
+  "scale_s": 0.9268741127162395,
+  "lz1d": {
+   "matches": 14021,
+   "covered_px": 253375,
+   "covered_frac": 0.10261736551100714
+  },
+  "oracle_saving_bits": 20690.166804323904,
+  "oracle_saving_bytes": 2586.270850540488,
+  "oracle_saving_pct": 0.9447806338574823,
+  "oracle_result_bytes": 271156.7291494595,
+  "gate_5pct": false,
+  "saving_needed_fm4_parity_pct": 11.34092926577118,
+  "saving_needed_fm4_minus5_pct": 15.773882802482627,
+  "by_type_bits": {
+   "exact": 11603.487961277882,
+   "exact-dihedral": 2074.647065543617,
+   "near": 7968.92274718831,
+   "near-dihedral": 1942.8228303602448,
+   "remap": 58.28619989967592
+  },
+  "by_size_bits": {
+   "4": 5794.555179419129,
+   "8": 8274.916826073026,
+   "16": 7930.658482738493,
+   "32": 1648.036316039085
+  },
+  "copied_px": 72800,
+  "copied_px_frac": 0.029484140934193666,
+  "copied_lit_bits_frac": 0.028270595806848396,
+  "sensitivity": {
+   "flag0": {
+    "saving_pct": 1.086502171573831
+   },
+   "flag2": {
+    "saving_pct": 0.5873860900721346
+   },
+   "token+12": {
+    "saving_pct": 0.5758027348363793
+   },
+   "corr_unscaled": {
+    "saving_pct": 0.886292667252019
+   },
+   "no_lz_credit": {
+    "saving_pct": 1.2254464471910844
+   },
+   "exact_only": {
+    "saving_pct": 0.5871717771785596
+   },
+   "no_near": {
+    "saving_pct": 0.5894223461383072
+   }
+  },
+  "top10pct_px_bit_share": 0.8470215991764423,
+  "glyph16": {
+   "blocks16_total": 9792,
+   "blocks16_with_winning_copy": 187,
+   "lit_bits_frac_in_winning16": 0.010913380406185126
+  },
+  "laplace_scales": [
+   4.518729719528059,
+   0.5026973128931557,
+   0.5009351494700145
+  ],
+  "seconds": 1429.578443288803
+ }
+}

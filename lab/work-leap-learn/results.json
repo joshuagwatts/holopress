@@ -1,0 +1,327 @@
+{
+ "kodak_float_ckpt_4.19M.npz": {
+  "mean_bpsp": 3.6197779693261345,
+  "per_image": {
+   "kodim01": 3.9995073742336698,
+   "kodim02": 3.360637002521091,
+   "kodim03": 2.9997044801712036,
+   "kodim04": 3.48210338751475,
+   "kodim05": 4.109265486399333,
+   "kodim06": 3.7556198835372925,
+   "kodim07": 3.161088638835483,
+   "kodim08": 4.097454243236118,
+   "kodim09": 3.4158763355678983,
+   "kodim10": 3.4232472446229725,
+   "kodim11": 3.483115063773261,
+   "kodim12": 3.238460077179803,
+   "kodim13": 4.640805085500081,
+   "kodim14": 3.87168996863895,
+   "kodim15": 3.347270793384976,
+   "kodim16": 3.316471371385786,
+   "kodim17": 3.396252261267768,
+   "kodim18": 4.134218904707167,
+   "kodim19": 3.7018984953562417,
+   "kodim20": 3.3540380365318723,
+   "kodim21": 3.769998245769077,
+   "kodim22": 3.8652195665571423,
+   "kodim23": 3.243945532374912,
+   "kodim24": 3.7067837847603693
+  },
+  "vs_cjxl_pct": 25.468907082361692
+ },
+ "kodak_int_ckpt_4.19M.npz": {
+  "mean_bpsp": 3.6287537895970874,
+  "per_image": {
+   "kodim01": 4.005619870291816,
+   "kodim02": 3.358531369103326,
+   "kodim03": 3.0051657093895807,
+   "kodim04": 3.4833539856804743,
+   "kodim05": 4.142272141244677,
+   "kodim06": 3.76169396771325,
+   "kodim07": 3.1654489967558117,
+   "kodim08": 4.107793582810296,
+   "kodim09": 3.415944284862942,
+   "kodim10": 3.4258641137017145,
+   "kodim11": 3.4921151796976724,
+   "kodim12": 3.2402961783938937,
+   "kodim13": 4.683024128278096,
+   "kodim14": 3.885419103834364,
+   "kodim15": 3.348377333747016,
+   "kodim16": 3.3188521464665732,
+   "kodim17": 3.4041430155436196,
+   "kodim18": 4.150809990035163,
+   "kodim19": 3.704127232233683,
+   "kodim20": 3.3493829700681896,
+   "kodim21": 3.7745773924721613,
+   "kodim22": 3.868457383579678,
+   "kodim23": 3.2446090512805514,
+   "kodim24": 3.7542118231455484
+  },
+  "val_float": 1.6209837132030063,
+  "val_int": 1.6223093690695587,
+  "sa1": 0.011077037186134587,
+  "sa2": 0.024774229539661203,
+  "vs_cjxl_pct": 25.78002736904983
+ },
+ "classical_med_activity_logistic": {
+  "kodak_bpsp": 3.8381959464619864,
+  "val_crop_bpsp": 2.409857589499104
+ },
+ "adapter_oracle_ckpt_4.19M.npz": {
+  "kodim01": {
+   "base_bpsp": 3.9995073742336698,
+   "r4": {
+    "raw_bpsp": 3.435207380188836,
+    "incl_bytes_bpsp": 3.4379810889561973,
+    "adapter_bytes": 409,
+    "params": 395
+   },
+   "r8": {
+    "raw_bpsp": 3.4378703700171576,
+    "incl_bytes_bpsp": 3.443221118715074,
+    "adapter_bytes": 789,
+    "params": 775
+   }
+  },
+  "kodim08": {
+   "base_bpsp": 4.097454243236118,
+   "r4": {
+    "raw_bpsp": 3.676424741744995,
+    "incl_bytes_bpsp": 3.6791984505123563,
+    "adapter_bytes": 409,
+    "params": 395
+   },
+   "r8": {
+    "raw_bpsp": 3.6609940263960095,
+    "incl_bytes_bpsp": 3.666344775093926,
+    "adapter_bytes": 789,
+    "params": 775
+   }
+  },
+  "kodim23": {
+   "base_bpsp": 3.243945532374912,
+   "r4": {
+    "raw_bpsp": 2.9482034842173257,
+    "incl_bytes_bpsp": 2.950977192984687,
+    "adapter_bytes": 409,
+    "params": 395
+   },
+   "r8": {
+    "raw_bpsp": 2.9941672219170465,
+    "incl_bytes_bpsp": 2.999517970614963,
+    "adapter_bytes": 789,
+    "params": 775
+   }
+  }
+ },
+ "kodak_float_ckpt_2.10M.npz": {
+  "mean_bpsp": 3.702622598382058,
+  "per_image": {
+   "kodim01": 4.162602663040161,
+   "kodim02": 3.3910942475001016,
+   "kodim03": 3.054026073879666,
+   "kodim04": 3.5467557509740195,
+   "kodim05": 4.249094208081563,
+   "kodim06": 3.837489585081736,
+   "kodim07": 3.238407360182868,
+   "kodim08": 4.257210678524441,
+   "kodim09": 3.4936904112497964,
+   "kodim10": 3.5042568180296154,
+   "kodim11": 3.5970728397369385,
+   "kodim12": 3.2912939257091947,
+   "kodim13": 4.8106452624003095,
+   "kodim14": 3.985520945654975,
+   "kodim15": 3.3605669339497886,
+   "kodim16": 3.418790022532145,
+   "kodim17": 3.4642716381284924,
+   "kodim18": 4.240064475271437,
+   "kodim19": 3.808147178755866,
+   "kodim20": 3.232242508067025,
+   "kodim21": 3.872172368897332,
+   "kodim22": 3.949583331743876,
+   "kodim23": 3.2753687699635825,
+   "kodim24": 3.82257436381446
+  },
+  "vs_cjxl_pct": 28.340471347731654
+ },
+ "kodak_float_ckpt_1.05M.npz": {
+  "mean_bpsp": 3.7716125692758293,
+  "per_image": {
+   "kodim01": 4.170509272151524,
+   "kodim02": 3.511380434036255,
+   "kodim03": 3.1554986106024847,
+   "kodim04": 3.6302386389838324,
+   "kodim05": 4.287527481714885,
+   "kodim06": 3.8601615958743625,
+   "kodim07": 3.328496959474352,
+   "kodim08": 4.307141290770637,
+   "kodim09": 3.605000482665168,
+   "kodim10": 3.6100383202234902,
+   "kodim11": 3.66798116101159,
+   "kodim12": 3.3907682763205633,
+   "kodim13": 4.802090843518575,
+   "kodim14": 4.031439463297526,
+   "kodim15": 3.492490940623813,
+   "kodim16": 3.491628580623203,
+   "kodim17": 3.5676234563191733,
+   "kodim18": 4.295643011728923,
+   "kodim19": 3.888418952624003,
+   "kodim20": 3.1920320888360343,
+   "kodim21": 3.95254483487871,
+   "kodim22": 4.019666473070781,
+   "kodim23": 3.3972706397374473,
+   "kodim24": 3.8631098535325794
+  },
+  "vs_cjxl_pct": 30.731804827585087
+ },
+ "kodak_float_ckpt_0.52M.npz": {
+  "mean_bpsp": 3.7728754520692207,
+  "per_image": {
+   "kodim01": 4.123229900995891,
+   "kodim02": 3.4984202252493963,
+   "kodim03": 3.22173363632626,
+   "kodim04": 3.6632342868381076,
+   "kodim05": 4.37642416689131,
+   "kodim06": 3.835645602809058,
+   "kodim07": 3.3446251021491156,
+   "kodim08": 4.278687318166097,
+   "kodim09": 3.5333315398957996,
+   "kodim10": 3.538702620400323,
+   "kodim11": 3.6665121714274087,
+   "kodim12": 3.3537561098734536,
+   "kodim13": 4.884093655480279,
+   "kodim14": 4.082290146085951,
+   "kodim15": 3.504485501183404,
+   "kodim16": 3.4827200969060264,
+   "kodim17": 3.5585160387886896,
+   "kodim18": 4.346865508291456,
+   "kodim19": 3.8419807487063937,
+   "kodim20": 3.1944608522786035,
+   "kodim21": 3.908485531806946,
+   "kodim22": 3.9982465638054743,
+   "kodim23": 3.370943612522549,
+   "kodim24": 3.9416199127833047
+  },
+  "vs_cjxl_pct": 30.775578927875948
+ },
+ "meta": {
+  "creator": "Joshua Garrett Watts / Holowatts",
+  "architecture": "joint per-pixel MLP 47->80->80->15, 2-comp logistic mixture x3 subtract-green channels, MED residuals, cross-channel residual correction",
+  "params": 11541,
+  "macs_per_px": 11360,
+  "train_data": "Joshua corpus-drive photo-cover-1,photo-phone-1..3,photo-png-1 (his files) + 15% self-generated procedural tiles; aug flip/transpose/blur/sharpen/gain/Gaussian noise sigma in {0,0,.5,1,1.5,2.5,4}",
+  "val": "photo-phone-4 whole-image holdout, 2 corner 384x384 tiles, clean + sigma2 noisy; checkpoint selected by clean val (final)",
+  "kodak": "test only, all 24, no Kodak-based selection; curve checkpoints evaluated after selection for reporting",
+  "references": {
+   "cjxl_e9_bpsp": 2.885,
+   "merge8_bpsp_approx": 2.892,
+   "gate_bpsp": 2.8,
+   "adapter_target_bpsp": 2.7
+  },
+  "vm_note": "VM restarted twice mid-run; training resumed from 2.10M ckpt with Adam reset; eval sequence resumed after restart. Load avg up to ~20 on shared VM."
+ },
+ "learning_curve": [
+  {
+   "samples": 262144,
+   "label": "0.26M",
+   "train_ema": 4.059043723208979,
+   "val_bpsp": 3.325621242876406,
+   "val_noisy_bpsp": 4.16456432695742,
+   "elapsed_s": 142.21991896629333
+  },
+  {
+   "samples": 524288,
+   "label": "0.52M",
+   "train_ema": 3.725198425720592,
+   "val_bpsp": 2.328270572203177,
+   "val_noisy_bpsp": 4.243177590546785,
+   "elapsed_s": 306.4102556705475
+  },
+  {
+   "samples": 1048576,
+   "label": "1.05M",
+   "train_ema": 3.255025199207522,
+   "val_bpsp": 1.7070673328858834,
+   "val_noisy_bpsp": 4.240435441335042,
+   "elapsed_s": 505.2356905937195
+  },
+  {
+   "samples": 2097152,
+   "label": "2.10M",
+   "train_ema": 3.3915458345383627,
+   "val_bpsp": 1.7240784852593034,
+   "val_noisy_bpsp": 4.058571268011023,
+   "elapsed_s": 973.5273628234863
+  },
+  {
+   "samples": 3145728,
+   "label": "3.15M",
+   "train_ema": 2.9862338588528097,
+   "val_bpsp": 1.6846980849901836,
+   "val_noisy_bpsp": 3.9962962645071523,
+   "elapsed_s": null,
+   "resumed": true
+  },
+  {
+   "samples": 4194304,
+   "label": "4.19M",
+   "train_ema": 2.7754445621744352,
+   "val_bpsp": 1.6209837132030063,
+   "val_noisy_bpsp": 3.9887501928541393,
+   "elapsed_s": null,
+   "resumed": true
+  }
+ ],
+ "diagnostics": {
+  "train_tile_residual_mean_abs": "~1.0 per channel (clean augmented tiles, MED/subG)",
+  "kodak_residual_mean_abs": {
+   "kodim01": [
+    8.71,
+    1.08,
+    1.15
+   ],
+   "kodim08": [
+    8.68,
+    1.43,
+    1.58
+   ],
+   "kodim23": [
+    2.96,
+    1.2,
+    1.27
+   ]
+  },
+  "pred_scale_median_kodim01": [
+   2.01,
+   1.95,
+   1.95
+  ],
+  "oracle_global_dlogscale": {
+   "kodim01": [
+    -0.4,
+    3.936
+   ],
+   "kodim08": [
+    -0.3,
+    4.052
+   ],
+   "kodim23": [
+    -0.2,
+    3.233
+   ]
+  },
+  "clean_predictor_transform_entropy": {
+   "subG_MED": 1.531,
+   "YCoCgR_MED": 1.493,
+   "subG_planar": 1.727,
+   "subG_GAPlite": 1.79
+  },
+  "note": "Phone-JPEG training distribution ~8x smoother in G residual than Kodak film grain; adapter oracle gain largely recalibration."
+ },
+ "gate": {
+  "verdict": "FAIL as specified; UNINFORMATIVE about lane with proper clean corpus",
+  "kodak_float_bpsp": 3.6197779693261345,
+  "kodak_int_bpsp": 3.6287537895970874,
+  "classical_same_host_bpsp": 3.8381959464619864
+ }
+}
