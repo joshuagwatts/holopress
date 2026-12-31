@@ -5,6 +5,21 @@
      LITERAL: v2 per-channel YCoCg-R+A MED residuals, gradient contexts
    Stored fallback so noise never expands. Alpha exact; --visual zeroes
    RGB under alpha=0 (labeled, FAILs exact hash by design).
+   Mode D+ (merged 2026-12-30 from work-cjxl): subtract-green tile-
+   predictor arithmetic coding with alpha/N-err/mode/cross-err contexts
+   and a fine gradient quantizer; two built-in configs (alpha, footage)
+   are trial-encoded alongside original Mode D and every other mode,
+   smallest wins (hdr[3]=1 + 16-byte cfg in payload when D+ wins;
+   original D payloads stay byte-identical, hdr[3]=0). HP_DPLUS=0
+   disables the D+ trials; HP_DXF/HP_DADAPT/HP_DCTX/HP_DSCORE/
+   HP_DBONUS2/HP_DQ/HP_DCTX2 trial one extra env config.
+   HP7 (2026-12-31): self-correcting weighted predictor (pred 18) inside
+   Mode G, plus compact palette+zstd index modes. Ideas from JPEG XL
+   modular WP / palette (public descriptions); not a libjxl copy.
+   Files that use pred 18 or compact palette write hdr[2]='7'. Decoder
+   still reads HP4/5/6. Compact palette: hdr[8]=16, payload u16 np,
+   np*4 palette bytes, u8 method (0=zstd raw indices, 1=zstd MED
+   residuals), then a zstd frame.
    Usage: holopress4 e W H [--nolz] [--nocache] [--visual] < raw.rgba > out.hp
           holopress3 d < in.hp > raw.rgba */
 #include <stdio.h>
@@ -39,11 +54,12 @@ static void enc_shift(Enc*e){
     } else e->cache_len++;
     e->low=(e->low<<8)&0xFFFFFFFFull;
 }
+static int g_adapt_shift=5; /* Mode D+ sets 4/5 during its encode/decode, restores 5 */
 static void enc_bit(Enc*e, uint16_t *prob, int bit){
     uint32_t bound = (e->range>>12) * (*prob);
     if(bit){ e->low += e->range - bound; e->range = bound; }
     else   { e->range -= bound; }
-    *prob += (int)(((bit<<12) - *prob) >> 5);
+    *prob += (int)(((bit<<12) - *prob) >> g_adapt_shift);
     if(*prob<16) *prob=16; if(*prob>4080) *prob=4080;
     while(e->range < 0x1000000u){ e->range<<=8; enc_shift(e); }
 }
@@ -58,7 +74,7 @@ static int dec_bit(Dec*d, uint16_t *prob){
     int bit;
     if(d->code >= d->range - bound){ bit=1; d->code -= d->range-bound; d->range=bound; }
     else { bit=0; d->range -= bound; }
-    *prob += (int)(((bit<<12) - *prob) >> 5);
+    *prob += (int)(((bit<<12) - *prob) >> g_adapt_shift);
     if(*prob<16) *prob=16; if(*prob>4080) *prob=4080;
     while(d->range < 0x1000000u){ d->range<<=8; d->code=(d->code<<8)|dec_byte(d); }
     return bit;
@@ -95,6 +111,23 @@ static int context_of(int a,int b,int c,int d,int *sign){
     if(first<0){ q1=-q1;q2=-q2;q3=-q3; *sign=-1; }
     return ((q1+4)*9+(q2+4))*9+(q3+4);
 }
+static int quant_grad_q(int g,int qmode){
+    static const int th[8][4]={{2,6,20,60},{0,1,3,8},{1,3,8,24},{0,2,6,18},{0,1,2,3},{0,1,2,5},{0,1,4,10},{0,2,4,9}};
+    int a=g<0?-g:g,q;
+    const int*t=th[qmode&7];
+    q=a<=t[0]?0:a<=t[1]?1:a<=t[2]?2:a<=t[3]?3:4;
+    return g<0?-q:q;
+}
+static int context_of_q(int a,int b,int c,int d,int*sign,int qmode){
+    if(!qmode) return context_of(a,b,c,d,sign);
+    *sign=1;
+    int q1=quant_grad_q(d-b,qmode),q2=quant_grad_q(b-c,qmode),
+        q3=quant_grad_q(c-a,qmode);
+    int first=q1?q1:(q2?q2:q3);
+    if(first<0){q1=-q1;q2=-q2;q3=-q3;*sign=-1;}
+    return ((q1+4)*9+(q2+4))*9+(q3+4);
+}
+static int alpha_bucket(int a){ return a==0?0:a==255?3:(a<128?1:2); }
 static int med(int a,int b,int c){
     int mn=a<b?a:b, mx=a>b?a:b;
     if(c>=mx) return mn; if(c<=mn) return mx; return a+b-c;
@@ -180,6 +213,111 @@ static uint32_t planes_to_px(int16_t*planes[NCH],size_t i){
 /* predictor variants: a=W b=N c=NW d=NE e=NN f=WW */
 static int g_adapter_w[4][7]; static int g_adapter=0, g_adapter_want=0, g_adapter_used=0;
 static int g_fast=-1;
+/* Weighted self-correcting predictor. Integer form of the public JPEG XL
+   modular WP description: 4 sub-predictors, 3 extra precision bits,
+   default weights w1=16,w2=10,w3=w4=w5=7,w6=w7=0. One state per channel. */
+typedef struct {
+    int w;
+    int *se_cur, *se_prev;
+    int *ae_cur[4], *ae_prev[4];
+    int last_pred, sub[4];
+} WPCtx;
+static WPCtx g_wp[4];
+static int g_wp_on=0, g_file_v7=0, g_wp_row=-1;
+static void wp_free_all(void){
+    for(int ch=0;ch<4;ch++){
+        free(g_wp[ch].se_cur); free(g_wp[ch].se_prev);
+        for(int k=0;k<4;k++){ free(g_wp[ch].ae_cur[k]); free(g_wp[ch].ae_prev[k]); }
+        memset(&g_wp[ch],0,sizeof(g_wp[ch]));
+    }
+    g_wp_on=0;
+}
+static void wp_begin(int w){
+    wp_free_all();
+    for(int ch=0;ch<4;ch++){
+        g_wp[ch].w=w;
+        g_wp[ch].se_cur=calloc((size_t)w+2,sizeof(int));
+        g_wp[ch].se_prev=calloc((size_t)w+2,sizeof(int));
+        for(int k=0;k<4;k++){
+            g_wp[ch].ae_cur[k]=calloc((size_t)w+2,sizeof(int));
+            g_wp[ch].ae_prev[k]=calloc((size_t)w+2,sizeof(int));
+        }
+    }
+    g_wp_on=1; g_wp_row=-1;
+}
+static void wp_end_row(void);
+static void wp_ensure_row(int y){
+    if(!g_wp_on) return;
+    if(g_wp_row<0){ g_wp_row=y; return; }
+    if(y!=g_wp_row){ wp_end_row(); g_wp_row=y; }
+}
+static int wp_weight(int errsum){
+    if(errsum<1) errsum=1;
+    int w=(64*64)/errsum;
+    return w<1?1:w;
+}
+static int wp_predict_store(int ch,int x,int y,int W,int N,int NW,int NE,int NN){
+    wp_ensure_row(y);
+    WPCtx *s=&g_wp[ch];
+    int eW=x?s->se_cur[x-1]:0;
+    int eN=s->se_prev[x];
+    int eNE=s->se_prev[x+1];
+    int eNW=x?s->se_prev[x-1]:0;
+    int s0=(W<<3)+(NE<<3)-(N<<3);
+    int s1=(N<<3)-((16*(eW+eN+eNE))>>5);
+    int s2=(W<<3)-((10*(eW+eN+eNW))>>5);
+    int u=7*eNW+7*eN+7*eNE;
+    int s3=(N<<3)-(u>>5);
+    s->sub[0]=s0; s->sub[1]=s1; s->sub[2]=s2; s->sub[3]=s3;
+    int wt[4];
+    for(int k=0;k<4;k++){
+        int e=(x?s->ae_cur[k][x-1]:8)+s->ae_prev[k][x]+s->ae_prev[k][x+1]
+             +(x?s->ae_prev[k][x-1]:0)+(x>1?s->ae_cur[k][x-2]:0);
+        wt[k]=wp_weight(e);
+    }
+    int sw=wt[0]+wt[1]+wt[2]+wt[3];
+    int p=(int)(((int64_t)wt[0]*s0+(int64_t)wt[1]*s1+(int64_t)wt[2]*s2+(int64_t)wt[3]*s3+(sw>>1))/sw);
+    s->last_pred=p;
+    (void)y;(void)NW;(void)NN;
+    return (p+3)>>3;
+}
+static void wp_commit_ch(int ch,int x,int actual){
+    WPCtx *s=&g_wp[ch];
+    int truth=actual<<3;
+    for(int k=0;k<4;k++) s->ae_cur[k][x]=abs(s->sub[k]-truth);
+    s->se_cur[x]=s->last_pred-truth;
+}
+static void wp_end_row(void){
+    for(int ch=0;ch<4;ch++){
+        int w=g_wp[ch].w;
+        memcpy(g_wp[ch].se_prev,g_wp[ch].se_cur,(size_t)(w+2)*sizeof(int));
+        for(int k=0;k<4;k++)
+            memcpy(g_wp[ch].ae_prev[k],g_wp[ch].ae_cur[k],(size_t)(w+2)*sizeof(int));
+    }
+}
+static int predict_var_ch(int pred,int ch,int a,int b,int c,int d,int e,int f);
+static int pred_at_xy(int pred,int ch,int x,int y,int16_t *pl,int w,
+                      int a,int b,int c,int d,int e,int f){
+    if(pred==18) return wp_predict_store(ch,x,y,a,b,c,d,e);
+    return predict_var_ch(pred,ch,a,b,c,d,e,f);
+    (void)pl;(void)w;
+}
+static void wp_commit_pixel(int x,int y,int16_t *planes[4]){
+    if(!g_wp_on) return;
+    size_t i=(size_t)y*g_wp[0].w+x;
+    for(int ch=0;ch<4;ch++) wp_commit_ch(ch,x,planes[ch][i]);
+}
+static void wp_prepare_pixel(int x,int y,int16_t *planes[4],int w){
+    if(!g_wp_on) return;
+    size_t i=(size_t)y*w+x;
+    for(int ch=0;ch<4;ch++){
+        int16_t *pl=planes[ch];
+        int a=x?pl[i-1]:0, b=y?pl[i-w]:0, c=(x&&y)?pl[i-w-1]:0,
+            d=(y&&x+1<w)?pl[i-w+1]:b;
+        int e2=y>1?pl[i-2*w]:b, f2=x>1?pl[i-2]:a;
+        wp_predict_store(ch,x,y,a,b,c,d,e2);
+    }
+}
 static int predict_var_ch(int pred,int ch,int a,int b,int c,int d,int e,int f){
     if(pred==17){
         const int *w=g_adapter_w[ch];
@@ -212,6 +350,7 @@ static int predict_var_ch(int pred,int ch,int a,int b,int c,int d,int e,int f){
         case 14: return 2*a-f;
         case 15: return 2*b-e;
         case 16: return a+b-c;
+        case 18: return a; /* WP is stateful; callers must use pred_at_xy */
         default: { int mn=a<b?a:b, mx=a>b?a:b;
                    if(c>=mx) return mn; if(c<=mn) return mx; return a+b-c; }
     }
@@ -247,12 +386,6 @@ static int dec_dist(Dec*d,int w){
 
 /* ---------- Mode D: per-tile spatial predictors + finer contexts ---------- */
 #define TILE 16
-static uint16_t probsD[NCH][NCTX*4][NBIT];
-static uint16_t mode_prob[8][3];
-static void probsD_init(void){
-    for(int i=0;i<NCH;i++)for(int j=0;j<NCTX*4;j++)for(int k=0;k<NBIT;k++)probsD[i][j][k]=2048;
-    for(int i=0;i<8;i++)for(int k=0;k<3;k++)mode_prob[i][k]=2048;
-}
 static int predict_mode(int mode,int a,int b,int c,int d){
     switch(mode){
         case 0: return med(a,b,c);
@@ -267,24 +400,6 @@ static int predict_mode(int mode,int a,int b,int c,int d){
     }
 }
 static int err_bucket(int e){ return e==0?0:e<=2?1:e<=8?2:3; }
-static void enc_residualD(Enc*e,int ch,int ctx,int m){
-    uint16_t *P=probsD[ch][ctx];
-    if(m==0){ enc_bit(e,&P[0],0); return; }
-    enc_bit(e,&P[0],1);
-    int exp=0; while((1<<(exp+1))<=m) exp++;
-    for(int i=0;i<exp;i++) enc_bit(e,&P[1+(i<10?i:10)],1);
-    enc_bit(e,&P[1+(exp<10?exp:10)],0);
-    for(int i=exp-1;i>=0;i--) enc_bit(e,&P[12+(i<11?i:11)],(m>>i)&1);
-}
-static int dec_residualD(Dec*d,int ch,int ctx){
-    uint16_t *P=probsD[ch][ctx];
-    if(!dec_bit(d,&P[0])) return 0;
-    int exp=0; while(dec_bit(d,&P[1+(exp<10?exp:10)])) exp++;
-    int m=1<<exp;
-    for(int i=exp-1;i>=0;i--) if(dec_bit(d,&P[12+(i<11?i:11)])) m|=1<<i;
-    return m;
-}
-
 /* ---------- v5: rANS entropy coding + symbol clustering ----------
    Residual contexts (4ch x 729 gradient contexts) are clustered into K
    shared histograms (agglomerative assignment by cross-entropy, JXL-style);
@@ -821,6 +936,7 @@ static void g_prep(GPrep *g, uint32_t *px, int w, int h){
            g->cand_len=calloc(n*3,sizeof(int)); g->cand_dist=calloc(n*3,sizeof(int)); }
     g->lit_cost=malloc(sizeof(float)*n);
     g_init_near(w);
+    if(g_pred==18) wp_begin(w);
     for(size_t i=0;i<n;i++){
         int x=(int)(i%w), y=(int)(i/w);
         for(int ch=0;ch<NCH;ch++){
@@ -829,7 +945,8 @@ static void g_prep(GPrep *g, uint32_t *px, int w, int h){
                 d=(y&&x+1<w)?pl[i-w+1]:b;
             int sign,ctx=context_of(a,b,c,d,&sign);
             int e2=y>1?pl[i-2*w]:b, f2=x>1?pl[i-2]:a;
-            int res=(pl[i]-predict_var_ch(g_pred,ch,a,b,c,d,e2,f2))*sign;
+            int predv=pred_at_xy(g_pred,ch,x,y,pl,w,a,b,c,d,e2,f2);
+            int res=(pl[i]-predv)*(g_pred==18?1:sign);
             g->m[i*4+ch]=res>=0?res*2:-res*2-1;
             g->ctx[i*4+ch]=ctx;
             if(ch==1){
@@ -838,6 +955,7 @@ static void g_prep(GPrep *g, uint32_t *px, int w, int h){
                 g->gb[i]= gm<=2?0:gm<=8?1:gm<=32?2:3;
             }
         }
+        if(g_pred==18) wp_commit_pixel(x,y,g->planes);
     }
     g_tilepred=0;
     if(getenv("HP_TILESZ")) g_tilesz=atoi(getenv("HP_TILESZ"));
@@ -866,7 +984,7 @@ static void g_prep(GPrep *g, uint32_t *px, int w, int h){
         for(int t=0;t<tw*th;t++){
             int nch2=g_tilepred_ch?4:1;
             for(int cc=0;cc<nch2;cc++){
-                int bp=0; for(int p=1;p<15;p++)
+                int bp=0; for(int p=1;p<(g_fast?14:15);p++)
                     if(score[(t*4+cc)*18+p]<score[(t*4+cc)*18+bp]) bp=p;
                 g_tilemap[t*nch2+cc]=(uint8_t)(bp==14?17:bp);
             }
@@ -1648,16 +1766,22 @@ static uint8_t *g_encode(uint32_t *px,int w,int h,size_t *out_len){
         return out;
     }
     g_shared_cidx=NULL; g_shared_mtf=NULL; g_shared_cl=NULL; g_shared_cd=NULL;
+    g_file_v7=0;
     if(getenv("HP_GONLY")){
         g_xform=0; g_pred=0; g_mtf_size=128;
         uint8_t *p=g_encode_variant(px,w,h,getenv("HP_ITER")?atoi(getenv("HP_ITER")):8,out_len);
+        g_file_v7=0;
+        g_xform=0; g_pred=18; g_mtf_size=128;
+        size_t len18; uint8_t *p18=g_encode_variant(px,w,h,getenv("HP_ITER")?atoi(getenv("HP_ITER")):8,&len18);
+        if(len18<*out_len){ free(p); p=p18; *out_len=len18; g_file_v7=1; }
+        else free(p18);
         free(g_shared_cidx); free(g_shared_cidx11); g_shared_cidx11=NULL; free(g_shared_mtf); free(g_shared_cl); free(g_shared_cd);
         g_shared_cidx=NULL; g_pred=0; g_xform=0;
         return p;
     }
     /* rank xform x pred variants with 1 DP iteration, refine top 3 */
     typedef struct { int xf,pred; size_t len; } Var;
-    Var vars[21]; int nv=0;
+    Var vars[24]; int nv=0;
     int saved_mtf=g_mtf_size;
     static const int rank_preds[7]={0,1,2,3,4,5,17};
     for(int xf=0;xf<3;xf++) for(int pi=0;pi<7;pi++){ int pred=rank_preds[pi];
@@ -1675,13 +1799,20 @@ static uint8_t *g_encode(uint32_t *px,int w,int h,size_t *out_len){
         for(int tr=0;tr<((tp&&mt)?2:1);tr++){
             g_xform=vars[i].xf; g_pred=vars[i].pred;
             g_mtf_size=mt?128:64;
-            g_tilepred_want=tp;
+            g_tilepred_want=(vars[i].pred==18)?0:tp;
             g_cache_bits=cb?11:10;
             g_tree_want=tr;
             size_t len; uint8_t *p=g_encode_variant(px,w,h,16,&len);
-            if(!best||len<best_len){ free(best); best=p; best_len=len; }
+            if(!best||len<best_len){ free(best); best=p; best_len=len; g_file_v7=(g_pred==18); }
             else free(p);
         }
+    }
+    /* WP is an extra candidate: never displaces the previous top-3 refine set. */
+    for(int xf=0;xf<3;xf++){
+        g_xform=xf; g_pred=18; g_mtf_size=128; g_tilepred_want=0; g_cache_bits=10; g_tree_want=0;
+        size_t len; uint8_t *p=g_encode_variant(px,w,h,8,&len);
+        if(!best||len<best_len){ free(best); best=p; best_len=len; g_file_v7=1; }
+        else free(p);
     }
     g_tilepred_want=0; g_cache_bits=10; g_tree_want=0;
     g_mtf_size=saved_mtf; g_pred=0; g_xform=0;
@@ -1744,6 +1875,91 @@ static uint8_t *palette_encode(uint32_t *px,int w,int h,size_t *out_len){
     free(idx); free(syms); free(extras); free(res_cnt);
     return out;
 }
+static int pal_med(int a,int b,int c){
+    int mn=a<b?a:b, mx=a>b?a:b;
+    if(c>=mx) return mn; if(c<=mn) return mx; return a+b-c;
+}
+static uint8_t *palette_encode_compact(uint32_t *px,int w,int h,size_t *out_len){
+    size_t n=(size_t)w*h;
+    int cap=1024; uint32_t *keys=malloc(cap*4); uint8_t *used=calloc(cap,1);
+    uint32_t pal[256]; int np=0;
+    for(size_t i=0;i<n;i++){
+        uint32_t k=px[i]; int s2=(k*0x9E3779B1u)>>(32-10);
+        while(used[s2]&&keys[s2]!=k) s2=(s2+1)&(cap-1);
+        if(!used[s2]){
+            if(np>=256){ free(keys); free(used); return NULL; }
+            used[s2]=1; keys[s2]=k; pal[np++]=k;
+        }
+    }
+    uint8_t *idx=malloc(n), *med=malloc(n);
+    for(size_t i=0;i<n;i++){
+        int s2=(px[i]*0x9E3779B1u)>>(32-10);
+        while(keys[s2]!=px[i]) s2=(s2+1)&(cap-1);
+        int p=0; while(pal[p]!=px[i]) p++;
+        idx[i]=(uint8_t)p;
+    }
+    free(keys); free(used);
+    for(int y=0;y<h;y++) for(int x=0;x<w;x++){
+        size_t i=(size_t)y*w+x;
+        int a=x?idx[i-1]:0, b=y?idx[i-w]:0, c=(x&&y)?idx[i-w-1]:0;
+        med[i]=(uint8_t)((int)idx[i]-pal_med(a,b,c));
+    }
+    size_t zcap=ZSTD_compressBound(n);
+    uint8_t *z0=malloc(zcap), *z1=malloc(zcap);
+    size_t n0=ZSTD_compress(z0,zcap,idx,n,19);
+    size_t n1=ZSTD_compress(z1,zcap,med,n,19);
+    int method=0; uint8_t *z=z0; size_t zn=n0;
+    if(!ZSTD_isError(n1) && (ZSTD_isError(n0) || n1<n0)){ method=1; z=z1; zn=n1; }
+    if(ZSTD_isError(zn)){ free(idx); free(med); free(z0); free(z1); return NULL; }
+    size_t total=2+(size_t)np*4+1+zn;
+    uint8_t *out=malloc(total); size_t op=0;
+    out[op++]=(uint8_t)np; out[op++]=(uint8_t)(np>>8);
+    for(int i=0;i<np;i++){
+        out[op++]=(uint8_t)(pal[i]&0xFF);
+        out[op++]=(uint8_t)((pal[i]>>8)&0xFF);
+        out[op++]=(uint8_t)((pal[i]>>16)&0xFF);
+        out[op++]=(uint8_t)((pal[i]>>24)&0xFF);
+    }
+    out[op++]=(uint8_t)method;
+    memcpy(out+op,z,zn);
+    free(idx); free(med); free(z0); free(z1);
+    *out_len=total;
+    return out;
+}
+static int palette_decode_compact(const uint8_t *data,size_t len,uint32_t *px,int w,int h){
+    if(len<4) return 1;
+    int np=data[0]|(data[1]<<8);
+    if(np<1||np>256) return 1;
+    size_t need=2+(size_t)np*4+1;
+    if(len<need) return 1;
+    uint32_t pal[256];
+    for(int i=0;i<np;i++){
+        const uint8_t *q=data+2+i*4;
+        pal[i]=(uint32_t)q[0]|((uint32_t)q[1]<<8)|((uint32_t)q[2]<<16)|((uint32_t)q[3]<<24);
+    }
+    int method=data[need-1];
+    if(method>1) return 1;
+    size_t n=(size_t)w*h;
+    unsigned long long rlen=ZSTD_getFrameContentSize(data+need,len-need);
+    if(rlen!=n) return 1;
+    uint8_t *buf=malloc(n);
+    if(ZSTD_isError(ZSTD_decompress(buf,n,data+need,len-need))){ free(buf); return 1; }
+    if(method==0){
+        for(size_t i=0;i<n;i++){ if(buf[i]>=np){ free(buf); return 1; } px[i]=pal[buf[i]]; }
+    } else {
+        uint8_t *idx=malloc(n);
+        for(int y=0;y<h;y++) for(int x=0;x<w;x++){
+            size_t i=(size_t)y*w+x;
+            int a=x?idx[i-1]:0, b=y?idx[i-w]:0, c=(x&&y)?idx[i-w-1]:0;
+            int v=pal_med(a,b,c)+(int8_t)buf[i];
+            if(v<0||v>=np){ free(buf); free(idx); return 1; }
+            idx[i]=(uint8_t)v; px[i]=pal[idx[i]];
+        }
+        free(idx);
+    }
+    free(buf);
+    return 0;
+}
 static int decode_g(const uint8_t *data,size_t len,uint32_t *px,int16_t **planes,int w,int h){
     size_t n=(size_t)w*h;
     AnsPayload ap;
@@ -1777,6 +1993,7 @@ static int decode_g(const uint8_t *data,size_t len,uint32_t *px,int16_t **planes
         }
     }
     #define PRED_AT(xx,yy,cc) (g_tilepred?tile_base[g_tilepred_ch?(((yy)/TILEP)*twp+((xx)/TILEP))*4+(cc):((yy)/TILEP)*twp+((xx)/TILEP)]:g_pred)
+    if(g_pred==18 && !g_tilepred) wp_begin(w);
     if(getenv("HP_TRACE_HIST"))
         fprintf(stderr,"DHIST Kc=%d lennear alpha%d f47=%d f31=%d f3=%d cum47=%d\n",
             ap.Kc,ap.hists[ap.Kc+20].alpha,ap.hists[ap.Kc+20].freq[47],
@@ -1796,6 +2013,7 @@ static int decode_g(const uint8_t *data,size_t len,uint32_t *px,int16_t **planes
     int prev_tok=2, prev_m[4]={0,0,0,0};
     size_t i=0; long evn=0;
     while(i<n){
+        size_t i0=i;
         int x=(int)(i%w), y=(int)(i/w);
         /* gradient bucket from Y neighbors */
         int16_t *ply=planes[1];
@@ -1825,6 +2043,11 @@ static int decode_g(const uint8_t *data,size_t len,uint32_t *px,int16_t **planes
             for(int k=0;k<mlen;k++){
                 px[i]=px[i-dist];
                 px_to_planes_x(px[i],planes,i,g_xform);
+                if(g_wp_on){
+                    int jx=(int)(i%w), jy=(int)(i/w);
+                    wp_prepare_pixel(jx,jy,planes,w);
+                    wp_commit_pixel(jx,jy,planes);
+                }
                 color_cache[cache_idx_of(px[i])]=px[i];
                 int mi=-1;
                 for(int j=0;j<mtf_n;j++) if(mtf[j]==px[i]){mi=j;break;}
@@ -1839,10 +2062,12 @@ static int decode_g(const uint8_t *data,size_t len,uint32_t *px,int16_t **planes
             int cidx=rans_dec_sym(&rd,&ap.hists[ap.Kc+33]);
             px[i]=color_cache[cidx];
             px_to_planes_x(px[i],planes,i,g_xform);
+            if(g_wp_on){ wp_prepare_pixel(x,y,planes,w); wp_commit_pixel(x,y,planes); }
         } else if(tok==3){
             int mi=rans_dec_sym(&rd,&ap.hists[ap.Kc+34]);
             px[i]=mtf[mi];
             px_to_planes_x(px[i],planes,i,g_xform);
+            if(g_wp_on){ wp_prepare_pixel(x,y,planes,w); wp_commit_pixel(x,y,planes); }
         } else if(tok==5||tok==6){
             int mlen=hyb_decode(rans_dec_sym(&rd,&ap.hists[ap.Kc+28]),&br)+1;
             for(int k=0;k<mlen;k++){
@@ -1857,34 +2082,36 @@ static int decode_g(const uint8_t *data,size_t len,uint32_t *px,int16_t **planes
                     int16_t *pl=planes[ch];
                     int a=jx?pl[i-1]:0, b=jy?pl[i-w]:0, c=(jx&&jy)?pl[i-w-1]:0,
                         dd=(jy&&jx+1<w)?pl[i-w+1]:b;
-                    int sign, ctx=context_of(a,b,c,dd,&sign);
-                    int bucket=ch<2?err_bucket_g(prev_m[ch]/2):err_bucket_g(lit_m1/2);
-                    int ctxe;
-                    if(g_tree){
-                        int16_t *ply2=planes[1];
-                        int ay2=jx?ply2[i-1]:0, by2=jy?ply2[i-w]:0,
-                            cy2=(jx&&jy)?ply2[i-w-1]:0,
-                            dy3=(jy&&jx+1<w)?ply2[i-w+1]:by2;
-                        int gg1=abs(dy3-by2),gg2=abs(by2-cy2),gg3=abs(cy2-ay2);
-                        int gmm=gg1>gg2?(gg1>gg3?gg1:gg3):(gg2>gg3?gg2:gg3);
-                        int gb2=gmm<=2?0:gmm<=8?1:gmm<=32?2:3;
-                        int pr[TREE_NPROP]={ch,ctx/81,(ctx/9)%9,ctx%9,bucket,gb2,
-                            PRED_AT(jx,jy,ch),
-                            ((ch==0?(jx?planes[0][i-1]:0):planes[0][i])>>6)&3};
-                        ctxe=tree_leaf_dec(ap.cache,pr);
-                    } else ctxe=(ch*NCTX+ctx)*g_nbucket+bucket;
-                    int t=rans_dec_sym(&rd,&ap.hists[ap.assign[ctxe]]);
-                    int m=hyb_decode(t,&br);
-                    ms[ch]=m;
-                    int res=(m%2==0)?m/2:-(m/2)-1;
-                    pl[i]=tmpbuf[ch]+res;
-                    if(ch==1){
-                        int e2=jy>1?pl[i-2*w]:b, f2=jx>1?pl[i-2]:a;
-                        int lres=(pl[i]-predict_var_ch(PRED_AT(jx,jy,ch),ch,a,b,c,dd,e2,f2))*sign;
-                        lit_m1=lres>=0?lres*2:-lres*2-1;
-                    }
+                int sign, ctx=context_of(a,b,c,dd,&sign);
+                if(PRED_AT(jx,jy,ch)==18) sign=1;
+                int bucket=ch<2?err_bucket_g(prev_m[ch]/2):err_bucket_g(lit_m1/2);
+                int ctxe;
+                if(g_tree){
+                    int16_t *ply2=planes[1];
+                    int ay2=jx?ply2[i-1]:0, by2=jy?ply2[i-w]:0,
+                        cy2=(jx&&jy)?ply2[i-w-1]:0,
+                        dy3=(jy&&jx+1<w)?ply2[i-w+1]:by2;
+                    int gg1=abs(dy3-by2),gg2=abs(by2-cy2),gg3=abs(cy2-ay2);
+                    int gmm=gg1>gg2?(gg1>gg3?gg1:gg3):(gg2>gg3?gg2:gg3);
+                    int gb2=gmm<=2?0:gmm<=8?1:gmm<=32?2:3;
+                    int pr[TREE_NPROP]={ch,ctx/81,(ctx/9)%9,ctx%9,bucket,gb2,
+                        PRED_AT(jx,jy,ch),
+                        ((ch==0?(jx?planes[0][i-1]:0):planes[0][i])>>6)&3};
+                    ctxe=tree_leaf_dec(ap.cache,pr);
+                } else ctxe=(ch*NCTX+ctx)*g_nbucket+bucket;
+                int t=rans_dec_sym(&rd,&ap.hists[ap.assign[ctxe]]);
+                int m=hyb_decode(t,&br);
+                ms[ch]=m;
+                int res=(m%2==0)?m/2:-(m/2)-1;
+                pl[i]=tmpbuf[ch]+res;
+                if(ch==1){
+                    int e2=jy>1?pl[i-2*w]:b, f2=jx>1?pl[i-2]:a;
+                    int lres=(pl[i]-pred_at_xy(PRED_AT(jx,jy,ch),ch,jx,jy,pl,w,a,b,c,dd,e2,f2))*sign;
+                    lit_m1=lres>=0?lres*2:-lres*2-1;
                 }
-                px[i]=planes_to_px_x(planes,i,g_xform);
+            }
+            px[i]=planes_to_px_x(planes,i,g_xform);
+                if(g_wp_on){ wp_prepare_pixel(jx,jy,planes,w); wp_commit_pixel(jx,jy,planes); }
                 color_cache[cache_idx_of(px[i])]=px[i];
                 int mi=-1;
                 for(int j=0;j<mtf_n;j++) if(mtf[j]==px[i]){mi=j;break;}
@@ -1897,8 +2124,9 @@ static int decode_g(const uint8_t *data,size_t len,uint32_t *px,int16_t **planes
                     int a=jx?pl[i-1]:0, b=jy?pl[i-w]:0, c=(jx&&jy)?pl[i-w-1]:0,
                         dd=(jy&&jx+1<w)?pl[i-w+1]:b;
                     int sign; context_of(a,b,c,dd,&sign);
+                    if(PRED_AT(jx,jy,ch)==18) sign=1;
                     int e2=jy>1?pl[i-2*w]:b, f2=jx>1?pl[i-2]:a;
-                    int res=(pl[i]-predict_var_ch(PRED_AT(jx,jy,ch),ch,a,b,c,dd,e2,f2))*sign;
+                    int res=(pl[i]-pred_at_xy(PRED_AT(jx,jy,ch),ch,jx,jy,pl,w,a,b,c,dd,e2,f2))*sign;
                     prev_m[ch]=res>=0?res*2:-res*2-1;
                 }
                 i++;
@@ -1927,6 +2155,7 @@ static int decode_g(const uint8_t *data,size_t len,uint32_t *px,int16_t **planes
                     int a=jx?pl[i-1]:0, b=jy?pl[i-w]:0, c=(jx&&jy)?pl[i-w-1]:0,
                         dd=(jy&&jx+1<w)?pl[i-w+1]:b;
                     int sign, ctx=context_of(a,b,c,dd,&sign);
+                    if(PRED_AT(jx,jy,ch)==18) sign=1;
                     int bucket=ch<2?err_bucket_g(prev_m[ch]/2):err_bucket_g(lit_m1/2);
                     int ctxe;
                     if(g_tree){
@@ -1949,11 +2178,12 @@ static int decode_g(const uint8_t *data,size_t len,uint32_t *px,int16_t **planes
                     pl[i]=tmpbuf[ch]+res;
                     if(ch==1){
                         int e2=jy>1?pl[i-2*w]:b, f2=jx>1?pl[i-2]:a;
-                        int lres=(pl[i]-predict_var_ch(PRED_AT(jx,jy,ch),ch,a,b,c,dd,e2,f2))*sign;
+                        int lres=(pl[i]-pred_at_xy(PRED_AT(jx,jy,ch),ch,jx,jy,pl,w,a,b,c,dd,e2,f2))*sign;
                         lit_m1=lres>=0?lres*2:-lres*2-1;
                     }
                 }
                 px[i]=planes_to_px_x(planes,i,g_xform);
+                if(g_wp_on){ wp_prepare_pixel(jx,jy,planes,w); wp_commit_pixel(jx,jy,planes); }
                 color_cache[cache_idx_of(px[i])]=px[i];
                 int mi=-1;
                 for(int j=0;j<mtf_n;j++) if(mtf[j]==px[i]){mi=j;break;}
@@ -1967,8 +2197,9 @@ static int decode_g(const uint8_t *data,size_t len,uint32_t *px,int16_t **planes
                     int a=jx?pl[i-1]:0, b=jy?pl[i-w]:0, c=(jx&&jy)?pl[i-w-1]:0,
                         dd=(jy&&jx+1<w)?pl[i-w+1]:b;
                     int sign; context_of(a,b,c,dd,&sign);
+                    if(PRED_AT(jx,jy,ch)==18) sign=1;
                     int e2=jy>1?pl[i-2*w]:b, f2=jx>1?pl[i-2]:a;
-                    int res=(pl[i]-predict_var_ch(PRED_AT(jx,jy,ch),ch,a,b,c,dd,e2,f2))*sign;
+                    int res=(pl[i]-pred_at_xy(PRED_AT(jx,jy,ch),ch,jx,jy,pl,w,a,b,c,dd,e2,f2))*sign;
                     prev_m[ch]=res>=0?res*2:-res*2-1;
                 }
                 i++;
@@ -1981,6 +2212,7 @@ static int decode_g(const uint8_t *data,size_t len,uint32_t *px,int16_t **planes
                 int a=x?pl[i-1]:0, b=y?pl[i-w]:0, c=(x&&y)?pl[i-w-1]:0,
                     dd=(y&&x+1<w)?pl[i-w+1]:b;
                 int sign, ctx=context_of(a,b,c,dd,&sign);
+                if(PRED_AT(x,y,ch)==18) sign=1;
                 int bucket=ch<2?err_bucket_g(prev_m[ch]/2):err_bucket_g(ms[1]/2);
                 int ctxe;
                 if(g_tree){
@@ -1994,9 +2226,10 @@ static int decode_g(const uint8_t *data,size_t len,uint32_t *px,int16_t **planes
                 ms[ch]=m;
                 int res=(m%2==0)?m/2:-(m/2)-1;
                 int e2=y>1?pl[i-2*w]:b, f2=x>1?pl[i-2]:a;
-                pl[i]=predict_var_ch(PRED_AT(x,y,ch),ch,a,b,c,dd,e2,f2)+res*sign;
+                pl[i]=pred_at_xy(PRED_AT(x,y,ch),ch,x,y,pl,w,a,b,c,dd,e2,f2)+res*sign;
             }
             px[i]=planes_to_px_x(planes,i,g_xform);
+            if(g_wp_on){ wp_prepare_pixel(x,y,planes,w); wp_commit_pixel(x,y,planes); }
         }
         if(step){
             color_cache[cache_idx_of(px[i])]=px[i];
@@ -2016,13 +2249,15 @@ static int decode_g(const uint8_t *data,size_t len,uint32_t *px,int16_t **planes
                 int a=jx?pl[j-1]:0, b=jy?pl[j-w]:0, c=(jx&&jy)?pl[j-w-1]:0,
                     dd=(jy&&jx+1<w)?pl[j-w+1]:b;
                 int sign; context_of(a,b,c,dd,&sign);
+                if(PRED_AT(jx,jy,ch)==18) sign=1;
                 int e2=jy>1?pl[j-2*w]:b, f2=jx>1?pl[j-2]:a;
-                int res=(pl[j]-predict_var_ch(PRED_AT(jx,jy,ch),ch,a,b,c,dd,e2,f2))*sign;
+                int res=(pl[j]-pred_at_xy(PRED_AT(jx,jy,ch),ch,jx,jy,pl,w,a,b,c,dd,e2,f2))*sign;
                 prev_m[ch]=res>=0?res*2:-res*2-1;
             }
         }
         prev_tok=tok;
     }
+    if(g_wp_on) wp_free_all();
     return 0;
 }
 
@@ -2040,6 +2275,240 @@ static void write_stored_rgb(const uint32_t*px,size_t n,int w,int h,int alpha){
   for(size_t i=0;i<n;i++) fwrite(b+i*4,1,3,stdout);
 }
 
+/* ---------- Mode D / D+ : per-tile spatial predictors, adaptive binary
+   arithmetic, gradient contexts. Original D (cfg all-default, no cfg
+   header, hdr[3]=0) is byte-identical to pre-merge Mode D. D+ configs
+   carry a 16-byte cfg at the payload head, signaled by hdr[3]=1, in the
+   work-cjxl layout: xf,tile,predset,adapt,ctxmask,interleave,bias,score,
+   bonus2,wgt,pbits,qmode,ctx2,0,0,0 (tile=16, predset=0, interleave=0,
+   bias=0, pbits=12 are the only supported values; unsupported cfgs are
+   rejected on decode, never misdecoded).
+   ctxmask: 2 alpha-bucket, 4 N-err, 16 tile-mode, 32 cross-channel err,
+            64 alpha-pattern (cur/W/N alpha==0)
+   ctx2:    2 signed prev-residual bucket, 4 signed cross-channel bucket
+   score:   tile-predictor scoring 0=log2(1+r), 1, 2 (see d_choose_modes)
+   bonus2:  mode-continuity bonus (cost -= bonus2/2 if mode matches the
+            left or top tile's mode)
+   qmode:   gradient quantizer table (6 = {0,1,4,10} fine quantizer)
+   Built-in D+ configs, trial-encoded on every encode and mode-selected
+   against original D and all other modes, so output is never larger
+   than pre-merge holopress6 (same candidate set plus D+; the fast-tier
+   tilepred argmin fix above is the one deliberate G change):
+     alpha   xf=1(SG) adapt=4 ctx=84  score=2 bonus2=32 q=6 ctx2=0
+     footage xf=1(SG) adapt=5 ctx=52  score=0 bonus2=96 q=6 ctx2=4
+   Measured exact (work-cjxl/RESULTS.md): alpha-1 242,074, alpha-3
+   306,201, footage-3 4,483,503. */
+typedef struct { int xf,adapt,ctxmask,score,bonus2,qmode,ctx2; } DCfg;
+static DCfg d_cfg_orig(void){ DCfg c={0,5,0,0,0,0,0}; return c; }
+static int d_cfg_valid(DCfg*c){
+    return c->xf>=0&&c->xf<=2 && c->adapt>=1&&c->adapt<=8 &&
+           !(c->ctxmask&~118) && c->score>=0&&c->score<=2 &&
+           c->bonus2>=0&&c->bonus2<=255 && c->qmode>=0&&c->qmode<=7 &&
+           !(c->ctx2&~6);
+}
+static DCfg d_cfg_from_env(int*present){
+    DCfg c=d_cfg_orig(); *present=0;
+    struct { const char *n; int *p; } f[]={
+        {"HP_DXF",&c.xf},{"HP_DADAPT",&c.adapt},{"HP_DCTX",&c.ctxmask},
+        {"HP_DSCORE",&c.score},{"HP_DBONUS2",&c.bonus2},
+        {"HP_DQ",&c.qmode},{"HP_DCTX2",&c.ctx2}};
+    for(size_t i=0;i<sizeof(f)/sizeof(f[0]);i++)
+        if(getenv(f[i].n)){ *f[i].p=atoi(getenv(f[i].n)); *present=1; }
+    return c;
+}
+typedef struct {
+    DCfg cfg; int w,h; size_t n;
+    int16_t *planes[NCH];
+    uint8_t *modes; int tw,th;
+    uint16_t *probs; int nctx;
+    uint16_t mode_prob[8][3];
+    uint8_t *errmap[NCH]; int8_t *serrmap[NCH];
+    int prev_err[NCH]; int prev_sres[NCH];
+} DState;
+static int d_nctx(DCfg*c){
+    int n=729*((c->ctx2&6)?7:4);
+    if(c->ctxmask&64)n*=8; else if(c->ctxmask&2)n*=4;
+    if(c->ctxmask&4)n*=4;
+    if(c->ctxmask&16)n*=8;
+    return n;
+}
+static int d_ctx_index(DState*s,int ch,size_t i,int x,int y,int grad,int mode){
+    DCfg*c=&s->cfg;
+    int EB=(c->ctx2&6)?7:4;
+    int eb;
+    if(c->ctx2&6){ /* signed residual bucket, 7 values */
+        int sr=(c->ctx2&4)&&ch>0 ? s->serrmap[ch==1?0:1][i] : s->prev_sres[ch];
+        int mb=sr==0?0:(abs(sr)<=2?1:abs(sr)<=8?2:3);
+        eb=3+(sr>0?mb:-mb);
+    } else {
+        int esrc=s->prev_err[ch];
+        if((c->ctxmask&32)&&ch>0) esrc=s->errmap[ch==1?0:1][i];
+        eb=err_bucket(esrc);
+    }
+    int ctx=grad*EB+eb;
+    if(c->ctxmask&64){
+        int aw=x?s->planes[0][i-1]:0, an=y?s->planes[0][i-s->w]:0;
+        int ac=ch==0?((x&&y)?s->planes[0][i-s->w-1]:0):s->planes[0][i];
+        ctx=ctx*8+((ac==0)?4:0)+((aw==0)?2:0)+((an==0)?1:0);
+    } else if(c->ctxmask&2){
+        int av=ch==0?(x?s->planes[0][i-1]:0):s->planes[0][i];
+        ctx=ctx*4+alpha_bucket(av);
+    }
+    if(c->ctxmask&4){
+        int ne=y?s->errmap[ch][i-s->w]:0;
+        ctx=ctx*4+err_bucket(ne);
+    }
+    if(c->ctxmask&16) ctx=ctx*8+mode;
+    return ctx;
+}
+static void d_state_init(DState*s,DCfg*cfg,int w,int h){
+    memset(s,0,sizeof(*s)); s->cfg=*cfg; s->w=w; s->h=h; s->n=(size_t)w*h;
+    s->tw=(w+TILE-1)/TILE; s->th=(h+TILE-1)/TILE;
+    s->modes=malloc((size_t)NCH*s->tw*s->th);
+    for(int ch=0;ch<NCH;ch++){ s->planes[ch]=calloc(s->n,2);
+        s->errmap[ch]=calloc(s->n,1); s->serrmap[ch]=calloc(s->n,1); }
+    s->nctx=d_nctx(cfg);
+    size_t nprob=(size_t)NCH*s->nctx*NBIT;
+    s->probs=malloc(nprob*2);
+    if(!s->modes||!s->probs){ fprintf(stderr,"mode D alloc failed\n"); exit(1); }
+    for(int ch=0;ch<NCH;ch++)
+        if(!s->planes[ch]||!s->errmap[ch]||!s->serrmap[ch]){
+            fprintf(stderr,"mode D alloc failed\n"); exit(1); }
+    for(size_t i=0;i<nprob;i++) s->probs[i]=2048;
+    for(int i=0;i<8;i++) for(int j=0;j<3;j++) s->mode_prob[i][j]=2048;
+}
+static void d_state_free(DState*s){
+    for(int ch=0;ch<NCH;ch++){ free(s->planes[ch]); free(s->errmap[ch]);
+        free(s->serrmap[ch]); }
+    free(s->modes); free(s->probs);
+}
+static void enc_residualD2(Enc*e,uint16_t*P,int m){
+    if(m==0){ enc_bit(e,&P[0],0); return; }
+    enc_bit(e,&P[0],1);
+    int exp=0; while((1<<(exp+1))<=m) exp++;
+    for(int i=0;i<exp;i++) enc_bit(e,&P[1+(i<10?i:10)],1);
+    enc_bit(e,&P[1+(exp<10?exp:10)],0);
+    for(int i=exp-1;i>=0;i--) enc_bit(e,&P[12+(i<11?i:11)],(m>>i)&1);
+}
+static int dec_residualD2(Dec*d,uint16_t*P){
+    if(!dec_bit(d,&P[0])) return 0;
+    int exp=0; while(dec_bit(d,&P[1+(exp<10?exp:10)])) exp++;
+    int m=1<<exp;
+    for(int i=exp-1;i>=0;i--) if(dec_bit(d,&P[12+(i<11?i:11)])) m|=1<<i;
+    return m;
+}
+static void d_choose_modes(DState*s,Enc*ed,int ch){
+    DCfg*c=&s->cfg;
+    int16_t*pl=s->planes[ch];
+    static double logtab[1024]; static int logtab_init=0;
+    if(!logtab_init){ logtab_init=1;
+        for(int q=0;q<1024;q++) logtab[q]=log2(1.0+q); }
+    for(int ty=0;ty<s->th;ty++)for(int tx=0;tx<s->tw;tx++){
+        double best=1e30; int bm=0;
+        for(int mode=0;mode<8;mode++){
+            double cost=0;
+            for(int y=ty*TILE;y<s->h&&y<(ty+1)*TILE;y++)
+            for(int x=tx*TILE;x<s->w&&x<(tx+1)*TILE;x++){
+                size_t i=(size_t)y*s->w+x;
+                int a=x?pl[i-1]:0,b=y?pl[i-s->w]:0,cc=(x&&y)?pl[i-s->w-1]:0,
+                    d=(y&&x+1<s->w)?pl[i-s->w+1]:b;
+                int r=abs(pl[i]-predict_mode(mode,a,b,cc,d));
+                cost+= c->score==1 ? (r==0?0.25:1.0+logtab[r<511?2*r:1023])
+                     : c->score==2 ? (r==0?0.0:0.5+logtab[r<1023?r:1023])
+                                   : logtab[r<1023?r:1023];
+            }
+            if(c->bonus2){
+                int lm=tx?s->modes[(ch*s->th+ty)*s->tw+tx-1]:-1;
+                int tm=ty?s->modes[(ch*s->th+ty-1)*s->tw+tx]:-1;
+                if(mode==lm||mode==tm) cost-=c->bonus2/2.0;
+            }
+            if(cost<best){best=cost;bm=mode;}
+        }
+        s->modes[(ch*s->th+ty)*s->tw+tx]=(uint8_t)bm;
+        int ctxm=tx?s->modes[(ch*s->th+ty)*s->tw+tx-1]
+                   :(ty?s->modes[(ch*s->th+ty-1)*s->tw+tx]:0);
+        for(int b=2;b>=0;b--)
+            enc_bit(ed,&s->mode_prob[ctxm][b],(bm>>b)&1);
+    }
+}
+static void d_read_modes(DState*s,Dec*dd,int ch){
+    for(int ty=0;ty<s->th;ty++)for(int tx=0;tx<s->tw;tx++){
+        int ctxm=tx?s->modes[(ch*s->th+ty)*s->tw+tx-1]
+                   :(ty?s->modes[(ch*s->th+ty-1)*s->tw+tx]:0);
+        int bm=0;
+        for(int b=2;b>=0;b--)
+            if(dec_bit(dd,&s->mode_prob[ctxm][b])) bm|=1<<b;
+        s->modes[(ch*s->th+ty)*s->tw+tx]=(uint8_t)bm;
+    }
+}
+static void d_enc_sample(DState*s,Enc*ed,int ch,size_t i,int x,int y){
+    int16_t*pl=s->planes[ch]; int w=s->w;
+    int a=x?pl[i-1]:0,b=y?pl[i-w]:0,cc=(x&&y)?pl[i-w-1]:0,
+        d=(y&&x+1<w)?pl[i-w+1]:b;
+    int sign,grad=context_of_q(a,b,cc,d,&sign,s->cfg.qmode);
+    int mode=s->modes[(ch*s->th+y/TILE)*s->tw+x/TILE];
+    int res=(pl[i]-predict_mode(mode,a,b,cc,d))*sign;
+    int m=res>=0?res*2:-res*2-1;
+    int ctx=d_ctx_index(s,ch,i,x,y,grad,mode);
+    enc_residualD2(ed,&s->probs[((size_t)ch*s->nctx+ctx)*NBIT],m);
+    s->errmap[ch][i]=(uint8_t)(abs(res)>255?255:abs(res));
+    s->serrmap[ch][i]=(int8_t)(res>127?127:res<-127?-127:res);
+    s->prev_err[ch]=abs(res); s->prev_sres[ch]=res;
+}
+static void d_dec_sample(DState*s,Dec*dd,int ch,size_t i,int x,int y){
+    int16_t*pl=s->planes[ch]; int w=s->w;
+    int a=x?pl[i-1]:0,b=y?pl[i-w]:0,cc=(x&&y)?pl[i-w-1]:0,
+        d=(y&&x+1<w)?pl[i-w+1]:b;
+    int sign,grad=context_of_q(a,b,cc,d,&sign,s->cfg.qmode);
+    int mode=s->modes[(ch*s->th+y/TILE)*s->tw+x/TILE];
+    int ctx=d_ctx_index(s,ch,i,x,y,grad,mode);
+    int m=dec_residualD2(dd,&s->probs[((size_t)ch*s->nctx+ctx)*NBIT]);
+    int res=(m%2==0)?m/2:-(m/2)-1;
+    pl[i]=(int16_t)(predict_mode(mode,a,b,cc,d)+res*sign);
+    s->errmap[ch][i]=(uint8_t)(abs(res)>255?255:abs(res));
+    s->serrmap[ch][i]=(int8_t)(res>127?127:res<-127?-127:res);
+    s->prev_err[ch]=abs(res); s->prev_sres[ch]=res;
+}
+static uint8_t *d_encode_cfg(uint32_t*px,int w,int h,DCfg*cfg,int with_cfg,
+                             size_t*out_len){
+    DState s; d_state_init(&s,cfg,w,h);
+    for(size_t i=0;i<s.n;i++) px_to_planes_x(px[i],s.planes,i,cfg->xf);
+    Enc ed={0}; ed.range=0xFFFFFFFFu; ed.cache=0; ed.cache_len=1;
+    g_adapt_shift=cfg->adapt;
+    for(int ch=0;ch<NCH;ch++){
+        d_choose_modes(&s,&ed,ch);
+        for(int y=0;y<h;y++)for(int x=0;x<w;x++)
+            d_enc_sample(&s,&ed,ch,(size_t)y*w+x,x,y);
+    }
+    for(int k=0;k<5;k++) enc_shift(&ed);
+    g_adapt_shift=5;
+    d_state_free(&s);
+    if(!with_cfg){ *out_len=ed.out_len; return ed.out; }
+    uint8_t *out=malloc(ed.out_len+16);
+    uint8_t cb[16]={(uint8_t)cfg->xf,TILE,0,(uint8_t)cfg->adapt,
+        (uint8_t)cfg->ctxmask,0,0,(uint8_t)cfg->score,
+        (uint8_t)cfg->bonus2,4,12,(uint8_t)cfg->qmode,
+        (uint8_t)cfg->ctx2,0,0,0};
+    memcpy(out,cb,16); memcpy(out+16,ed.out,ed.out_len);
+    free(ed.out); *out_len=ed.out_len+16; return out;
+}
+static int decode_d(const uint8_t*data,size_t len,uint32_t*px,int w,int h,
+                    DCfg*cfg){
+    if(!d_cfg_valid(cfg)) return -1;
+    DState s; d_state_init(&s,cfg,w,h);
+    Dec dd; dec_init(&dd,data,len);
+    g_adapt_shift=cfg->adapt;
+    for(int ch=0;ch<NCH;ch++){
+        d_read_modes(&s,&dd,ch);
+        for(int y=0;y<h;y++)for(int x=0;x<w;x++)
+            d_dec_sample(&s,&dd,ch,(size_t)y*w+x,x,y);
+    }
+    g_adapt_shift=5;
+    for(size_t i=0;i<s.n;i++) px[i]=planes_to_px_x(s.planes,i,cfg->xf);
+    d_state_free(&s);
+    return 0;
+}
+
 int main(int argc,char**argv){
     if(argc<2){ fprintf(stderr,"usage: holopress5 e W H [--nolz] [--nocache] [--visual] [--force-ans-token] [--force-ans-plane] | d\n"); return 1; }
     if(argv[1][0]=='e'){
@@ -2054,6 +2523,7 @@ int main(int argc,char**argv){
             if(!strcmp(argv[i],"--force-ans-plane"))force_f=1;
             if(!strcmp(argv[i],"--force-g"))force_g=1;
             if(!strcmp(argv[i],"--only-g"))force_g=2;
+            if(!strcmp(argv[i],"--only-d"))force_d=2;
         }
         if(getenv("HP_SPLIT")) g_hyb_split=atoi(getenv("HP_SPLIT"));
         if(getenv("HP_CTX4")) g_ctx4=atoi(getenv("HP_CTX4"));
@@ -2070,13 +2540,55 @@ int main(int argc,char**argv){
             if(ca>=0 && glen+9>=n*3+10){ write_stored_rgb(px,n,w,h,ca);
                 fprintf(stderr,"only-g stored-rgb size %zu\n",n*3+10); return 0; }
             int stored=glen+9>=n*4;
-            uint8_t hdr[9]={'H','P','6',0,(uint8_t)w,(uint8_t)(w>>8),
+            uint8_t hdr[9]={'H','P',(uint8_t)(g_file_v7?'7':'6'),0,(uint8_t)w,(uint8_t)(w>>8),
                             (uint8_t)h,(uint8_t)(h>>8),
                             (uint8_t)(stored?1:((1<<1)|(g_g_banded<<2)))};
             fwrite(hdr,1,9,stdout);
             if(stored) fwrite(px,4,n,stdout);
             else fwrite(gp,1,glen,stdout);
             fprintf(stderr,"only-g size %zu\n",stored?n*4+9:glen+9);
+            return 0;
+        }
+        /* Mode D candidates: original D + both D+ configs (+ env cfg).
+           Trial-encoded here, mode-selected below against A/B/C/E/F/G/P. */
+        DCfg d_cfgs[4]={{0,5,0,0,0,0,0},      /* orig */
+                        {1,4,84,2,32,6,0},    /* D+ alpha */
+                        {1,5,52,0,96,6,4},    /* D+ footage */
+                        {0,5,0,0,0,0,0}};     /* env (filled below) */
+        const char *d_names[4]={"orig","dplus-alpha","dplus-footage","env"};
+        uint8_t *d_buf[4]={NULL,NULL,NULL,NULL};
+        size_t d_len[4]={0,0,0,0};
+        int d_env_present=0;
+        d_cfgs[3]=d_cfg_from_env(&d_env_present);
+        int dplus_on=!getenv("HP_DPLUS")||atoi(getenv("HP_DPLUS"))!=0;
+        d_buf[0]=d_encode_cfg(px,w,h,&d_cfgs[0],0,&d_len[0]);
+        if(dplus_on){
+            d_buf[1]=d_encode_cfg(px,w,h,&d_cfgs[1],1,&d_len[1]);
+            d_buf[2]=d_encode_cfg(px,w,h,&d_cfgs[2],1,&d_len[2]);
+        }
+        if(d_env_present){
+            if(d_cfg_valid(&d_cfgs[3]))
+                d_buf[3]=d_encode_cfg(px,w,h,&d_cfgs[3],1,&d_len[3]);
+            else fprintf(stderr,"ignoring invalid HP_D* env cfg\n");
+        }
+        int d_best=0;
+        for(int k=1;k<4;k++)
+            if(d_buf[k]&&d_len[k]<d_len[d_best]) d_best=k;
+        size_t d_best_len=d_len[d_best];
+        fprintf(stderr,"d-candidates orig=%zu dplus-alpha=%zu dplus-footage=%zu env=%zu chosen-d=%s\n",
+                d_len[0],d_len[1],d_len[2],d_len[3],d_names[d_best]);
+        if(force_d==2){
+            int ca=const_alpha(px,n);
+            if(ca>=0 && d_best_len+9>=n*3+10){ write_stored_rgb(px,n,w,h,ca);
+                fprintf(stderr,"only-d stored-rgb size %zu\n",n*3+10); return 0; }
+            int stored=d_best_len+9>=n*4;
+            uint8_t hdr[9]={'H','P','6',(uint8_t)((d_best>0&&!stored)?1:0),
+                            (uint8_t)w,(uint8_t)(w>>8),(uint8_t)h,(uint8_t)(h>>8),
+                            (uint8_t)(stored?1:32)};
+            fwrite(hdr,1,9,stdout);
+            if(stored) fwrite(px,4,n,stdout);
+            else fwrite(d_buf[d_best],1,d_best_len,stdout);
+            fprintf(stderr,"only-d size %zu\n",stored?n*4+9:d_best_len+9);
             return 0;
         }
         int16_t *planes[NCH];
@@ -2220,48 +2732,7 @@ int main(int argc,char**argv){
         }
         for(int k=0;k<5;k++) enc_shift(&ec);
 
-        /* Mode D: per-tile spatial predictor modes + finer contexts */
-        probsD_init();
-        Enc ed={0}; ed.range=0xFFFFFFFFu; ed.cache=0; ed.cache_len=1;
-        {
-            int tw=(w+TILE-1)/TILE, th=(h+TILE-1)/TILE;
-            uint8_t *modes=malloc((size_t)NCH*tw*th);
-            for(int ch=0;ch<NCH;ch++){
-                int16_t *pl=planes[ch];
-                for(int ty=0;ty<th;ty++)for(int tx=0;tx<tw;tx++){
-                    double best=1e30; int bm=0;
-                    for(int mode=0;mode<8;mode++){
-                        double cost=0;
-                        for(int y=ty*TILE;y<h&&y<(ty+1)*TILE;y++)
-                        for(int x=tx*TILE;x<w&&x<(tx+1)*TILE;x++){
-                            size_t i=(size_t)y*w+x;
-                            int a=x?pl[i-1]:0,b=y?pl[i-w]:0,c=(x&&y)?pl[i-w-1]:0,
-                                d=(y&&x+1<w)?pl[i-w+1]:b;
-                            int r=abs(pl[i]-predict_mode(mode,a,b,c,d));
-                            cost+=log2(1.0+r);
-                        }
-                        if(cost<best){best=cost;bm=mode;}
-                    }
-                    modes[(ch*th+ty)*tw+tx]=bm;
-                    int ctxm=tx?modes[(ch*th+ty)*tw+tx-1]:(ty?modes[(ch*th+ty-1)*tw+tx]:0);
-                    for(int b=2;b>=0;b--) enc_bit(&ed,&mode_prob[ctxm][b],(bm>>b)&1);
-                }
-                int prev_err=0;
-                for(int y=0;y<h;y++)for(int x=0;x<w;x++){
-                    size_t i=(size_t)y*w+x;
-                    int a=x?pl[i-1]:0,b=y?pl[i-w]:0,c=(x&&y)?pl[i-w-1]:0,
-                        d=(y&&x+1<w)?pl[i-w+1]:b;
-                    int sign,ctx=context_of(a,b,c,d,&sign);
-                    int mode=modes[(ch*th+y/TILE)*tw+x/TILE];
-                    int res=(pl[i]-predict_mode(mode,a,b,c,d))*sign;
-                    int m=res>=0?res*2:-res*2-1;
-                    enc_residualD(&ed,ch,ctx*4+err_bucket(prev_err),m);
-                    prev_err=abs(res);
-                }
-            }
-            free(modes);
-        }
-        for(int k=0;k<5;k++) enc_shift(&ed);
+        /* Mode D/D+: trial-encoded above, selected below */
 
         /* Mode E: rANS over token events, clustered residual histograms */
         uint8_t *ansE=NULL; size_t ansE_len=0; int ansE_k=0;
@@ -2355,17 +2826,19 @@ int main(int argc,char**argv){
         }
         size_t ansG_len=0; uint8_t *ansG=g_encode(px,w,h,&ansG_len);
         size_t ansP_len=0; uint8_t *ansP=palette_encode(px,w,h,&ansP_len);
-        fprintf(stderr,"modes A=%zu B=%zu C=%zu D=%zu E(ans-tok K=%d)=%zu F(ans-plane K=%d)=%zu G(dp)=%zu P(pal)=%zu\n",
-                e.out_len,(size_t)zlen,ec.out_len,ed.out_len,ansE_k,ansE_len,ansF_k,ansF_len,ansG_len,ansP?ansP_len:0);
+        size_t ansQ_len=0; uint8_t *ansQ=palette_encode_compact(px,w,h,&ansQ_len);
+        fprintf(stderr,"modes A=%zu B=%zu C=%zu D=%zu(%s) E(ans-tok K=%d)=%zu F(ans-plane K=%d)=%zu G(dp)=%zu P(pal)=%zu Q(cpal)=%zu\n",
+                e.out_len,(size_t)zlen,ec.out_len,d_best_len,d_names[d_best],ansE_k,ansE_len,ansF_k,ansF_len,ansG_len,ansP?ansP_len:0,ansQ?ansQ_len:0);
         size_t best_len = e.out_len; int which=0;
         if(!ZSTD_isError(zlen) && zlen<best_len){best_len=zlen;which=1;}
         if(ec.out_len<best_len){best_len=ec.out_len;which=2;}
-        if(ed.out_len<best_len){best_len=ed.out_len;which=3;}
+        if(d_best_len<best_len){best_len=d_best_len;which=3;}
         if(ansE_len<best_len){best_len=ansE_len;which=4;}
         if(ansF_len<best_len){best_len=ansF_len;which=5;}
         if(ansG_len<best_len){best_len=ansG_len;which=6;}
         if(ansP&&ansP_len<best_len){best_len=ansP_len;which=7;}
-        if(force_d){which=3;best_len=ed.out_len;}
+        if(ansQ&&ansQ_len<best_len){best_len=ansQ_len;which=8;}
+        if(force_d){which=3;best_len=d_best_len;}
         if(force_e){which=4;best_len=ansE_len;}
         if(force_f){which=5;best_len=ansF_len;}
         if(force_g){which=6;best_len=ansG_len;}
@@ -2377,23 +2850,32 @@ int main(int argc,char**argv){
             write_stored_rgb(px,n,w,h,ca);
             fprintf(stderr,"stored-rgb size %zu\n",n*3+10); return 0; }
         int stored = best_len + 9 >= n*4;
-        uint8_t hdr[9]={'H','P','6',0,(uint8_t)w,(uint8_t)(w>>8),
+        int g_wp_used=0;
+        if(mode_g && which==6 && ansG_len>8){
+            /* blob stores g_pred after split/ctx flags; scan is unnecessary:
+               g_encode leaves the winning predictor in the payload header. */
+            g_wp_used = g_file_v7;
+        }
+        uint8_t ver = (uint8_t)((which==8 || g_wp_used) ? '7' : '6');
+        uint8_t hdr[9]={'H','P',ver,(uint8_t)((mode_d&&d_best>0&&!stored)?1:0),
+                        (uint8_t)w,(uint8_t)(w>>8),
                         (uint8_t)h,(uint8_t)(h>>8),
-                        (uint8_t)(stored?1:((mode_g<<1)|((mode_g&&g_g_banded)<<2)|(mode_b<<3)|(mode_c<<4)|(mode_d<<5)|(mode_e<<6)|(mode_f<<7)))};
+                        (uint8_t)(stored?1:(which==8?16:((mode_g<<1)|((mode_g&&g_g_banded)<<2)|(mode_b<<3)|(mode_c<<4)|(mode_d<<5)|(mode_e<<6)|(mode_f<<7))))};
         fwrite(hdr,1,9,stdout);
         if(stored) fwrite(px,4,n,stdout);
         else if(mode_b) fwrite(zout,1,zlen,stdout);
         else if(mode_c) fwrite(ec.out,1,ec.out_len,stdout);
-        else if(mode_d) fwrite(ed.out,1,ed.out_len,stdout);
+        else if(mode_d) fwrite(d_buf[d_best],1,d_best_len,stdout);
         else if(mode_e) fwrite(ansE,1,ansE_len,stdout);
         else if(mode_f) fwrite(ansF,1,ansF_len,stdout);
         else if(which==7) fwrite(ansP,1,ansP_len,stdout);
+        else if(which==8) fwrite(ansQ,1,ansQ_len,stdout);
         else if(mode_g) fwrite(ansG,1,ansG_len,stdout);
         else fwrite(e.out,1,e.out_len,stdout);
         return 0;
     } else {
         uint8_t hdr[9];
-        if(fread(hdr,1,9,stdin)!=9||memcmp(hdr,"HP",2)||(hdr[2]!='4'&&hdr[2]!='5'&&hdr[2]!='6')){ fprintf(stderr,"bad header\n"); return 1; }
+        if(fread(hdr,1,9,stdin)!=9||memcmp(hdr,"HP",2)||(hdr[2]!='4'&&hdr[2]!='5'&&hdr[2]!='6'&&hdr[2]!='7')){ fprintf(stderr,"bad header\n"); return 1; }
         int w=hdr[4]|(hdr[5]<<8), h=hdr[6]|(hdr[7]<<8);
         int stored=hdr[8]&1;
         size_t n=(size_t)w*h;
@@ -2434,39 +2916,32 @@ int main(int argc,char**argv){
             return 0;
         }
 
-        if(hdr[8]&32){ /* mode D */
-            probsD_init();
-            Dec d; dec_init(&d,data,len);
-            int tw=(w+TILE-1)/TILE, th=(h+TILE-1)/TILE;
-            uint8_t *modes=malloc((size_t)NCH*tw*th);
-            for(int ch=0;ch<NCH;ch++){
-                int16_t *pl=planes[ch];
-                for(int ty=0;ty<th;ty++)for(int tx=0;tx<tw;tx++){
-                    int ctxm=tx?modes[(ch*th+ty)*tw+tx-1]:(ty?modes[(ch*th+ty-1)*tw+tx]:0);
-                    int bm=0;
-                    for(int b=2;b>=0;b--) if(dec_bit(&d,&mode_prob[ctxm][b])) bm|=1<<b;
-                    modes[(ch*th+ty)*tw+tx]=bm;
-                }
-                int prev_err=0;
-                for(int y=0;y<h;y++)for(int x=0;x<w;x++){
-                    size_t i=(size_t)y*w+x;
-                    int a=x?pl[i-1]:0,b=y?pl[i-w]:0,c=(x&&y)?pl[i-w-1]:0,
-                        dd=(y&&x+1<w)?pl[i-w+1]:b;
-                    int sign,ctx=context_of(a,b,c,dd,&sign);
-                    int mode=modes[(ch*th+y/TILE)*tw+x/TILE];
-                    int m=dec_residualD(&d,ch,ctx*4+err_bucket(prev_err));
-                    int res=(m%2==0)?m/2:-(m/2)-1;
-                    pl[i]=predict_mode(mode,a,b,c,dd)+res*sign;
-                    prev_err=abs(res);
-                }
+        if(hdr[8]&32){ /* mode D / D+ */
+            DCfg cfg=d_cfg_orig();
+            const uint8_t *dp=data; size_t dl=len;
+            if(hdr[3]==1){
+                if(len<16){ fprintf(stderr,"short D+ cfg\n"); return 1; }
+                if(data[1]!=TILE||data[2]!=0||data[5]!=0||data[6]!=0||
+                   (data[10]!=0&&data[10]!=12)){
+                    fprintf(stderr,"unsupported D+ cfg\n"); return 1; }
+                cfg.xf=data[0]; cfg.adapt=data[3]; cfg.ctxmask=data[4];
+                cfg.score=data[7]; cfg.bonus2=data[8];
+                cfg.qmode=data[11]; cfg.ctx2=data[12];
+                dp=data+16; dl=len-16;
+            } else if(hdr[3]!=0){
+                fprintf(stderr,"bad hdr[3]=%d for mode D\n",hdr[3]); return 1;
             }
-            for(size_t i=0;i<n;i++) px[i]=planes_to_px(planes,i);
+            if(decode_d(dp,dl,px,w,h,&cfg)){
+                fprintf(stderr,"invalid D cfg\n"); return 1; }
             fwrite(px,4,n,stdout);
             return 0;
         }
 
-
-        if(hdr[2]=='6'&&(hdr[8]&2)){ /* mode G */
+        if(hdr[2]=='7' && hdr[8]==16){
+            if(palette_decode_compact(data,len,px,w,h)){ fprintf(stderr,"bad compact palette\n"); return 1; }
+            fwrite(px,4,n,stdout); return 0;
+        }
+        if((hdr[2]=='6'||hdr[2]=='7')&&(hdr[8]&2)){ /* mode G */
             if(hdr[8]&4){ /* banded */
                 int nb=data[0]; size_t p=1; int y0=0;
                 for(int bnd=0;bnd<nb;bnd++){
