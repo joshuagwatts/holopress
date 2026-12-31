@@ -28,6 +28,8 @@
 #include <stdint.h>
 #include <math.h>
 #include <time.h>
+#include <unistd.h>
+#include <sys/wait.h>
 static double now_s(void){ struct timespec ts; clock_gettime(CLOCK_MONOTONIC,&ts); return ts.tv_sec+ts.tv_nsec*1e-9; }
 
 /* libzstd (runtime present; prototypes declared, link -l:libzstd.so.1) */
@@ -1789,6 +1791,28 @@ static uint8_t *g_encode(uint32_t *px,int w,int h,size_t *out_len){
     }
     g_shared_cidx=NULL; g_shared_mtf=NULL; g_shared_cl=NULL; g_shared_cd=NULL;
     g_file_v7=0;
+    if(g_g_cheap==2){
+        /* Medium search for large photos: rank cheap variants, refine the winner, keep WP. */
+        typedef struct { int xf,pred; size_t len; } Var;
+        Var bestv={0,0,(size_t)-1};
+        static const int rank_preds[4]={0,1,2,5};
+        for(int xf=0;xf<3;xf++) for(int pi=0;pi<4;pi++){
+            g_xform=xf; g_pred=rank_preds[pi]; g_mtf_size=64;
+            size_t len; uint8_t *p=g_encode_variant(px,w,h,1,&len); free(p);
+            if(len<bestv.len){ bestv.xf=xf; bestv.pred=rank_preds[pi]; bestv.len=len; }
+        }
+        g_xform=bestv.xf; g_pred=bestv.pred; g_mtf_size=128;
+        size_t best_len=0; uint8_t *best=g_encode_variant(px,w,h,4,&best_len);
+        for(int xf=0;xf<3;xf++){
+            g_xform=xf; g_pred=18; g_mtf_size=128;
+            size_t len; uint8_t *p=g_encode_variant(px,w,h,4,&len);
+            if(len<best_len){ free(best); best=p; best_len=len; g_file_v7=1; }
+            else free(p);
+        }
+        g_pred=0; g_xform=0;
+        *out_len=best_len;
+        return best;
+    }
     if(getenv("HP_GONLY") || g_g_cheap){
         int iters=g_g_cheap?4:(getenv("HP_ITER")?atoi(getenv("HP_ITER")):8);
         g_xform=0; g_pred=0; g_mtf_size=128;
@@ -2537,11 +2561,461 @@ static int decode_d(const uint8_t*data,size_t len,uint32_t*px,int w,int h,
     return 0;
 }
 
+/* ---------- HP9 modular path: WP or clamped gradient, RCT, context ANS, CRC ---------- */
+static uint32_t crc32_bytes(const uint8_t *p, size_t n){
+    uint32_t c=0xFFFFFFFFu;
+    for(size_t i=0;i<n;i++){
+        c ^= p[i];
+        for(int k=0;k<8;k++) c = (c>>1) ^ (0xEDB88320u & (uint32_t)-(int)(c&1));
+    }
+    return ~c;
+}
+static int mod_bucket(int e){
+    e=e<0?-e:e;
+    if(e==0) return 0;
+    if(e<=2) return 1;
+    if(e<=6) return 2;
+    if(e<=14) return 3;
+    if(e<=30) return 4;
+    return 5;
+}
+static int mod_wp_weight(int errsum){
+    if(errsum<1) errsum=1;
+    int w=(64*64)/errsum;
+    return w<1?1:w;
+}
+static void mod_fill_planes(const uint32_t *px,int w,int h,int gray,int xf,int16_t *pl[4],int *nch){
+    size_t n=(size_t)w*h;
+    *nch = gray?1:4;
+    for(size_t i=0;i<n;i++){
+        int r=(int)(px[i]&255), g=(int)((px[i]>>8)&255), b=(int)((px[i]>>16)&255), a=(int)(px[i]>>24);
+        if(gray){ pl[0][i]=(int16_t)r; continue; }
+        if(xf==1){ pl[0][i]=(int16_t)g; pl[1][i]=(int16_t)(r-g); pl[2][i]=(int16_t)(b-g); pl[3][i]=(int16_t)a; }
+        else if(xf==2){ pl[0][i]=(int16_t)r; pl[1][i]=(int16_t)g; pl[2][i]=(int16_t)b; pl[3][i]=(int16_t)a; }
+        else {
+            int co=r-b, t=b+(co>>1), cg=g-t, y=t+(cg>>1);
+            pl[0][i]=(int16_t)y; pl[1][i]=(int16_t)co; pl[2][i]=(int16_t)cg; pl[3][i]=(int16_t)a;
+        }
+    }
+}
+static uint32_t mod_pack_pixel(int16_t *pl[4], size_t i, int gray, int xf){
+    if(gray){ uint32_t v=(uint16_t)pl[0][i]; return v | (v<<8) | (v<<16) | 0xFF000000u; }
+    int c0=pl[0][i], c1=pl[1][i], c2=pl[2][i], a=pl[3][i];
+    int r,g,b;
+    if(xf==1){ g=c0; r=c1+g; b=c2+g; }
+    else if(xf==2){ r=c0; g=c1; b=c2; }
+    else {
+        int t=c0-(c2>>1), g=c2+t, bb=t-(c1>>1), rr=bb+c1;
+        r=rr; g=g; b=bb;
+    }
+    return (uint32_t)(r&255) | ((uint32_t)(g&255)<<8) | ((uint32_t)(b&255)<<16) | ((uint32_t)(a&255)<<24);
+}
+static int mod_clamped(int W,int N,int NW){
+    int mn=W<N?W:N, mx=W>N?W:N, p=W+N-NW;
+    if(p<mn) return mn;
+    if(p>mx) return mx;
+    return p;
+}
+/* pred 0 = weighted predictor, 1 = clamped gradient. Returns residual plane coding via ANS. */
+static uint8_t *modular_encode_one(const uint32_t *px,int w,int h,int gray,int xf,int pred,
+                                   size_t *out_len){
+    size_t n=(size_t)w*h;
+    int nch=0;
+    int16_t *pl[4];
+    for(int c=0;c<4;c++) pl[c]=malloc(n*2);
+    mod_fill_planes(px,w,h,gray,xf,pl,&nch);
+    int nctx=nch*36;
+    int alpha_res=hyb_alpha_for(18);
+    if(alpha_res<64) alpha_res=64;
+    if(alpha_res>HYB_ALPHA) alpha_res=HYB_ALPHA;
+    ASym *syms=malloc(sizeof(ASym)*(n*(size_t)nch+8));
+    Extra *extras=malloc(sizeof(Extra)*(n*(size_t)nch+8));
+    int *res_cnt=calloc((size_t)nctx*alpha_res,sizeof(int));
+    size_t nsym=0, nextra=0;
+    int saved_split=g_hyb_split, saved_ctx4=g_ctx4, saved_pal=g_palette;
+    g_hyb_split=2; g_ctx4=0; g_palette=0;
+    for(int ch=0;ch<nch;ch++){
+        int *se_cur=calloc((size_t)w+2,sizeof(int)), *se_prev=calloc((size_t)w+2,sizeof(int));
+        int *ae_cur[4], *ae_prev[4];
+        for(int k=0;k<4;k++){ ae_cur[k]=calloc((size_t)w+2,sizeof(int)); ae_prev[k]=calloc((size_t)w+2,sizeof(int)); }
+        int prev_err=0;
+        for(int y=0;y<h;y++){
+            for(int x=0;x<w;x++){
+                size_t i=(size_t)y*w+x;
+                int W=x?pl[ch][i-1]:0, N=y?pl[ch][i-w]:0, NW=(x&&y)?pl[ch][i-w-1]:0;
+                int NE=(y&&x+1<w)?pl[ch][i-w+1]:N;
+                int prediction;
+                int maxe=0;
+                if(pred==0){
+                    int eW=x?se_cur[x-1]:0, eN=se_prev[x], eNE=se_prev[x+1], eNW=x?se_prev[x-1]:0;
+                    int s0=(W<<3)+(NE<<3)-(N<<3);
+                    int s1=(N<<3)-((16*(eW+eN+eNE))>>5);
+                    int s2=(W<<3)-((10*(eW+eN+eNW))>>5);
+                    int s3=(N<<3)-((7*(eNW+eN+eNE))>>5);
+                    int sub[4]={s0,s1,s2,s3}, wt[4];
+                    for(int k=0;k<4;k++){
+                        int e=(x?ae_cur[k][x-1]:8)+ae_prev[k][x]+ae_prev[k][x+1]
+                             +(x?ae_prev[k][x-1]:0)+(x>1?ae_cur[k][x-2]:0);
+                        wt[k]=mod_wp_weight(e);
+                    }
+                    int sw=wt[0]+wt[1]+wt[2]+wt[3];
+                    int p=(int)(((int64_t)wt[0]*s0+(int64_t)wt[1]*s1+(int64_t)wt[2]*s2+(int64_t)wt[3]*s3+(sw>>1))/sw);
+                    prediction=(p+3)>>3;
+                    maxe=abs(eW); if(abs(eN)>maxe) maxe=abs(eN); if(abs(eNE)>maxe) maxe=abs(eNE);
+                    int actual=pl[ch][i], truth=actual<<3;
+                    for(int k=0;k<4;k++) ae_cur[k][x]=abs(sub[k]-truth);
+                    se_cur[x]=p-truth;
+                } else prediction=mod_clamped(W,N,NW);
+                int res=pl[ch][i]-prediction;
+                int m=res>=0?res*2:-res*2-1;
+                int ctx=ch*36 + mod_bucket(maxe>>3)*6 + mod_bucket(prev_err);
+                uint32_t ex; int nb; int t=hyb_token(m,&ex,&nb);
+                if(t<0 || t>=alpha_res){ t=alpha_res-1; }
+                syms[nsym].sym=(uint16_t)t; syms[nsym].small=-1; syms[nsym].ctx=ctx; nsym++;
+                res_cnt[ctx*alpha_res+t]++;
+                if(nb){ extras[nextra].val=ex; extras[nextra].nbits=(uint8_t)nb; nextra++; }
+                prev_err=res;
+            }
+            if(pred==0){
+                memcpy(se_prev,se_cur,(size_t)(w+2)*sizeof(int));
+                for(int k=0;k<4;k++) memcpy(ae_prev[k],ae_cur[k],(size_t)(w+2)*sizeof(int));
+            }
+        }
+        free(se_cur); free(se_prev);
+        for(int k=0;k<4;k++){ free(ae_cur[k]); free(ae_prev[k]); }
+    }
+    size_t ans_len=0; int bk=0;
+    uint8_t *ans=ans_build_sweep(syms,nsym,res_cnt,nctx,alpha_res,NULL,0,extras,nextra,NULL,0,&ans_len,&bk);
+    g_hyb_split=saved_split; g_ctx4=saved_ctx4; g_palette=saved_pal;
+    uint8_t *out=malloc(ans_len+3);
+    out[0]=(uint8_t)((gray?1:0) | (pred<<1) | (xf<<2));
+    out[1]=(uint8_t)alpha_res; out[2]=(uint8_t)(alpha_res>>8);
+    memcpy(out+3,ans,ans_len);
+    *out_len=ans_len+3;
+    free(ans); free(syms); free(extras); free(res_cnt);
+    for(int c=0;c<4;c++) free(pl[c]);
+    return out;
+}
+static uint8_t *modular_encode(const uint32_t *px,int w,int h,size_t *out_len){
+    size_t n=(size_t)w*h;
+    int gray=1;
+    for(size_t i=0;i<n;i++){
+        uint32_t p=px[i];
+        if((p&255)!=((p>>8)&255) || ((p>>8)&255)!=((p>>16)&255) || (p>>24)!=255){ gray=0; break; }
+    }
+    uint8_t *best=NULL; size_t best_len=0;
+    int xfs=gray?1:3;
+    for(int xf=0;xf<xfs;xf++) for(int pred=0;pred<2;pred++){
+        size_t len=0;
+        uint8_t *p=modular_encode_one(px,w,h,gray,gray?2:xf,pred,&len);
+        if(!best || len<best_len){ free(best); best=p; best_len=len; }
+        else free(p);
+    }
+    *out_len=best_len;
+    return best;
+}
+static int modular_decode(const uint8_t *data,size_t len,uint32_t *px,int w,int h){
+    if(len<8) return 1;
+    int flags=data[0];
+    int gray=flags&1, pred=(flags>>1)&1, xf=(flags>>2)&3;
+    if(xf>2) return 1;
+    int alpha_res=data[1]|(data[2]<<8);
+    if(alpha_res<4 || alpha_res>HYB_ALPHA) return 1;
+    AnsPayload ap;
+    int saved_split=g_hyb_split, saved_ctx4=g_ctx4, saved_pal=g_palette;
+    if(!ans_parse(data+3,len-3,&ap)) return 1;
+    g_hyb_split=2; g_ctx4=0;
+    int nch=gray?1:4;
+    if(ap.nctx!=nch*36){ g_hyb_split=saved_split; g_ctx4=saved_ctx4; g_palette=saved_pal; return 1; }
+    size_t n=(size_t)w*h;
+    int16_t *pl[4];
+    for(int c=0;c<4;c++) pl[c]=calloc(n,2);
+    RDec rd; rans_dec_init(&rd,ap.ans,ap.ans_len);
+    BitRd br={ap.extra,0,ap.extra_len,0};
+    int ok=1;
+    for(int ch=0;ch<nch && ok;ch++){
+        int *se_cur=calloc((size_t)w+2,sizeof(int)), *se_prev=calloc((size_t)w+2,sizeof(int));
+        int *ae_cur[4], *ae_prev[4];
+        for(int k=0;k<4;k++){ ae_cur[k]=calloc((size_t)w+2,sizeof(int)); ae_prev[k]=calloc((size_t)w+2,sizeof(int)); }
+        int prev_err=0;
+        for(int y=0;y<h && ok;y++){
+            for(int x=0;x<w;x++){
+                size_t i=(size_t)y*w+x;
+                int W=x?pl[ch][i-1]:0, N=y?pl[ch][i-w]:0, NW=(x&&y)?pl[ch][i-w-1]:0;
+                int NE=(y&&x+1<w)?pl[ch][i-w+1]:N;
+                int prediction, maxe=0, pstore=0, sub[4]={0,0,0,0};
+                if(pred==0){
+                    int eW=x?se_cur[x-1]:0, eN=se_prev[x], eNE=se_prev[x+1], eNW=x?se_prev[x-1]:0;
+                    int s0=(W<<3)+(NE<<3)-(N<<3);
+                    int s1=(N<<3)-((16*(eW+eN+eNE))>>5);
+                    int s2=(W<<3)-((10*(eW+eN+eNW))>>5);
+                    int s3=(N<<3)-((7*(eNW+eN+eNE))>>5);
+                    sub[0]=s0; sub[1]=s1; sub[2]=s2; sub[3]=s3;
+                    int wt[4];
+                    for(int k=0;k<4;k++){
+                        int e=(x?ae_cur[k][x-1]:8)+ae_prev[k][x]+ae_prev[k][x+1]
+                             +(x?ae_prev[k][x-1]:0)+(x>1?ae_cur[k][x-2]:0);
+                        wt[k]=mod_wp_weight(e);
+                    }
+                    int sw=wt[0]+wt[1]+wt[2]+wt[3];
+                    pstore=(int)(((int64_t)wt[0]*s0+(int64_t)wt[1]*s1+(int64_t)wt[2]*s2+(int64_t)wt[3]*s3+(sw>>1))/sw);
+                    prediction=(pstore+3)>>3;
+                    maxe=abs(eW); if(abs(eN)>maxe) maxe=abs(eN); if(abs(eNE)>maxe) maxe=abs(eNE);
+                } else prediction=mod_clamped(W,N,NW);
+                int ctx=ch*36 + mod_bucket(maxe>>3)*6 + mod_bucket(prev_err);
+                if(ctx<0 || ctx>=ap.nctx || ap.assign[ctx]>=ap.Kc){ ok=0; break; }
+                int t=rans_dec_sym(&rd,&ap.hists[ap.assign[ctx]]);
+                if(t<0 || t>=alpha_res){ ok=0; break; }
+                int m=hyb_decode(t,&br);
+                int res=(m%2==0)?m/2:-(m/2)-1;
+                int actual=prediction+res;
+                pl[ch][i]=(int16_t)actual;
+                if(pred==0){
+                    int truth=actual<<3;
+                    for(int k=0;k<4;k++) ae_cur[k][x]=abs(sub[k]-truth);
+                    se_cur[x]=pstore-truth;
+                }
+                prev_err=res;
+                if(rd.err||br.err){ ok=0; break; }
+            }
+            if(pred==0){
+                memcpy(se_prev,se_cur,(size_t)(w+2)*sizeof(int));
+                for(int k=0;k<4;k++) memcpy(ae_prev[k],ae_cur[k],(size_t)(w+2)*sizeof(int));
+            }
+        }
+        free(se_cur); free(se_prev);
+        for(int k=0;k<4;k++){ free(ae_cur[k]); free(ae_prev[k]); }
+    }
+    if(ok) for(size_t i=0;i<n;i++) px[i]=mod_pack_pixel(pl,i,gray,xf);
+    for(int c=0;c<4;c++) free(pl[c]);
+    g_hyb_split=saved_split; g_ctx4=saved_ctx4; g_palette=saved_pal;
+    return ok?0:1;
+}
+static void write_hp9(const uint32_t *px,size_t n,int w,int h,const uint8_t *payload,size_t plen){
+    uint8_t hdr[9]={'H','P','9',0,(uint8_t)w,(uint8_t)(w>>8),(uint8_t)h,(uint8_t)(h>>8),0};
+    fwrite(hdr,1,9,stdout);
+    fwrite(payload,1,plen,stdout);
+    uint32_t crc=crc32_bytes((const uint8_t*)px,n*4);
+    uint8_t cb[4]={(uint8_t)crc,(uint8_t)(crc>>8),(uint8_t)(crc>>16),(uint8_t)(crc>>24)};
+    fwrite(cb,1,4,stdout);
+}
+static int mod_clamped_i(int W,int N,int NW){
+    int mn=W<N?W:N, mx=W>N?W:N, p=W+N-NW;
+    if(p<mn) return mn;
+    if(p>mx) return mx;
+    return p;
+}
+static uint8_t *smooth_encode(const uint32_t *px,int w,int h,size_t *out_len){
+    size_t n=(size_t)w*h;
+    uint16_t *raw=malloc(n*4*sizeof(uint16_t));
+    for(int ch=0;ch<4;ch++){
+        for(int y=0;y<h;y++) for(int x=0;x<w;x++){
+            size_t i=(size_t)y*w+x;
+            int cur=(int)((px[i]>>(8*ch))&255);
+            int W=x?(int)((px[i-1]>>(8*ch))&255):0;
+            int N=y?(int)((px[i-w]>>(8*ch))&255):0;
+            int NW=(x&&y)?(int)((px[i-w-1]>>(8*ch))&255):0;
+            int res=cur-mod_clamped_i(W,N,NW);
+            raw[(size_t)ch*n+i]=(uint16_t)(res>=0?res*2:-res*2-1);
+        }
+    }
+    uint8_t *rle=malloc(n*12+8); size_t rn=0;
+    for(size_t i=0;i<n*4;){
+        uint16_t v=raw[i]; size_t j=i+1;
+        while(j<n*4 && raw[j]==v && j-i<255) j++;
+        rle[rn++]=(uint8_t)v; rle[rn++]=(uint8_t)(v>>8); rle[rn++]=(uint8_t)(j-i); i=j;
+    }
+    free(raw);
+    size_t zcap=ZSTD_compressBound(rn);
+    uint8_t *z=malloc(zcap+1);
+    size_t zn=ZSTD_compress(z+1,zcap,rle,rn,19);
+    free(rle);
+    if(ZSTD_isError(zn)){ free(z); return NULL; }
+    z[0]=0x40;
+    *out_len=zn+1;
+    return z;
+}
+static int smooth_decode(const uint8_t *data,size_t len,uint32_t *px,int w,int h){
+    if(len<2 || data[0]!=0x40) return 1;
+    size_t n=(size_t)w*h;
+    unsigned long long rlen=ZSTD_getFrameContentSize(data+1,len-1);
+    if(ZSTD_isError(rlen) || rlen<3 || rlen>n*12+8 || rlen%3) return 1;
+    uint8_t *rle=malloc((size_t)rlen);
+    if(!rle || ZSTD_isError(ZSTD_decompress(rle,(size_t)rlen,data+1,len-1))){ free(rle); return 1; }
+    uint16_t *raw=malloc(n*4*sizeof(uint16_t)); size_t rp=0;
+    for(size_t i=0;i<(size_t)rlen;i+=3){
+        int v=rle[i]|(rle[i+1]<<8), run=rle[i+2];
+        if(run<1 || v>1023 || rp+(size_t)run>n*4){ free(rle); free(raw); return 1; }
+        for(int k=0;k<run;k++) raw[rp++]=(uint16_t)v;
+    }
+    free(rle);
+    if(rp!=n*4){ free(raw); return 1; }
+    memset(px,0,n*4);
+    for(int ch=0;ch<4;ch++){
+        for(int y=0;y<h;y++) for(int x=0;x<w;x++){
+            size_t i=(size_t)y*w+x;
+            int W=x?(int)((px[i-1]>>(8*ch))&255):0;
+            int N=y?(int)((px[i-w]>>(8*ch))&255):0;
+            int NW=(x&&y)?(int)((px[i-w-1]>>(8*ch))&255):0;
+            int m=raw[(size_t)ch*n+i];
+            int res=(m%2==0)?m/2:-(m/2)-1;
+            int cur=mod_clamped_i(W,N,NW)+res;
+            if(cur<0 || cur>255){ free(raw); return 1; }
+            px[i]=(px[i] & ~(255u<<(8*ch))) | ((uint32_t)cur<<(8*ch));
+        }
+    }
+    free(raw);
+    return 0;
+}
+
+static uint8_t *encode_self(const char *self,const uint32_t *px,int w,int h,size_t *out_len){
+    int inpipe[2], outpipe[2];
+    if(pipe(inpipe)||pipe(outpipe)) return NULL;
+    pid_t pid=fork();
+    if(pid<0) return NULL;
+    if(pid==0){
+        dup2(inpipe[0],0); dup2(outpipe[1],1);
+        close(inpipe[0]); close(inpipe[1]); close(outpipe[0]); close(outpipe[1]);
+        char ws[16], hs[16];
+        snprintf(ws,sizeof ws,"%d",w); snprintf(hs,sizeof hs,"%d",h);
+        execl(self,self,"e",ws,hs,(char*)NULL);
+        _exit(127);
+    }
+    close(inpipe[0]); close(outpipe[1]);
+    size_t n=(size_t)w*h, wrote=0;
+    const uint8_t *src=(const uint8_t*)px;
+    while(wrote<n*4){
+        ssize_t k=write(inpipe[1],src+wrote,n*4-wrote);
+        if(k<=0) break;
+        wrote+=(size_t)k;
+    }
+    close(inpipe[1]);
+    size_t cap=1<<16, len=0; uint8_t *out=malloc(cap);
+    for(;;){
+        if(len==cap){ cap*=2; out=realloc(out,cap); }
+        ssize_t k=read(outpipe[0],out+len,cap-len);
+        if(k<=0) break;
+        len+=(size_t)k;
+    }
+    close(outpipe[0]);
+    int st=0; waitpid(pid,&st,0);
+    if(!WIFEXITED(st) || WEXITSTATUS(st)!=0 || len<9){ free(out); return NULL; }
+    *out_len=len;
+    return out;
+}
+static uint8_t *alpha_split_encode(const char *self,const uint32_t *px,int w,int h,size_t *out_len){
+    size_t n=(size_t)w*h;
+    int varied=0;
+    for(size_t i=1;i<n;i++) if((px[i]>>24)!=(px[0]>>24)){ varied=1; break; }
+    if(!varied) return NULL;
+    uint32_t *rgb=malloc(n*4), *alp=malloc(n*4);
+    for(size_t i=0;i<n;i++){
+        rgb[i]=px[i] | 0xFF000000u;
+        uint32_t a=px[i]>>24;
+        alp[i]=a | (a<<8) | (a<<16) | 0xFF000000u;
+    }
+    size_t rl=0, al=0;
+    uint8_t *rb=encode_self(self,rgb,w,h,&rl);
+    uint8_t *ab=encode_self(self,alp,w,h,&al);
+    free(rgb); free(alp);
+    if(!rb||!ab){ free(rb); free(ab); return NULL; }
+    size_t total=1+4+rl+4+al;
+    uint8_t *out=malloc(total); size_t op=0;
+    out[op++]=0x41;
+    out[op++]=(uint8_t)rl; out[op++]=(uint8_t)(rl>>8); out[op++]=(uint8_t)(rl>>16); out[op++]=(uint8_t)(rl>>24);
+    memcpy(out+op,rb,rl); op+=rl;
+    out[op++]=(uint8_t)al; out[op++]=(uint8_t)(al>>8); out[op++]=(uint8_t)(al>>16); out[op++]=(uint8_t)(al>>24);
+    memcpy(out+op,ab,al); op+=al;
+    free(rb); free(ab);
+    *out_len=op;
+    return out;
+}
+static int decode_self(const char *self,const uint8_t *blob,size_t len,uint32_t *px,size_t n){
+    int inpipe[2], outpipe[2];
+    if(pipe(inpipe)||pipe(outpipe)) return 1;
+    pid_t pid=fork();
+    if(pid<0) return 1;
+    if(pid==0){
+        dup2(inpipe[0],0); dup2(outpipe[1],1);
+        close(inpipe[0]); close(inpipe[1]); close(outpipe[0]); close(outpipe[1]);
+        execl(self,self,"d",(char*)NULL);
+        _exit(127);
+    }
+    close(inpipe[0]); close(outpipe[1]);
+    size_t wrote=0;
+    while(wrote<len){
+        ssize_t k=write(inpipe[1],blob+wrote,len-wrote);
+        if(k<=0) break;
+        wrote+=(size_t)k;
+    }
+    close(inpipe[1]);
+    size_t got=0; uint8_t *dst=(uint8_t*)px;
+    while(got<n*4){
+        ssize_t k=read(outpipe[0],dst+got,n*4-got);
+        if(k<=0) break;
+        got+=(size_t)k;
+    }
+    close(outpipe[0]);
+    int st=0; waitpid(pid,&st,0);
+    return (got==n*4 && WIFEXITED(st) && WEXITSTATUS(st)==0)?0:1;
+}
+static int alpha_split_decode(const char *self,const uint8_t *data,size_t len,uint32_t *px,int w,int h){
+    if(len<9 || data[0]!=0x41) return 1;
+    size_t n=(size_t)w*h, p=1;
+    uint32_t rl=data[p]|(data[p+1]<<8)|(data[p+2]<<16)|(data[p+3]<<24); p+=4;
+    if(p+rl+4>len) return 1;
+    const uint8_t *rb=data+p; p+=rl;
+    uint32_t al=data[p]|(data[p+1]<<8)|(data[p+2]<<16)|(data[p+3]<<24); p+=4;
+    if(p+al!=len) return 1;
+    uint32_t *rgb=malloc(n*4), *alp=malloc(n*4);
+    int bad=decode_self(self,rb,rl,rgb,n) || decode_self(self,data+p,al,alp,n);
+    if(!bad) for(size_t i=0;i<n;i++) px[i]=(rgb[i]&0x00FFFFFFu)|((alp[i]&255u)<<24);
+    free(rgb); free(alp);
+    return bad;
+}
+
 int main(int argc,char**argv){
     if(argc<2){ fprintf(stderr,"usage: holopress5 e W H [--nolz] [--nocache] [--visual] [--force-ans-token] [--force-ans-plane] | d\n"); return 1; }
     if(argv[1][0]=='e'){
         int w=atoi(argv[2]), h=atoi(argv[3]);
         if(w<1||h<1||w>65535||h>65535){ fprintf(stderr,"bad dimensions\n"); return 1; }
+        if(!strcmp(argv[1],"e16")){
+            size_t n=(size_t)w*h;
+            uint16_t *src=malloc(n*8);
+            if(!src || fread(src,2,n*4,stdin)!=n*4){ fprintf(stderr,"short input\n"); return 1; }
+            uint32_t *hi=malloc(n*4), *lo=malloc(n*4);
+            for(size_t i=0;i<n*4;i++){
+                /* src is RGBA uint16; pack each sample's high and low bytes into two RGBA8 images */
+            }
+            for(size_t i=0;i<n;i++){
+                uint32_t H=0, L=0;
+                for(int c=0;c<4;c++){
+                    uint16_t v=src[i*4+c];
+                    H |= (uint32_t)(v>>8) << (8*c);
+                    L |= (uint32_t)(v&255) << (8*c);
+                }
+                hi[i]=H; lo[i]=L;
+            }
+            size_t hl=0, ll=0;
+            uint8_t *hb=encode_self(argv[0],hi,w,h,&hl);
+            uint8_t *lb=encode_self(argv[0],lo,w,h,&ll);
+            if(!hb||!lb){ fprintf(stderr,"16-bit encode failed\n"); return 1; }
+            size_t plen=1+4+hl+4+ll;
+            uint8_t *payload=malloc(plen); size_t op=0;
+            payload[op++]=0x42;
+            payload[op++]=(uint8_t)hl; payload[op++]=(uint8_t)(hl>>8); payload[op++]=(uint8_t)(hl>>16); payload[op++]=(uint8_t)(hl>>24);
+            memcpy(payload+op,hb,hl); op+=hl;
+            payload[op++]=(uint8_t)ll; payload[op++]=(uint8_t)(ll>>8); payload[op++]=(uint8_t)(ll>>16); payload[op++]=(uint8_t)(ll>>24);
+            memcpy(payload+op,lb,ll); op+=ll;
+            uint8_t hdr[9]={'H','P','9',1,(uint8_t)w,(uint8_t)(w>>8),(uint8_t)h,(uint8_t)(h>>8),0};
+            fwrite(hdr,1,9,stdout);
+            fwrite(payload,1,plen,stdout);
+            uint32_t crc=crc32_bytes((const uint8_t*)src,n*8);
+            uint8_t cb[4]={(uint8_t)crc,(uint8_t)(crc>>8),(uint8_t)(crc>>16),(uint8_t)(crc>>24)};
+            fwrite(cb,1,4,stdout);
+            fprintf(stderr,"16-bit size %zu\n",9+plen+4);
+            return 0;
+        }
         int use_lz=1, use_cache=1, visual=0, force_d=0, force_e=0, force_f=0, force_g=0;
         for(int i=4;i<argc;i++){
             if(!strcmp(argv[i],"--nolz"))use_lz=0;
@@ -2560,7 +3034,12 @@ int main(int argc,char**argv){
         if(getenv("HP_MTF")) g_mtf_size=atoi(getenv("HP_MTF"));
         size_t n=(size_t)w*h;
         uint32_t *px=malloc(n*4);
-        if(fread(px,4,n,stdin)!=n){ fprintf(stderr,"short input\n"); return 1; }
+        if(!strcmp(argv[1],"eg")){
+            uint8_t *g=malloc(n);
+            if(!g || fread(g,1,n,stdin)!=n){ fprintf(stderr,"short input\n"); return 1; }
+            for(size_t i=0;i<n;i++) px[i]=(uint32_t)g[i]*0x00010101u | 0xFF000000u;
+            free(g);
+        } else if(fread(px,4,n,stdin)!=n){ fprintf(stderr,"short input\n"); return 1; }
         if(visual) for(size_t i=0;i<n;i++)
             if((px[i]>>24)==0) px[i]&=0xFF000000u;
         if(force_g==2){
@@ -2672,6 +3151,28 @@ int main(int argc,char**argv){
             else if(which==6) fwrite(ansG,1,ansG_len,stdout);
             else if(which==7) fwrite(ansP,1,ansP_len,stdout);
             else fwrite(ansQ,1,ansQ_len,stdout);
+            size_t sm_len=0; uint8_t *sm=n>1000000?NULL:smooth_encode(px,w,h,&sm_len);
+            size_t cur=stored?n*4+9:best_len+9;
+            if(sm && sm_len+13<cur && sm_len+13<n*4+10){
+                write_hp9(px,n,w,h,sm,sm_len);
+                fprintf(stderr,"smooth size %zu\n",sm_len+13);
+                free(sm); return 0;
+            }
+            free(sm);
+            size_t sp_len=0; uint8_t *sp=getenv("HP_NOSPLIT")?NULL:alpha_split_encode(argv[0],px,w,h,&sp_len);
+            if(sp && sp_len+13<cur && sp_len+13<n*4+10){
+                write_hp9(px,n,w,h,sp,sp_len);
+                fprintf(stderr,"alpha-split size %zu\n",sp_len+13);
+                free(sp); return 0;
+            }
+            free(sp);
+            size_t mod_len=0; uint8_t *mod=getenv("HP_MODULAR")?modular_encode(px,w,h,&mod_len):NULL;
+            if(mod && mod_len+13< (stored?n*4+9:best_len+9) && mod_len+13<n*4+10){
+                write_hp9(px,n,w,h,mod,mod_len);
+                fprintf(stderr,"modular size %zu\n",mod_len+13);
+                free(mod); return 0;
+            }
+            free(mod);
             fprintf(stderr,"chosen mode %d size %zu\n",which,stored?n*4+9:best_len+9);
             return 0;
         }
@@ -2927,6 +3428,31 @@ int main(int argc,char**argv){
         if(force_f){which=5;best_len=ansF_len;}
         if(force_g){which=6;best_len=ansG_len;}
         fprintf(stderr,"chosen mode %d size %zu\n",which,best_len+9);
+        size_t mod_len=0; uint8_t *mod=NULL;
+        if(!force_d && !force_e && !force_f && !force_g){
+            size_t sm_len=0; uint8_t *sm=n>1000000?NULL:smooth_encode(px,w,h,&sm_len);
+            if(sm && sm_len+13<best_len+9 && sm_len+13<n*4+10){
+                write_hp9(px,n,w,h,sm,sm_len);
+                fprintf(stderr,"smooth size %zu\n",sm_len+13);
+                free(sm); free(mod); return 0;
+            }
+            free(sm);
+            size_t sp_len=0; uint8_t *sp=getenv("HP_NOSPLIT")?NULL:alpha_split_encode(argv[0],px,w,h,&sp_len);
+            if(sp && sp_len+13<best_len+9 && sp_len+13<n*4+10){
+                write_hp9(px,n,w,h,sp,sp_len);
+                fprintf(stderr,"alpha-split size %zu\n",sp_len+13);
+                free(sp); free(mod); return 0;
+            }
+            free(sp);
+            mod=getenv("HP_MODULAR")?modular_encode(px,w,h,&mod_len):NULL;
+            if(getenv("HP_MODLOG")) fprintf(stderr,"modular candidate %zu\n", mod?mod_len+13:0);
+            if(mod && mod_len+13<best_len+9 && mod_len+13<n*4+10){
+                write_hp9(px,n,w,h,mod,mod_len);
+                fprintf(stderr,"modular size %zu\n",mod_len+13);
+                free(mod); return 0;
+            }
+            free(mod);
+        }
         int mode_b=which==1, mode_c=which==2, mode_d=which==3,
             mode_e=which==4, mode_f=which==5, mode_g=which==6||which==7;
         int ca=const_alpha(px,n);
@@ -2959,7 +3485,7 @@ int main(int argc,char**argv){
         return 0;
     } else {
         uint8_t hdr[9];
-        if(fread(hdr,1,9,stdin)!=9||memcmp(hdr,"HP",2)||(hdr[2]!='4'&&hdr[2]!='5'&&hdr[2]!='6'&&hdr[2]!='7')){ fprintf(stderr,"bad header\n"); return 1; }
+        if(fread(hdr,1,9,stdin)!=9||memcmp(hdr,"HP",2)||(hdr[2]!='4'&&hdr[2]!='5'&&hdr[2]!='6'&&hdr[2]!='7'&&hdr[2]!='9')){ fprintf(stderr,"bad header\n"); return 1; }
         int w=hdr[4]|(hdr[5]<<8), h=hdr[6]|(hdr[7]<<8);
         int stored=hdr[8]&1;
         if(w<1||h<1){ fprintf(stderr,"bad dimensions\n"); return 1; }
@@ -2980,6 +3506,37 @@ int main(int argc,char**argv){
         size_t cap=1<<20,len=0; uint8_t *data=malloc(cap);
         size_t r; while((r=fread(data+len,1,cap-len,stdin))>0){
             len+=r; if(len==cap){cap*=2;data=realloc(data,cap);} }
+        if(hdr[2]=='9'){
+            if(len<4){ fprintf(stderr,"short modular\n"); return 1; }
+            size_t plen=len-4;
+            int bad;
+            if(hdr[3]==1){
+                if(!plen || data[0]!=0x42 || plen<9){ fprintf(stderr,"bad 16-bit stream\n"); return 1; }
+                size_t p=1;
+                uint32_t hl=data[p]|(data[p+1]<<8)|(data[p+2]<<16)|(data[p+3]<<24); p+=4;
+                if(p+hl+4>plen) return 1;
+                const uint8_t *hb=data+p; p+=hl;
+                uint32_t ll=data[p]|(data[p+1]<<8)|(data[p+2]<<16)|(data[p+3]<<24); p+=4;
+                if(p+ll!=plen) return 1;
+                uint32_t *hi=malloc(n*4), *lo=malloc(n*4);
+                if(decode_self(argv[0],hb,hl,hi,n) || decode_self(argv[0],data+p,ll,lo,n)){
+                    fprintf(stderr,"bad 16-bit planes\n"); return 1; }
+                uint16_t *out=malloc(n*8);
+                for(size_t i=0;i<n;i++) for(int c=0;c<4;c++)
+                    out[i*4+c]=(uint16_t)((((hi[i]>>(8*c))&255)<<8) | ((lo[i]>>(8*c))&255));
+                uint32_t want=(uint32_t)data[plen]|((uint32_t)data[plen+1]<<8)|((uint32_t)data[plen+2]<<16)|((uint32_t)data[plen+3]<<24);
+                if(want!=crc32_bytes((const uint8_t*)out,n*8)){ fprintf(stderr,"checksum mismatch\n"); return 1; }
+                fwrite(out,2,n*4,stdout); return 0;
+            }
+            if(plen && data[0]==0x40) bad=smooth_decode(data,plen,px,w,h);
+            else if(plen && data[0]==0x41) bad=alpha_split_decode(argv[0],data,plen,px,w,h);
+            else bad=modular_decode(data,plen,px,w,h);
+            if(bad){ fprintf(stderr,"bad modular\n"); return 1; }
+            uint32_t want=(uint32_t)data[plen]|((uint32_t)data[plen+1]<<8)|((uint32_t)data[plen+2]<<16)|((uint32_t)data[plen+3]<<24);
+            uint32_t got=crc32_bytes((const uint8_t*)px,n*4);
+            if(want!=got){ fprintf(stderr,"checksum mismatch\n"); return 1; }
+            fwrite(px,4,n,stdout); return 0;
+        }
         int16_t *planes[NCH];
         for(int c=0;c<NCH;c++) planes[c]=calloc(n,2);
         if(hdr[8]&8){ /* mode B */
