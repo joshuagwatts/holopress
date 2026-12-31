@@ -940,3 +940,34 @@ turbo-only (G pre-runs perturb shared state: flat-ui-12 fast
 +25,251 measured, flat-shapes archive +1 mtf leak fixed).
 Fitpred const-alpha scout gate added. Pushed to github
 joshuagwatts/holopress lab/ for Grok. Install/site still Joshua go.
+
+## Image merge6 round 2026-12-30j (candidate only, no install/site push)
+Creator: Joshua Garrett Watts / Holowatts. mixg (hdr21) + search
+(WP pred18/19 + deep trials) + decode2 (size-neutral opts; rANS
+lanes/GMIX env-gated scout) + Kodak findings merged into ONE
+candidate (work-merge6) on merge5 base. HP_MERGE6=1 all lanes;
+plain/HP_MERGE5 byte-identical merge5 (compat 23/23, ASan 3/3,
+regen byte-identical). Overlap resolved: tournament fitpred ->
+mixg -> search; flat-ui-12 archive mixg 88,587 beats search
+101,039 / merge5 106,496, search spends 0 trials there (gap gate);
+search's only lane win subsumed by mixg (0 fast / 8 archive trials,
+0 wins; HP_MIXG=0 fallback 101,039 measured). Full corpus
+hash-exact 70/70 PASS, never-worse vs merge5: fast 34 items
+6,088,816 vs 6,106,996 (-0.30%, 3W/31T/0L, enc_cpu 490.8 vs pub
+312.4); archive 32 items 4,521,766 vs 4,541,667 (-0.44%, 3/29/0,
+enc_cpu 1,750.1 vs pub 1,017.3); edit subset identical. Wins all
+hdr21: flat-ui-12, helix (archive 62,542), flat-art-13 (40,920).
+Cathedral six archive 367,474 (fm4 384,803, -4.50%).
+Honest 5-10% gap status: NOT achieved on all fronts, and no class
+aggregate is 5-10% behind best-known. Archive corpus +0.12% vs
+best-rival-per-item (cjxl/WebP/fm4), fast +0.43%. Kodak held-out
+natural photos +2.89% behind cjxl e9 (merge5-fast measured; merge6
+not re-run on Kodak, no claim; Kodak images not redistributed,
+aggregates only). Flat/logo archive gap +2.49% -> +0.66% (flat-ui
+hole closed, -12.16% vs fm4). Remaining holes vs fm4: screenshot
++15.81% archive (worst class), flat-art-1 ~+15.6%, helix +13.43%,
+gradient +11.09% (51B); Kodak 4/24 +5.0-5.5% vs cjxl. Next:
+mixer in fitpred/cath/photo escape residuals, screenshot/flat-art
+context mixing, Kodak property contexts, mixg gate CPU tightening.
+Pushed to github joshuagwatts/holopress lab/ for Grok. Install/site
+still Joshua go.

@@ -1,0 +1,1079 @@
+/* ---------- PAQ-style context mixing in Mode G literal path
+   (work-mixg, hdr[3]=21) ----------
+   Clean-room integer ideas only (PAQ-family logistic context mixing,
+   APM calibration); no PAQ/fm4/libjxl/AGPL/GPL code.
+   Design: keep Mode G exactly where it is strong -- DP optimal parse
+   over match / hash-cache / MTF / literal / copy / symmetry tokens,
+   same predictors, same color transforms, same tile predictors --
+   and replace ONLY the entropy coder for the literal-path residuals
+   (literal/copy/sym) plus the small token symbols. G's clustered
+   static rANS histograms (K clusters over ch x grad729 x bucket,
+   hybrid token + RAW extra bits, transmitted histogram blob) become
+   an online binary context mixer:
+     - residual r (sign-canonical) decomposed bit-wise:
+       nonzero / sign / exponent-unary / mantissa MSB->LSB, so the
+       mantissa bits G sends raw are predicted too;
+     - ~12 adaptive probability models per bit (gradient context,
+       coarse gradient, activity/max-error/prev-channel, neighbor
+       residual mag+sign, prev-channel value, alpha, neighbor-equality
+       pattern, gradient magnitude, token type, local activity EMA,
+       two hashed exact-neighbor / neighbor-residual models);
+     - logistic (stretch/squash table) mixing, weights per
+       (channel x node-group x activity), online gradient update;
+     - APM/SSE calibration stage per (channel x node-group x act).
+   Token-type/length/distance/cache/MTF symbols use adaptive binary
+   trees (no transmitted histograms at all). Decode is integer-only:
+   fixed-point tables below, no libm, no float in the decode path.
+   Payload: 16B cfg + tilemap (if tilepred) + adapter (if used) +
+   one adaptive-binary stream.
+   Env: HP_MIXG=1 tournament candidate (after fitpred), HP_CAND=mixg,
+   HP_MIXG_CFG=xf,pred,tilepred,mtf,cachebits,copy,lrshift,mask,apm,
+   adaptprofile (isolation override, single trial), HP_MIXG_TRIALS=n,
+   HP_MIXG_NOGATE. --only-mixg isolation. */
+typedef struct { int xf,pred,tilepred,mtf,cache_bits,copy,lr,mask,apm,
+                 adapt,adapter,wsh,flags; } MixCfg;
+static MixCfg mix_default_cfg(void){
+    MixCfg c={1,0,1,128,10,0,16,0xFFFF,1,0,0,1,0}; return c; }
+static int mix_cfg_valid(const MixCfg*c){
+    return c->xf>=0&&c->xf<=2&&c->pred>=0&&c->pred<=17&&
+           (c->tilepred==0||c->tilepred==1)&&
+           (c->mtf==64||c->mtf==128)&&
+           (c->cache_bits==10||c->cache_bits==11)&&
+           (c->copy==0||c->copy==1)&&c->lr>=12&&c->lr<=24&&
+           c->mask>0&&c->mask<0x10000&&(c->apm==0||c->apm==1)&&
+           c->adapt>=0&&c->adapt<=3&&(c->adapter==0||c->adapter==1)&&
+           c->wsh>=0&&c->wsh<=4&&c->flags>=0&&c->flags<=65535; }
+static int mix_enabled(void){
+    const char *e=getenv("HP_MIXG");
+    if(e) return atoi(e)!=0;
+    const char *c=getenv("HP_CAND");
+    return c&&strstr(c,"mixg")!=NULL; }
+static MixCfg mix_cfg_env(int *present){
+    MixCfg c=mix_default_cfg(); *present=0;
+    const char *e=getenv("HP_MIXG_CFG");
+    if(e){ int v[12],k=0; const char *p=e;
+        while(k<12&&*p){ v[k++]=(int)strtol(p,(char**)&p,0);
+                         if(*p==',') p++; }
+        int *f[12]={&c.xf,&c.pred,&c.tilepred,&c.mtf,&c.cache_bits,
+                    &c.copy,&c.lr,&c.mask,&c.apm,&c.adapt,&c.wsh,&c.flags};
+        for(int i=0;i<k;i++) *f[i]=v[i];
+        *present=1; }
+    return c; }
+
+/* stretch: logit Q8 of p=(i/256), i=0..256 (clamped p in [1/4096,
+   1-1/4096]); squash: p12 of logit=(i-128)/16, i=0..256. */
+static const int16_t mix_stretch_tab[257]={
+-2129,-1419,-1240,-1135,-1061,-1002,-955,-914,-879,-848,-820,-794,
+-771,-750,-730,-711,-693,-677,-661,-646,-632,-618,-605,-593,
+-581,-569,-558,-547,-537,-527,-517,-507,-498,-489,-480,-472,
+-463,-455,-447,-439,-432,-424,-417,-410,-403,-396,-389,-382,
+-375,-369,-362,-356,-350,-344,-338,-332,-326,-320,-314,-309,
+-303,-298,-292,-287,-281,-276,-271,-265,-260,-255,-250,-245,
+-240,-235,-230,-226,-221,-216,-211,-207,-202,-197,-193,-188,
+-183,-179,-174,-170,-166,-161,-157,-152,-148,-144,-139,-135,
+-131,-127,-122,-118,-114,-110,-105,-101,-97,-93,-89,-85,
+-81,-77,-72,-68,-64,-60,-56,-52,-48,-44,-40,-36,
+-32,-28,-24,-20,-16,-12,-8,-4,0,4,8,12,
+16,20,24,28,32,36,40,44,48,52,56,60,
+64,68,72,77,81,85,89,93,97,101,105,110,
+114,118,122,127,131,135,139,144,148,152,157,161,
+166,170,174,179,183,188,193,197,202,207,211,216,
+221,226,230,235,240,245,250,255,260,265,271,276,
+281,287,292,298,303,309,314,320,326,332,338,344,
+350,356,362,369,375,382,389,396,403,410,417,424,
+432,439,447,455,463,472,480,489,498,507,517,527,
+537,547,558,569,581,593,605,618,632,646,661,677,
+693,711,730,750,771,794,820,848,879,914,955,1002,
+1061,1135,1240,1419,2129};
+static const uint16_t mix_squash_tab[257]={
+1,1,2,2,2,2,2,2,2,2,3,3,
+3,3,3,4,4,4,4,5,5,5,5,6,
+6,7,7,7,8,8,9,10,10,11,11,12,
+13,14,15,16,17,18,19,20,21,23,24,26,
+27,29,31,33,35,37,40,42,45,48,51,54,
+58,61,65,69,74,78,83,89,94,100,106,113,
+120,128,136,144,153,162,172,183,194,206,219,232,
+246,261,277,293,311,329,349,369,391,413,437,462,
+488,516,545,575,606,639,674,710,747,786,827,869,
+912,957,1004,1052,1102,1153,1205,1259,1314,1370,1428,1487,
+1546,1607,1668,1731,1793,1857,1920,1984,2048,2112,2176,2239,
+2303,2365,2428,2489,2550,2609,2668,2726,2782,2837,2891,2943,
+2994,3044,3092,3139,3184,3227,3269,3310,3349,3386,3422,3457,
+3490,3521,3551,3580,3608,3634,3659,3683,3705,3727,3747,3767,
+3785,3803,3819,3835,3850,3864,3877,3890,3902,3913,3924,3934,
+3943,3952,3960,3968,3976,3983,3990,3996,4002,4007,4013,4018,
+4022,4027,4031,4035,4038,4042,4045,4048,4051,4054,4056,4059,
+4061,4063,4065,4067,4069,4070,4072,4073,4075,4076,4077,4078,
+4079,4080,4081,4082,4083,4084,4085,4085,4086,4086,4087,4088,
+4088,4089,4089,4089,4090,4090,4091,4091,4091,4091,4092,4092,
+4092,4092,4093,4093,4093,4093,4093,4094,4094,4094,4094,4094,
+4094,4094,4094,4095,4095};
+static int mix_stretch(int p12){ /* p12 in 0..4096 -> logit Q8 */
+    int i=p12>>4; if(i>255)i=255;
+    int f=p12&15;
+    return mix_stretch_tab[i]+((mix_stretch_tab[i+1]-mix_stretch_tab[i])*f>>4); }
+static int mix_squash(int logit){ /* logit Q8 -> p12 */
+    int x=logit+2048; if(x<0)x=0; if(x>4095)x=4095;
+    int i=x>>4, f=x&15;
+    return mix_squash_tab[i]+(((int)mix_squash_tab[i+1]-mix_squash_tab[i])*f>>4); }
+
+/* adaptive probability table */
+typedef struct { uint16_t *p; uint8_t *n; int size,s0,smax; } MixTab;
+static void mix_tab_init(MixTab*t,int size,int s0,int smax){
+    t->size=size; t->s0=s0; t->smax=smax;
+    t->p=malloc(sizeof(uint16_t)*(size?size:1));
+    t->n=calloc(size?size:1,1);
+    for(int i=0;i<size;i++) t->p[i]=2048; }
+static void mix_tab_free(MixTab*t){ free(t->p); free(t->n); }
+static void mix_tab_update(MixTab*t,int idx,int bit){
+    int s=t->s0; uint8_t n=t->n[idx];
+    if(n>=4)s++; if(n>=16)s++; if(n>=64)s++; if(n>=192)s++;
+    if(s>t->smax)s=t->smax;
+    int diff=(bit<<12)-(int)t->p[idx];
+    int d=diff>=0?(diff+(1<<(s-1)))>>s:-((-diff+(1<<(s-1)))>>s);
+    int p=(int)t->p[idx]+d;
+    if(p<8)p=8; if(p>4088)p=4088;
+    t->p[idx]=(uint16_t)p;
+    if(n<255)t->n[idx]=n+1; }
+
+#define MIX_NMODEL 16
+#define MIX_NODEGRP 5
+typedef struct {
+    MixCfg cfg; int w,h;
+    MixTab tab[MIX_NMODEL];
+    int16_t *weights; /* [160][MIX_NMODEL] */
+    MixTab apm;       /* [160][33] */
+    int16_t bias[4*125];   /* CALIC-style bias, avg residual <<4 */
+    int16_t lms_w[4*4*6];  /* LMS correction weights Q8 */
+    int run[4];            /* zero literal-residual run per ch */
+    /* value sets (flags 128 joint pixel, 256 per-channel) */
+    uint32_t *jset; uint8_t *jsz;      /* [32768][32] */
+    int16_t *cset; uint8_t *csz;       /* [4][16384][32] */
+    MixTab esc;            /* [4*8+8] decision bits */
+    int resid_ema[4*8];    /* avg residual bits <<4 per ch x act */
+    MixTab tok;       /* [28][8] */
+    MixTab val;       /* [6][64] len-near,len-far,dy,dx,mtf,distcls-tree */
+    MixTab cache;     /* [4][4096] prefix nodes */
+    int ema[4];       /* local activity EMA, mag<<4 */
+    long nbits;
+} MixState;
+static const int mix_w_prior[MIX_NMODEL]={16,64,48,56,48,48,32,56,56,24,32,40,56,40,32,56};
+static void mix_state_init(MixState*s,const MixCfg*c,int w,int h){
+    memset(s,0,sizeof(*s)); s->cfg=*c; s->w=w; s->h=h;
+    /* adapt profile: 0 default, 1 faster, 2 slower, 3 much faster */
+    int da=c->adapt==1?-1:c->adapt==2?1:c->adapt==3?-2:0;
+    /* model table sizes (see mix_model_keys) */
+    static const int sizes[MIX_NMODEL]={
+        4*5,            /* 0 bias ch x nodegrp */
+        4*729*5,        /* 1 grad729 */
+        4*125*64,       /* 2 coarse grad x node */
+        4*8*4*64,       /* 3 activity x prevres x node */
+        4*7*7*5,        /* 4 neighbor signed-res bk */
+        4*16*64,        /* 5 prev-channel mag/sign x node */
+        4*4*4*5,        /* 6 prevval x alpha */
+        262144,         /* 7 hash exact neighbors */
+        131072,         /* 8 hash neighbor residuals */
+        4*7*5,          /* 9 token type */
+        4*8*64,         /* 10 local activity EMA x node */
+        4*16*64,        /* 11 neighbor-equality pattern x node */
+        4*7*7*5,        /* 12 (W-pred)x(N-pred) signed bk */
+        4*7*7*5,        /* 13 (NW-pred)x(NE-pred) signed bk */
+        4*8*5,          /* 14 zero-residual run bk */
+        262144};        /* 15 hash exact (W,N,prevval) */
+    static const int s0s[MIX_NMODEL]={3,4,4,4,4,4,3,3,3,3,4,4,4,4,3,3};
+    static const int smaxs[MIX_NMODEL]={7,7,7,7,6,7,6,5,5,6,7,7,6,6,6,5};
+    for(int i=0;i<MIX_NMODEL;i++){
+        int s0=s0s[i]+da; if(s0<2)s0=2;
+        int sm=smaxs[i]+da; if(sm<s0)sm=s0;
+        int sz=sizes[i];
+        if((c->flags&64)&&(i==7||i==8||i==15)){
+            sz=(i==8)?524288:1048576; s0=2; sm=4; }
+        mix_tab_init(&s->tab[i],sz,s0,sm); }
+    s->weights=malloc(sizeof(int16_t)*160*MIX_NMODEL);
+    for(int i=0;i<160;i++) for(int j=0;j<MIX_NMODEL;j++)
+        s->weights[i*MIX_NMODEL+j]=(int16_t)(mix_w_prior[j]>>c->wsh);
+    mix_tab_init(&s->apm,160*33,5,7);
+    for(int i=0;i<160;i++) for(int j=0;j<33;j++)
+        s->apm.p[i*33+j]=(uint16_t)mix_squash((j-16)*128);
+    mix_tab_init(&s->tok,28*8,2,5);
+    mix_tab_init(&s->val,8*64,2,5);
+    mix_tab_init(&s->esc,40,2,5);
+    for(int i=0;i<32;i++) s->resid_ema[i]=64;
+    if(c->flags&128){ s->jset=calloc((size_t)32768*32,4);
+                       s->jsz=calloc(32768,1); }
+    if(c->flags&256){ s->cset=calloc((size_t)4*16384*32,2);
+                       s->csz=calloc((size_t)4*16384,1); }
+    mix_tab_init(&s->cache,4*4096,2,5);
+    for(int i=0;i<4;i++) s->ema[i]=16; }
+static void mix_state_free(MixState*s){
+    for(int i=0;i<MIX_NMODEL;i++) mix_tab_free(&s->tab[i]);
+    free(s->weights);
+    mix_tab_free(&s->apm); mix_tab_free(&s->tok);
+    mix_tab_free(&s->val); mix_tab_free(&s->cache);
+    mix_tab_free(&s->esc); free(s->jset); free(s->jsz);
+    free(s->cset); free(s->csz); }
+
+/* per-residual context (causal, decoder-computable) */
+typedef struct {
+    int ch,node,nodegrp,prefix,tok;
+    int grad,coarse,act,prevres,prevch,prevval,alpha_bk;
+    int ews,ens,eqpat,local;
+    int ap,bp,cp,dp,runbk,pred,sign,feat[6];
+    uint32_t hash1,hash2,hash3; int big_hash;
+} MixCtx;
+static int mix_bk8(int e){ return e==0?0:e==1?1:e<=3?2:e<=7?3:e<=15?4:
+                                  e<=31?5:e<=63?6:7; }
+static int mix_bk4(int e){ return e==0?0:e<=2?1:e<=8?2:3; }
+static int mix_sbk7(int r){ /* signed residual bucket -3..3 -> 0..6 */
+    int m=r<0?-r:r; int b=m==0?0:m<=2?1:m<=8?2:3;
+    return r<0?3-b:3+b; }
+static uint32_t mix_hash32(uint32_t x){
+    x*=0x9E3779B1u; x^=x>>13; x*=0xC2B2AE35u; x^=x>>16; return x; }
+static void mix_model_keys(const MixCtx*c,int keys[MIX_NMODEL]){
+    int ch=c->ch, ng=c->nodegrp, nd=c->node;
+    keys[0]=ch*5+ng;
+    keys[1]=(ch*729+c->grad)*5+ng;
+    keys[2]=(ch*125+c->coarse)*64+nd;
+    keys[3]=((ch*8+c->act)*4+c->prevres)*64+nd;
+    keys[4]=((ch*7+c->ews)*7+c->ens)*5+ng;
+    keys[5]=(ch*16+c->prevch)*64+nd;
+    keys[6]=((ch*4+c->prevval)*4+c->alpha_bk)*5+ng;
+    keys[7]=(int)((c->hash1^(uint32_t)(ng*0x9E3779B1u)^(uint32_t)(c->prefix*0x85EBCA6Bu))&(c->big_hash?1048575u:262143u));
+    keys[8]=(int)((c->hash2^(uint32_t)(ng*0xC2B2AE35u)^(uint32_t)(c->prefix*0x27D4EB2Fu))&(c->big_hash?524287u:131071u));
+    keys[9]=(ch*7+c->tok)*5+ng;
+    keys[10]=(ch*8+c->local)*64+nd;
+    keys[11]=(ch*16+c->eqpat)*64+nd;
+    keys[12]=((ch*7+c->ap)*7+c->bp)*5+ng;
+    keys[13]=((ch*7+c->cp)*7+c->dp)*5+ng;
+    keys[14]=(ch*8+c->runbk)*5+ng;
+    keys[15]=(int)((c->hash3^(uint32_t)(ng*0x9E3779B1u)^(uint32_t)(c->prefix*0x85EBCA6Bu))&(c->big_hash?1048575u:262143u)); }
+
+/* arithmetic bit with explicit p12 (no adaptation here) */
+static void mix_enc_bit(Enc*e,int p,int bit){
+    if(p<1)p=1; if(p>4095)p=4095;
+    uint32_t bound=(e->range>>12)*(uint32_t)p;
+    if(bit){ e->low+=e->range-bound; e->range=bound; }
+    else e->range-=bound;
+    while(e->range<0x1000000u){ e->range<<=8; enc_shift(e); } }
+static int mix_dec_bit(Dec*d,int p){
+    if(p<1)p=1; if(p>4095)p=4095;
+    uint32_t bound=(d->range>>12)*(uint32_t)p;
+    int bit;
+    if(d->code>=d->range-bound){ bit=1; d->code-=d->range-bound;
+                                 d->range=bound; }
+    else { bit=0; d->range-=bound; }
+    while(d->range<0x1000000u){ d->range<<=8;
+        d->code=(d->code<<8)|dec_byte(d); }
+    return bit; }
+
+/* one mixed bit; enc!=NULL encodes *bit, else decodes into *bit.
+   cost (encoder only, may be NULL) accumulates -log2(p_bit). */
+static void mix_bit(MixState*s,const MixCtx*c,Enc*enc,Dec*dec,
+                    int *bit,double *cost){
+    int keys[MIX_NMODEL]; mix_model_keys(c,keys);
+    int logits[MIX_NMODEL];
+    int wctx=(s->cfg.flags&16)?(c->ch*5+c->nodegrp)*8+c->act
+                             :(c->ch*5+c->nodegrp)*4+(c->act>3?3:c->act);
+    int16_t *W=&s->weights[wctx*MIX_NMODEL];
+    int sum=0;
+    for(int i=0;i<MIX_NMODEL;i++){
+        if(!(s->cfg.mask&(1<<i))){ logits[i]=0; continue; }
+        logits[i]=mix_stretch(s->tab[i].p[keys[i]]);
+        sum+=W[i]*logits[i]; }
+    int logit=sum>>8;
+    int p_mix=mix_squash(logit);
+    int p=p_mix;
+    int apm_idx=0, apm_frac=0;
+    if(s->cfg.apm){
+        int x=logit+2048; if(x<0)x=0; if(x>4095)x=4095;
+        apm_idx=x>>7; if(apm_idx>31)apm_idx=31; apm_frac=x&127;
+        int p0=s->apm.p[wctx*33+apm_idx];
+        int p1=s->apm.p[wctx*33+apm_idx+1];
+        p=p0+(((p1-p0)*apm_frac)>>7); }
+    if(enc){ mix_enc_bit(enc,p,*bit);
+        if(cost){ double pb=(*bit?p:4096-p)/4096.0;
+                  *cost+=-log2(pb<1e-9?1e-9:pb); } }
+    else *bit=mix_dec_bit(dec,p);
+    s->nbits++;
+    int err=(*bit<<12)-p_mix;
+    for(int i=0;i<MIX_NMODEL;i++){
+        if(!(s->cfg.mask&(1<<i))) continue;
+        int dw=(int)(((int64_t)err*logits[i])>>s->cfg.lr);
+        int w=W[i]+dw;
+        if(w<-512)w=-512; if(w>1024)w=1024;
+        W[i]=(int16_t)w;
+        mix_tab_update(&s->tab[i],keys[i],*bit); }
+    if(s->cfg.apm){
+        mix_tab_update(&s->apm,wctx*33+apm_idx,*bit);
+        mix_tab_update(&s->apm,wctx*33+apm_idx+1,*bit); } }
+
+/* adaptive-table bit (token symbols) */
+static void mix_at_bit(MixState*s,MixTab*t,int idx,Enc*enc,Dec*dec,
+                       int *bit,double *cost){
+    int p=t->p[idx];
+    if(enc){ mix_enc_bit(enc,p,*bit);
+        if(cost){ double pb=(*bit?p:4096-p)/4096.0;
+                  *cost+=-log2(pb<1e-9?1e-9:pb); } }
+    else *bit=mix_dec_bit(dec,p);
+    s->nbits++;
+    mix_tab_update(t,idx,*bit); }
+
+/* residual: nonzero / sign / exponent-unary / mantissa.
+   Returns 0 ok, 1 invalid (decode). */
+static int mix_residual(MixState*s,MixCtx*c,Enc*enc,Dec*dec,int *r,
+                        double *cost){
+    if(s->cfg.flags&8){ /* hybrid-token tree + predicted extra bits */
+        c->prefix=1;
+        int m=enc?(*r>=0?2**r:-2**r-1):0;
+        int t=0,nb=0,e=0; uint32_t extra=0;
+        if(enc){ if(m<4)t=m;
+            else { while((1<<(e+1))<=m)e++; nb=e-2;
+                   extra=m&((1u<<nb)-1); t=4+(e-2)*4+((m>>nb)&3); } }
+        int lo=0,hi=64;
+        for(int pos=0;hi-lo>1;pos++){
+            int mid=(lo+hi)/2;
+            int bit=enc?(t>=mid):0;
+            c->node=pos; c->nodegrp=pos<4?pos:4;
+            mix_bit(s,c,enc,dec,&bit,cost);
+            c->prefix=(c->prefix<<1)|bit;
+            if(bit)lo=mid; else hi=mid; }
+        if(!enc){ t=lo;
+            if(t>=4){ e=2+(t-4)/4; nb=e-2; } }
+        for(int pos=0,j=nb-1;j>=0;j--,pos++){
+            int bit=enc?((extra>>j)&1):0;
+            c->node=16+(e<<2)+(pos<3?pos:3);
+            c->nodegrp=pos<2?3:4;
+            mix_bit(s,c,enc,dec,&bit,cost);
+            c->prefix=(c->prefix<<1)|bit;
+            if(!enc&&bit) extra|=1u<<j; }
+        if(!enc){
+            if(t<4)m=t;
+            else m=(int)(((4+((t-4)&3))<<nb)|extra);
+            if(m>2047) return 1;
+            *r=(m%2==0)?m/2:-(m/2)-1; }
+        return 0; }
+    c->prefix=1;
+    c->node=0; c->nodegrp=0;
+    int bit=enc?(*r!=0):0;
+    mix_bit(s,c,enc,dec,&bit,cost);
+    c->prefix=(c->prefix<<1)|bit;
+    if(!bit){ if(!enc)*r=0; return 0; }
+    c->node=1; c->nodegrp=1;
+    bit=enc?(*r>0):0;
+    mix_bit(s,c,enc,dec,&bit,cost);
+    c->prefix=(c->prefix<<1)|bit;
+    int sign=bit?1:-1;
+    int mag=enc?(*r<0?-*r:*r):0;
+    int e=0;
+    if(enc){ while((1<<(e+1))<=mag) e++; }
+    for(int k=1;k<=9;k++){
+        c->node=1+k; c->nodegrp=2;
+        bit=enc?(e>=k):0;
+        mix_bit(s,c,enc,dec,&bit,cost);
+        c->prefix=(c->prefix<<1)|bit;
+        if(!enc){ if(bit)e=k; else break; }
+        else if(e<k) break; }
+    if(!enc) mag=1<<e;
+    for(int pos=0,j=e-1;j>=0;j--,pos++){
+        c->node=16+(e<<2)+(pos<3?pos:3);
+        c->nodegrp=pos<2?3:4;
+        bit=enc?((mag>>j)&1):0;
+        mix_bit(s,c,enc,dec,&bit,cost);
+        c->prefix=(c->prefix<<1)|bit;
+        if(!enc&&bit) mag|=1<<j; }
+    if(!enc){ if(mag>1023) return 1; *r=sign*mag; }
+    return 0; }
+
+/* non-negative value via nonzero/exponent/mantissa on class table */
+static int mix_value(MixState*s,int cls,Enc*enc,Dec*dec,int *v,
+                     double *cost){
+    MixTab*t=&s->val; int base=cls*64;
+    int bit=enc?(*v!=0):0;
+    mix_at_bit(s,t,base+0,enc,dec,&bit,cost);
+    if(!bit){ if(!enc)*v=0; return 0; }
+    int e=0;
+    if(enc){ while((1<<(e+1))<=*v) e++; }
+    for(int k=1;k<=20;k++){
+        bit=enc?(e>=k):0;
+        mix_at_bit(s,t,base+1+(k<20?k:20),enc,dec,&bit,cost);
+        if(!enc){ if(bit)e=k; else break; }
+        else if(e<k) break; }
+    if(e>24) return 1;
+    int val=enc?*v:(1<<e);
+    for(int pos=0,j=e-1;j>=0;j--,pos++){
+        bit=enc?((val>>j)&1):0;
+        mix_at_bit(s,t,base+24+(pos<20?pos:20)+(e>8?16:0),enc,dec,&bit,cost);
+        if(!enc&&bit) val|=1<<j; }
+    if(!enc)*v=val;
+    return 0; }
+
+/* context for one channel of one pixel. planes = decoded-so-far
+   (encoder: full planes, only causal entries read). prev_r = coded
+   residual of previous channel this pixel (0 for ch0). tok = token
+   type carrying this residual. pred_at via globals g_tilemap/g_pred
+   set by caller to cfg values. */
+static int mix_pred_at(const MixCfg*c,int w,int x,int y,int ch){
+    if(c->tilepred&&g_tilemap){
+        int tw=(w+TILEP-1)/TILEP;
+        return g_tilemap[(y/TILEP)*tw+(x/TILEP)]; }
+    (void)ch; return c->pred; }
+static int mix_med_res_mag(int16_t**planes,int w,size_t i,int ch){
+    int x=(int)(i%w), y=(int)(i/w);
+    int16_t *pl=planes[ch];
+    int a=x?pl[i-1]:0, b=y?pl[i-w]:0, cc=(x&&y)?pl[i-w-1]:0;
+    int r=pl[i]-med(a,b,cc);
+    return r<0?-r:r; }
+static int mix_weighted_pred(int16_t**planes,int w,int h,size_t i,int ch,
+                             int a,int b,int cc,int d){
+    int x=(int)(i%w), y=(int)(i/w); (void)h;
+    int vals[4]={a,b,cc,d};
+    size_t pos[4]={x?i-1:i,y?i-(size_t)w:i,(x&&y)?i-(size_t)w-1:i,
+                   (y&&x+1<w)?i-(size_t)w+1:i};
+    long num=0,den=0;
+    for(int k=0;k<4;k++){
+        int err=(k==0&&!x)||(k==1&&!y)||(k==2&&!(x&&y))||(k==3&&(!y||x+1>=w))
+                ?64:mix_med_res_mag(planes,w,pos[k],ch);
+        int wgt=1024/(err+8);
+        num+=(long)wgt*vals[k]; den+=wgt; }
+    return (int)(num/den); }
+static int mix_lit_residual(const MixCfg*c,int16_t**planes,int w,int h,
+                            size_t i,int ch,int *sign_out){
+    int x=(int)(i%w), y=(int)(i/w);
+    int16_t *pl=planes[ch];
+    int a=x?pl[i-1]:0, b=y?pl[i-w]:0, cc=(x&&y)?pl[i-w-1]:0,
+        d=(y&&x+1<w)?pl[i-w+1]:b;
+    int sign; context_of(a,b,cc,d,&sign);
+    int e2=y>1?pl[i-2*w]:b, f2=x>1?pl[i-2]:a;
+    int pred=(c->flags&4)?mix_weighted_pred(planes,w,h,i,ch,a,b,cc,d)
+             :predict_var_ch(mix_pred_at(c,w,x,y,ch),ch,a,b,cc,d,e2,f2);
+    if(sign_out)*sign_out=sign;
+    (void)h;
+    return (pl[i]-pred)*sign; }
+static void mix_ctx_fill(MixState*s,int16_t**planes,int w,int h,size_t i,
+                         int ch,int prev_r,int tok,MixCtx*c){
+    const MixCfg*cfg=&s->cfg;
+    int x=(int)(i%w), y=(int)(i/w);
+    int16_t *pl=planes[ch];
+    int a=x?pl[i-1]:0, b=y?pl[i-w]:0, cc=(x&&y)?pl[i-w-1]:0,
+        d=(y&&x+1<w)?pl[i-w+1]:b;
+    int sign,grad=context_of(a,b,cc,d,&sign);
+    int e2=y>1?pl[i-2*w]:b, f2=x>1?pl[i-2]:a;
+    int pred=(cfg->flags&4)?mix_weighted_pred(planes,w,h,i,ch,a,b,cc,d)
+             :predict_var_ch(mix_pred_at(cfg,w,x,y,ch),ch,a,b,cc,d,e2,f2);
+    c->pred=pred; c->sign=sign;
+    /* neighbor literal residuals (causal) */
+    int rw=x?mix_lit_residual(cfg,planes,w,h,i-1,ch,NULL):0;
+    int rn=y?mix_lit_residual(cfg,planes,w,h,i-w,ch,NULL):0;
+    int rnw=(x&&y)?mix_lit_residual(cfg,planes,w,h,i-w-1,ch,NULL):rn;
+    int rne=(y&&x+1<w)?mix_lit_residual(cfg,planes,w,h,i-w+1,ch,NULL):rn;
+    int mx=rw<0?-rw:rw, t;
+    t=rn<0?-rn:rn; if(t>mx)mx=t;
+    t=rnw<0?-rnw:rnw; if(t>mx)mx=t;
+    t=rne<0?-rne:rne; if(t>mx)mx=t;
+    /* coarse gradient: q1,q2,q3 clipped to -2..2 (sign-canonical) */
+    int q1=quant_grad(d-b),q2=quant_grad(b-cc),q3=quant_grad(cc-a);
+    int first=q1?q1:(q2?q2:q3);
+    if(first<0){q1=-q1;q2=-q2;q3=-q3;}
+    if(q1>2)q1=2; if(q1<-2)q1=-2;
+    if(q2>2)q2=2; if(q2<-2)q2=-2;
+    if(q3>2)q3=2; if(q3<-2)q3=-2;
+    c->ch=ch; c->tok=tok; c->grad=grad;
+    c->big_hash=(cfg->flags&64)?1:0;
+    c->coarse=((q1+2)*5+(q2+2))*5+(q3+2);
+    c->act=mix_bk8(mx);
+    c->prevres=mix_bk4(ch?(prev_r<0?-prev_r:prev_r):(rw<0?-rw:rw));
+    int pm=ch?(prev_r<0?-prev_r:prev_r):(x?planes[0][i-1]:0);
+    c->prevch=mix_bk8(pm)*2+(ch?(prev_r>0):0);
+    int pv=ch==0?(x?planes[0][i-1]:0):planes[ch-1][i];
+    c->prevval=gctx_prevval_bk(ch,pv,cfg->xf);
+    int av=ch==0?(x?planes[0][i-1]:0):planes[0][i];
+    c->alpha_bk=av==0?0:av==255?3:(av<128?1:2);
+    c->ews=mix_sbk7(rw); c->ens=mix_sbk7(rn);
+    c->eqpat=(pred==a?1:0)|(pred==b?2:0)|(pred==cc?4:0)|(pred==d?8:0);
+    c->local=mix_bk8(s->ema[ch]>>4);
+    c->ap=mix_sbk7((a-pred)*sign); c->bp=mix_sbk7((b-pred)*sign);
+    c->cp=mix_sbk7((cc-pred)*sign); c->dp=mix_sbk7((d-pred)*sign);
+    c->runbk=mix_bk8(s->run[ch]);
+    uint32_t h3=(uint32_t)(a+512)*0x9E3779B1u^(uint32_t)(b+512)*0x85EBCA6Bu
+               ^(uint32_t)(pv+512)*0xC2B2AE35u^(uint32_t)(ch*0x165667B1u);
+    c->hash3=mix_hash32(h3);
+    uint32_t h1=(uint32_t)(a+512)*0x9E3779B1u^(uint32_t)(b+512)*0x85EBCA6Bu
+               ^(uint32_t)(cc+512)*0xC2B2AE35u^(uint32_t)(d+512)*0x27D4EB2Fu
+               ^(uint32_t)(ch*0x165667B1u)^(uint32_t)(pred+512)*0xD3A2646Cu;
+    c->hash1=mix_hash32(h1);
+    uint32_t h2=(uint32_t)(rw+512)*0x9E3779B1u^(uint32_t)(rn+512)*0x85EBCA6Bu
+               ^(uint32_t)(prev_r+512)*0xC2B2AE35u
+               ^(uint32_t)(ch*0x165667B1u)^(uint32_t)(grad*0x27D4EB2Fu);
+    c->hash2=mix_hash32(h2);
+    { int f[6]={a-b,b-cc,d-b,prev_r*sign,rw,rn};
+      for(int k=0;k<6;k++){ int v=f[k];
+          c->feat[k]=v>64?64:v<-64?-64:v; } }
+    c->node=0; c->nodegrp=0; c->prefix=1; }
+static int mix_corr(MixState*s,const MixCtx*c){
+    int corr=0;
+    if(s->cfg.flags&1) corr+=s->bias[c->ch*125+c->coarse]>>4;
+    if(s->cfg.flags&2){
+        int act4=c->act>3?3:c->act;
+        const int16_t*w=&s->lms_w[(c->ch*4+act4)*6];
+        int sum=0;
+        for(int k=0;k<6;k++) sum+=w[k]*c->feat[k];
+        corr+=sum>>8; }
+    if(corr>48)corr=48; if(corr<-48)corr=-48;
+    return corr; }
+static void mix_corr_update(MixState*s,const MixCtx*c,int resid_pd,int corr){
+    if(s->cfg.flags&1){
+        int16_t*b=&s->bias[c->ch*125+c->coarse];
+        *b=(int16_t)(*b+(((resid_pd<<4)-*b)>>5)); }
+    if(s->cfg.flags&2){
+        int act4=c->act>3?3:c->act;
+        int16_t*w=&s->lms_w[(c->ch*4+act4)*6];
+        int err=resid_pd-corr;
+        for(int k=0;k<6;k++){
+            int v=w[k]+((err*c->feat[k])>>11);
+            if(v>512)v=512; if(v<-512)v=-512;
+            w[k]=(int16_t)v; } } }
+static uint32_t mix_jbucket(uint32_t wpx,uint32_t npx){
+    return mix_hash32(wpx*0x9E3779B1u^npx*0x85EBCA6Bu)&32767u; }
+static int mix_cbucket(const MixState*s,int16_t**planes,int w,size_t i,int ch){
+    int x=(int)(i%w), y=(int)(i/w);
+    int a=x?planes[ch][i-1]:0, b=y?planes[ch][i-w]:0;
+    int pv=ch?planes[ch-1][i]:(x?planes[0][i-1]:0);
+    int km=(s->cfg.flags>>10)&3;
+    uint32_t hh;
+    if(km==1) hh=(uint32_t)(pv+512)*0x9E3779B1u^(uint32_t)(ch*0x165667B1u);
+    else if(km==2) hh=(uint32_t)(a+512)*0x9E3779B1u^(uint32_t)(b+512)*0x85EBCA6Bu
+                     ^(uint32_t)(pv+512)*0xC2B2AE35u^(uint32_t)(ch*0x165667B1u);
+    else if(km==3) hh=(uint32_t)(b+512)*0x9E3779B1u^(uint32_t)(ch*0x165667B1u);
+    else hh=(uint32_t)(a+512)*0x9E3779B1u^(uint32_t)(b+512)*0x85EBCA6Bu
+           ^(uint32_t)(ch*0x165667B1u);
+    return (int)(mix_hash32(hh)&16383u); }
+static void mix_joint_update(MixState*s,uint32_t wpx,uint32_t npx,
+                             uint32_t pxval);
+static void mix_ema_update(MixState*s,int16_t**planes,int w,int h,size_t i,
+                           const uint32_t*pxarr){
+    for(int ch=0;ch<NCH;ch++){
+        int r=mix_lit_residual(&s->cfg,planes,w,h,i,ch,NULL);
+        int mag=r<0?-r:r;
+        s->ema[ch]+=((mag<<4)-s->ema[ch])>>5;
+        s->run[ch]=r==0?(s->run[ch]<255?s->run[ch]+1:255):0; }
+    if(s->jset){
+        int x=(int)(i%w), y=(int)(i/w);
+        mix_joint_update(s,x?pxarr[i-1]:0,y?pxarr[i-w]:0,pxarr[i]); }
+    if(s->cset) for(int ch=0;ch<NCH;ch++){
+        int bk=mix_cbucket(s,planes,w,i,ch);
+        int16_t *set=&s->cset[((size_t)ch*16384+bk)*32];
+        uint8_t *sz=&s->csz[(size_t)ch*16384+bk];
+        int16_t v=planes[ch][i]; int idx=-1;
+        for(int j=0;j<*sz;j++) if(set[j]==v){ idx=j; break; }
+        if(idx>=0){ memmove(&set[1],&set[0],sizeof(int16_t)*idx);
+                    set[0]=v; }
+        else { int mv=*sz<32?*sz:31;
+               memmove(&set[1],&set[0],sizeof(int16_t)*mv);
+               set[0]=v; if(*sz<32)(*sz)++; } }
+    (void)pxarr; }
+static void mix_joint_update(MixState*s,uint32_t wpx,uint32_t npx,
+                             uint32_t pxval){
+    if(!s->jset) return;
+    uint32_t bk=mix_jbucket(wpx,npx);
+    uint32_t *set=&s->jset[(size_t)bk*32];
+    uint8_t *sz=&s->jsz[bk];
+    int idx=-1;
+    for(int j=0;j<*sz;j++) if(set[j]==pxval){ idx=j; break; }
+    if(idx>=0){ memmove(&set[1],&set[0],sizeof(uint32_t)*idx);
+                set[0]=pxval; }
+    else { int mv=*sz<32?*sz:31;
+           memmove(&set[1],&set[0],sizeof(uint32_t)*mv);
+           set[0]=pxval; if(*sz<32)(*sz)++; } }
+
+/* token-type unary tree: 2,0,1,3,4,5,6 */
+static const int mix_tok_order[7]={2,0,1,3,4,5,6};
+static void mix_toktype(MixState*s,int prev_tok,int gb,Enc*enc,Dec*dec,
+                        int *tok,double *cost){
+    int base=(prev_tok*4+gb)*8;
+    for(int k=0;k<6;k++){
+        int bit=enc?(*tok==mix_tok_order[k]):0;
+        mix_at_bit(s,&s->tok,base+k,enc,dec,&bit,cost);
+        if(bit){ if(!enc)*tok=mix_tok_order[k]; return; } }
+    if(!enc)*tok=6; }
+
+/* encode events (from g_parse) with the mixer. lit_cost_out (n floats,
+   may be NULL) receives per-pixel residual bit cost for literal/copy/
+   sym pixels, -1 elsewhere. Returns payload (cfg+tilemap+adapter+
+   stream), caller frees. */
+static uint8_t *mix_encode_events(GPrep*g,GEvent*ev,size_t nev,
+                                  const MixCfg*cfg,size_t*out_len,
+                                  float*lit_cost_out,GCosts*gc_assumed,
+                                  double tok_delta[7],long tok_cnt[7]){
+    int w=g->w,h=g->h; size_t n=g->n;
+    MixState s; mix_state_init(&s,cfg,w,h);
+    Enc e={0}; e.range=0xFFFFFFFFu; e.cache=0; e.cache_len=1;
+    if(lit_cost_out) for(size_t i=0;i<n;i++) lit_cost_out[i]=-1;
+    int pt=2; size_t pos=0;
+    for(size_t ei=0;ei<nev;ei++){
+        GEvent*E=&ev[ei];
+        int tok=E->type;
+        double oc=0;
+        double assumed=gc_assumed?gc_assumed->tok[pt*4+g->gb[pos]][tok]:0;
+        mix_toktype(&s,pt,g->gb[pos],&e,NULL,&tok,&oc);
+        if(E->type==0||E->type==4){
+            int cls=g_dist_class(E->dist,w);
+            int far=cls==10;
+            if(gc_assumed) assumed+=gc_assumed->distcls[cls]
+                +hyb_cost(far?gc_assumed->len_far:gc_assumed->len_near,
+                          gc_assumed->a_len,E->len-1);
+            mix_at_bit(&s,&s.val,5*64+0,&e,NULL,&far,&oc);
+            if(!far){ int node=1;
+                for(int b=3;b>=0;b--){ int bit=(cls>>b)&1;
+                    mix_at_bit(&s,&s.val,5*64+node,&e,NULL,&bit,&oc);
+                    node=node*2+bit; } }
+            int lv=E->len-1;
+            mix_value(&s,far?1:0,&e,NULL,&lv,&oc);
+            if(far){
+                int dy=E->dist/w, dx=E->dist%w;
+                if(dx>w/2){ dx-=w; dy+=1; }
+                int zz=dx>=0?dx*2:-dx*2-1;
+                if(gc_assumed) assumed+=hyb_cost(gc_assumed->distdy,
+                        gc_assumed->a_dy,dy)
+                    +hyb_cost(gc_assumed->distdx,gc_assumed->a_dx,zz);
+                mix_value(&s,2,&e,NULL,&dy,&oc);
+                mix_value(&s,3,&e,NULL,&zz,&oc); }
+            if(E->type==4){
+                for(int k=0;k<E->len;k++){
+                    size_t i=pos+k; double pc=0; int prev_r=0;
+                    for(int ch=0;ch<NCH;ch++){
+                        int sign; mix_lit_residual(cfg,g->planes,w,h,i,ch,&sign);
+                        int base=g->planes[ch][i-E->dist];
+                        int r=(g->planes[ch][i]-base)*sign;
+                        MixCtx c; mix_ctx_fill(&s,g->planes,w,h,i,ch,prev_r,4,&c);
+                        mix_residual(&s,&c,&e,NULL,&r,&pc);
+                        prev_r=r; }
+                    if(lit_cost_out) lit_cost_out[i]=(float)pc;
+                    mix_ema_update(&s,g->planes,w,h,i,g->px); } }
+            else for(int k=0;k<E->len;k++)
+                mix_ema_update(&s,g->planes,w,h,pos+k,g->px);
+            pos+=E->len;
+        } else if(E->type==1){
+            if(gc_assumed) assumed+=gc_assumed->cacheidx[E->cidx];
+            int node=1;
+            for(int b=cfg->cache_bits-1;b>=0;b--){
+                int bit=(E->cidx>>b)&1;
+                mix_at_bit(&s,&s.cache,g->gb[pos]*4096+node,&e,NULL,&bit,&oc);
+                node=node*2+bit; }
+            mix_ema_update(&s,g->planes,w,h,pos,g->px);
+            pos++;
+        } else if(E->type==3){
+            int v=E->cidx;
+            if(gc_assumed) assumed+=gc_assumed->mtfidx[v];
+            mix_value(&s,4,&e,NULL,&v,&oc);
+            mix_ema_update(&s,g->planes,w,h,pos,g->px);
+            pos++;
+        } else if(E->type==5||E->type==6){
+            int lv=E->len-1;
+            if(gc_assumed) assumed+=hyb_cost(gc_assumed->len_near,
+                                             gc_assumed->a_len,lv);
+            mix_value(&s,0,&e,NULL,&lv,&oc);
+            int kk=E->type-5;
+            for(int j=0;j<E->len;j++){
+                size_t i=pos+j; double pc=0; int prev_r=0;
+                for(int ch=0;ch<NCH;ch++){
+                    int sign; mix_lit_residual(cfg,g->planes,w,h,i,ch,&sign);
+                    int mm=g->m_sym[(i*2+kk)*4+ch];
+                    int res=(mm%2==0)?mm/2:-(mm/2)-1;
+                    int r=res*sign;
+                    MixCtx c; mix_ctx_fill(&s,g->planes,w,h,i,ch,prev_r,E->type,&c);
+                    mix_residual(&s,&c,&e,NULL,&r,&pc);
+                    prev_r=r; }
+                if(lit_cost_out) lit_cost_out[i]=(float)pc;
+                mix_ema_update(&s,g->planes,w,h,i,g->px); }
+            pos+=E->len;
+        } else { /* literal */
+            size_t i=pos; double pc=0; int prev_r=0; int joint_done=0;
+            if(cfg->flags&128){
+                int x=(int)(i%w), y=(int)(i/w);
+                uint32_t bk=mix_jbucket(x?g->px[i-1]:0,y?g->px[i-w]:0);
+                int idx=-1;
+                for(int j=0;j<s.jsz[bk];j++)
+                    if(s.jset[(size_t)bk*32+j]==g->px[i]){ idx=j; break; }
+                double est=0;
+                for(int ch=0;ch<NCH;ch++)
+                    est+=s.resid_ema[ch*8+g->gb[i]]/16.0;
+                int hit=idx>=0&&(1.0+1.2*log2(idx+1)<est);
+                mix_at_bit(&s,&s.esc,32+g->gb[i],&e,NULL,&hit,&pc);
+                if(hit){ mix_value(&s,6,&e,NULL,&idx,&pc);
+                         joint_done=1; } }
+            if(!joint_done) for(int ch=0;ch<NCH;ch++){
+                MixCtx c; mix_ctx_fill(&s,g->planes,w,h,i,ch,prev_r,2,&c);
+                int corr=mix_corr(&s,&c);
+                int resid_pd=g->planes[ch][i]-c.pred;
+                int r=(resid_pd-corr)*c.sign;
+                int hit=0;
+                if(cfg->flags&256){
+                    int bk=mix_cbucket(&s,g->planes,w,i,ch);
+                    int idx=-1;
+                    int16_t *set=&s.cset[((size_t)ch*16384+bk)*32];
+                    for(int j=0;j<s.csz[(size_t)ch*16384+bk];j++)
+                        if(set[j]==g->planes[ch][i]){ idx=j; break; }
+                    double est=s.resid_ema[ch*8+c.act]/16.0;
+                    hit=idx>=0&&(1.0+1.2*log2(idx+1)<est);
+                    mix_at_bit(&s,&s.esc,ch*8+c.act,&e,NULL,&hit,&pc);
+                    if(hit) mix_value(&s,7,&e,NULL,&idx,&pc); }
+                if(!hit){
+                    double pc0=pc;
+                    mix_residual(&s,&c,&e,NULL,&r,&pc);
+                    int *ema=&s.resid_ema[ch*8+c.act];
+                    *ema+=((int)((pc-pc0)*16)-*ema)>>4; }
+                mix_corr_update(&s,&c,resid_pd,corr);
+                prev_r=r; }
+            if(lit_cost_out) lit_cost_out[i]=(float)pc;
+            mix_ema_update(&s,g->planes,w,h,i,g->px);
+            pos++;
+        }
+        if(tok_delta){ tok_delta[E->type]+=oc-assumed;
+                       tok_cnt[E->type]++; }
+        pt=E->type;
+    }
+    for(int k=0;k<5;k++) enc_shift(&e);
+    /* payload header */
+    int tw=(w+TILEP-1)/TILEP, th=(h+TILEP-1)/TILEP;
+    size_t tile_len=cfg->tilepred?(size_t)tw*th:0;
+    size_t ad_len=cfg->adapter?32:0;
+    size_t total=16+tile_len+ad_len+e.out_len;
+    uint8_t *out=malloc(total);
+    out[0]=cfg->xf; out[1]=cfg->pred; out[2]=cfg->tilepred;
+    out[3]=cfg->mtf; out[4]=cfg->cache_bits; out[5]=cfg->copy;
+    out[6]=cfg->lr; out[7]=cfg->mask&0xFF; out[8]=(cfg->mask>>8)&0xFF;
+    out[9]=cfg->apm; out[10]=cfg->adapt; out[11]=cfg->adapter;
+    out[12]=cfg->wsh; out[13]=cfg->flags&0xFF;
+    out[14]=(cfg->flags>>8)&0xFF; out[15]=0;
+    if(tile_len) memcpy(out+16,g_tilemap,tile_len);
+    if(ad_len){ uint8_t*q=out+16+tile_len;
+        for(int ch=0;ch<4;ch++){
+            for(int r=0;r<6;r++) q[ch*8+r]=(uint8_t)(int8_t)g_adapter_w[ch][r];
+            q[ch*8+6]=g_adapter_w[ch][6]&0xFF;
+            q[ch*8+7]=(g_adapter_w[ch][6]>>8)&0xFF; } }
+    memcpy(out+16+tile_len+ad_len,e.out,e.out_len);
+    free(e.out);
+    mix_state_free(&s);
+    *out_len=total;
+    return out; }
+
+/* one config trial: prep, parse (heuristic -> rANS costs -> mixer
+   costs), mixer-encode, keep best. Globals saved/restored by caller
+   wrapper mix_encode. */
+static uint8_t *mix_encode_cfg(uint32_t*px,int w,int h,const MixCfg*cfg0,
+                               size_t*out_len){
+    MixCfg cfg=*cfg0;
+    g_xform=cfg.xf; g_pred=cfg.pred; g_mtf_size=cfg.mtf;
+    g_cache_bits=cfg.cache_bits; g_tilepred_want=cfg.tilepred;
+    g_tilepred_ch=0; g_tree_want=0; g_tree=0; g_gctx=0; g_gctx_fold=0;
+    g_copy_sep=0; g_nbucket=4; g_allow_copy=cfg.copy;
+    g_adapter_want=(cfg.flags&32)?1:0; g_palette=0;
+    int sv_fast=g_fast;
+    if(cfg.flags&32) g_fast=0;
+    GPrep g; g_prep(&g,px,w,h);
+    g_fast=sv_fast;
+    g.leaf=NULL;
+    cfg.adapter=0;
+    if(g_adapter){
+        if(cfg.pred==17) cfg.adapter=1;
+        else if(g_tilepred) for(size_t q=0;q<g_tilemap_len;q++)
+            if(g_tilemap[q]==17){ cfg.adapter=1; break; } }
+    uint8_t *best=NULL; size_t best_len=0;
+    float *lit_cost=malloc(sizeof(float)*(g.n?g.n:1));
+    /* pass 1: heuristic parse -> rANS costs -> parse -> mixer */
+    GCosts gc; g_costs_from(&g,NULL,&gc);
+    size_t nev; GEvent*ev=g_parse(&g,&gc,&nev);
+    AnsCosts ac; size_t blen;
+    uint8_t *bp=g_build(&g,ev,nev,8,&blen,&ac); free(bp); free(ev);
+    g_costs_from(&g,&ac,&gc);
+    int passes=hp_env_int("HP_MIXG_PASSES",hp_tier_env()==0?3:2);
+    if(passes<1)passes=1; if(passes>4)passes=4;
+    for(int pass=0;pass<passes;pass++){
+        ev=g_parse(&g,&gc,&nev);
+        double tok_delta[7]={0}; long tok_cnt[7]={0};
+        size_t len;
+        uint8_t *p=mix_encode_events(&g,ev,nev,&cfg,&len,lit_cost,
+                                     &gc,tok_delta,tok_cnt);
+        free(ev);
+        if(!best||len<best_len){ free(best); best=p; best_len=len; }
+        else free(p);
+        if(pass+1>=passes) break;
+        /* reparse with measured mixer literal + token-overhead costs
+           (scaled fill for pixels that were not literal/copy/sym) */
+        double sum_m=0,sum_a=0; long cnt=0;
+        for(size_t i=0;i<g.n;i++) if(lit_cost[i]>=0){
+            sum_m+=lit_cost[i]; sum_a+=g.lit_cost[i]; cnt++; }
+        double scale=(cnt&&sum_a>0)?sum_m/sum_a:1.0;
+        for(size_t i=0;i<g.n;i++)
+            g.lit_cost[i]=lit_cost[i]>=0?lit_cost[i]
+                                         :(float)(g.lit_cost[i]*scale);
+        for(int t=0;t<7;t++) if(tok_cnt[t]>20){
+            double d=tok_delta[t]/tok_cnt[t];
+            if(d<-2)d=-2; if(d>4)d=4;
+            for(int q=0;q<28;q++) gc.tok[q][t]+=(float)d; }
+    }
+    g_free_costs(&ac);
+    free(lit_cost);
+    for(int c=0;c<NCH;c++) free(g.planes[c]);
+    free(g.m); free(g.ctx); free(g.gb); free(g.lit_cost);
+    free(g.m_copy); free(g.copy_prefix); free(g.leaf);
+    free(g.m_sym); free(g.sym_prefix); free(g.prop);
+    *out_len=best_len;
+    return best; }
+
+static uint8_t *mix_encode(uint32_t*px,int w,int h,size_t*out_len){
+    /* save globals we perturb; restore after (tournament safety) */
+    int sv_xf=g_xform,sv_pred=g_pred,sv_mtf=g_mtf_size,sv_cb=g_cache_bits;
+    int sv_tpw=g_tilepred_want,sv_tp=g_tilepred,sv_tpc=g_tilepred_ch;
+    int sv_trw=g_tree_want,sv_tr=g_tree,sv_gctx=g_gctx,sv_fold=g_gctx_fold;
+    int sv_cs=g_copy_sep,sv_nb=g_nbucket,sv_ac=g_allow_copy;
+    int sv_aw=g_adapter_want,sv_ad=g_adapter,sv_pal=g_palette;
+    uint8_t *sv_tilemap=g_tilemap; size_t sv_tilemap_len=g_tilemap_len;
+    int sv_adapter_w[4][7]; memcpy(sv_adapter_w,g_adapter_w,sizeof(sv_adapter_w));
+    hp_g_shared_reset();
+    g_tilemap=NULL; g_tilemap_len=0;
+    int present=0; MixCfg env_cfg=mix_cfg_env(&present);
+    /* flags: 64 big/fast hash, 32 force adapter fit, 4 weighted pred.
+       Measured (sweep2/3): xf0 best mirror/alpha-photo, xf1 best
+       some alpha, weighted best alpha-photo xf1, set layers (128/256)
+       KILL (DP tokens already took the hits), bias/LMS KILL as
+       implemented, token-tree KILL, finer APM KILL. */
+    static const MixCfg trials[]={
+        {0,0,1,128,10,0,16,0xFFFF,1,0,0,1,96},   /* YCoCg tile */
+        {1,0,1,128,10,0,16,0xFFFF,1,0,0,1,96},   /* SG tile */
+        {0,0,1,128,10,0,16,0xFFFF,1,0,0,1,100},  /* YCoCg weighted */
+        {2,0,1,128,10,0,16,0xFFFF,1,0,0,1,96},   /* RGB tile */
+    };
+    int ntr=present?1:hp_env_int("HP_MIXG_TRIALS",
+                                 hp_tier_env()==0?4:2);
+    if(ntr<1)ntr=1;
+    if(ntr>4)ntr=4;
+    uint8_t *best=NULL; size_t best_len=0;
+    for(int ti=0;ti<ntr;ti++){
+        const MixCfg*c=present?&env_cfg:&trials[ti];
+        if(!mix_cfg_valid(c)) continue;
+        size_t len=0;
+        uint8_t *p=mix_encode_cfg(px,w,h,c,&len);
+        fprintf(stderr,"cand mixg trial%d xf%d tp%d size=%zu\n",
+                ti,c->xf,c->tilepred,p?len+9:0);
+        if(p&&(!best||len<best_len)){ free(best); best=p; best_len=len; }
+        else free(p);
+        /* shared match/cache candidates are pixel-only: keep across
+           trials unless cache_bits changed (all trials 10) */
+    }
+    hp_g_shared_reset();
+    free(g_tilemap);
+    g_xform=sv_xf; g_pred=sv_pred; g_mtf_size=sv_mtf; g_cache_bits=sv_cb;
+    g_tilepred_want=sv_tpw; g_tilepred=sv_tp; g_tilepred_ch=sv_tpc;
+    g_tree_want=sv_trw; g_tree=sv_tr; g_gctx=sv_gctx; g_gctx_fold=sv_fold;
+    g_copy_sep=sv_cs; g_nbucket=sv_nb; g_allow_copy=sv_ac;
+    g_adapter_want=sv_aw; g_adapter=sv_ad; g_palette=sv_pal;
+    g_tilemap=sv_tilemap; g_tilemap_len=sv_tilemap_len;
+    memcpy(g_adapter_w,sv_adapter_w,sizeof(sv_adapter_w));
+    memset(color_cache,0,sizeof(color_cache));
+    *out_len=best_len;
+    return best; }
+
+static int mix_decode(const uint8_t*data,size_t len,uint32_t*px,int w,int h){
+    if(len<16) return 1;
+    MixCfg cfg; cfg.xf=data[0]; cfg.pred=data[1]; cfg.tilepred=data[2];
+    cfg.mtf=data[3]; cfg.cache_bits=data[4]; cfg.copy=data[5];
+    cfg.lr=data[6]; cfg.mask=data[7]|(data[8]<<8); cfg.apm=data[9];
+    cfg.adapt=data[10]; cfg.adapter=data[11];
+    cfg.wsh=data[12]; cfg.flags=data[13]|(data[14]<<8);
+    if(!mix_cfg_valid(&cfg)) return 1;
+    int tw=(w+TILEP-1)/TILEP, th=(h+TILEP-1)/TILEP;
+    size_t tile_len=cfg.tilepred?(size_t)tw*th:0;
+    size_t ad_len=cfg.adapter?32:0;
+    if(len<16+tile_len+ad_len) return 1;
+    /* globals for pred_at / planes conversion */
+    g_xform=cfg.xf; g_pred=cfg.pred; g_mtf_size=cfg.mtf;
+    g_cache_bits=cfg.cache_bits; g_tilepred=cfg.tilepred;
+    g_tilepred_ch=0; g_tree=0; g_gctx=0;
+    free(g_tilemap); g_tilemap=NULL; g_tilemap_len=0;
+    if(tile_len){ g_tilemap=malloc(tile_len);
+        memcpy(g_tilemap,data+16,tile_len); g_tilemap_len=tile_len;
+        for(size_t q=0;q<tile_len;q++) if(g_tilemap[q]>17) return 1; }
+    if(ad_len){ const uint8_t*q=data+16+tile_len;
+        for(int ch=0;ch<4;ch++){
+            for(int r=0;r<6;r++) g_adapter_w[ch][r]=(int8_t)q[ch*8+r];
+            g_adapter_w[ch][6]=(int16_t)(q[ch*8+6]|(q[ch*8+7]<<8)); }
+        g_adapter=1; }
+    size_t n=(size_t)w*h;
+    int16_t *planes[NCH];
+    for(int c=0;c<NCH;c++) planes[c]=calloc(n?n:1,2);
+    MixState s; mix_state_init(&s,&cfg,w,h);
+    Dec d; dec_init(&d,data+16+tile_len+ad_len,len-16-tile_len-ad_len);
+    memset(color_cache,0,sizeof(color_cache));
+    g_init_near(w);
+    uint32_t mtf[256]; int mtf_n=0;
+    int pt=2; size_t i=0; int rc=1;
+    while(i<n){
+        int x=(int)(i%w), y=(int)(i/w);
+        int16_t *ply=planes[1];
+        int ay=x?ply[i-1]:0, by=y?ply[i-w]:0, cy=(x&&y)?ply[i-w-1]:0,
+            dy2=(y&&x+1<w)?ply[i-w+1]:by;
+        int g1=abs(dy2-by),g2=abs(by-cy),g3=abs(cy-ay);
+        int gm=g1>g2?(g1>g3?g1:g3):(g2>g3?g2:g3);
+        int gb=gm<=2?0:gm<=8?1:gm<=32?2:3;
+        int tok=0;
+        mix_toktype(&s,pt,gb,NULL,&d,&tok,NULL);
+        if(tok==0||tok==4){
+            int far=0;
+            mix_at_bit(&s,&s.val,5*64+0,NULL,&d,&far,NULL);
+            int cls=10;
+            if(!far){ int node=1; cls=0;
+                for(int b=3;b>=0;b--){ int bit=0;
+                    mix_at_bit(&s,&s.val,5*64+node,NULL,&d,&bit,NULL);
+                    node=node*2+bit; cls=(cls<<1)|bit; }
+                if(cls>9) goto done; }
+            int lv=0;
+            if(mix_value(&s,far?1:0,NULL,&d,&lv,NULL)) goto done;
+            int mlen=lv+1;
+            if(mlen<1||i+(size_t)mlen>n) goto done;
+            int dist;
+            if(far){
+                int dy=0,zz=0;
+                if(mix_value(&s,2,NULL,&d,&dy,NULL)) goto done;
+                if(mix_value(&s,3,NULL,&d,&zz,NULL)) goto done;
+                int dx=(zz%2==0)?zz/2:-(zz/2)-1;
+                dist=dy*w+dx;
+            } else dist=g_near_dists[cls];
+            if(dist<1||(size_t)dist>i) goto done;
+            for(int k=0;k<mlen;k++){
+                if(tok==0){
+                    px[i]=px[i-dist];
+                    px_to_planes_x(px[i],planes,i,cfg.xf);
+                } else {
+                    int16_t tmpbuf[4]; int16_t *tmp[NCH];
+                    for(int ch=0;ch<NCH;ch++) tmp[ch]=&tmpbuf[ch];
+                    px_to_planes_x(px[i-dist],tmp,0,cfg.xf);
+                    int prev_r=0;
+                    for(int ch=0;ch<NCH;ch++){
+                        int sign; mix_lit_residual(&cfg,planes,w,h,i,ch,&sign);
+                        MixCtx c; mix_ctx_fill(&s,planes,w,h,i,ch,prev_r,4,&c);
+                        int r=0;
+                        if(mix_residual(&s,&c,NULL,&d,&r,NULL)) goto done;
+                        planes[ch][i]=(int16_t)(tmpbuf[ch]+r*sign);
+                        prev_r=r; }
+                    px[i]=planes_to_px_x(planes,i,cfg.xf);
+                }
+                color_cache[cache_idx_of(px[i])]=px[i];
+                int mi=-1;
+                for(int j=0;j<mtf_n;j++) if(mtf[j]==px[i]){mi=j;break;}
+                if(mi>=0){memmove(&mtf[1],&mtf[0],sizeof(uint32_t)*mi);mtf[0]=px[i];}
+                else{int mv=mtf_n<cfg.mtf?mtf_n:cfg.mtf-1;
+                     memmove(&mtf[1],&mtf[0],sizeof(uint32_t)*mv);mtf[0]=px[i];
+                     if(mtf_n<cfg.mtf)mtf_n++;}
+                mix_ema_update(&s,planes,w,h,i,px);
+                i++; }
+        } else if(tok==1){
+            int node=1,cidx=0;
+            for(int b=cfg.cache_bits-1;b>=0;b--){ int bit=0;
+                mix_at_bit(&s,&s.cache,gb*4096+node,NULL,&d,&bit,NULL);
+                node=node*2+bit; cidx=(cidx<<1)|bit; }
+            px[i]=color_cache[cidx];
+            px_to_planes_x(px[i],planes,i,cfg.xf);
+            color_cache[cache_idx_of(px[i])]=px[i];
+            int mi=-1;
+            for(int j=0;j<mtf_n;j++) if(mtf[j]==px[i]){mi=j;break;}
+            if(mi>=0){memmove(&mtf[1],&mtf[0],sizeof(uint32_t)*mi);mtf[0]=px[i];}
+            else{int mv=mtf_n<cfg.mtf?mtf_n:cfg.mtf-1;
+                 memmove(&mtf[1],&mtf[0],sizeof(uint32_t)*mv);mtf[0]=px[i];
+                 if(mtf_n<cfg.mtf)mtf_n++;}
+            mix_ema_update(&s,planes,w,h,i,px);
+            i++;
+        } else if(tok==3){
+            int mi=0;
+            if(mix_value(&s,4,NULL,&d,&mi,NULL)) goto done;
+            if(mi>=mtf_n) goto done;
+            px[i]=mtf[mi];
+            px_to_planes_x(px[i],planes,i,cfg.xf);
+            color_cache[cache_idx_of(px[i])]=px[i];
+            memmove(&mtf[1],&mtf[0],sizeof(uint32_t)*mi); mtf[0]=px[i];
+            mix_ema_update(&s,planes,w,h,i,px);
+            i++;
+        } else if(tok==5||tok==6){
+            int lv=0;
+            if(mix_value(&s,0,NULL,&d,&lv,NULL)) goto done;
+            int mlen=lv+1;
+            if(mlen<1||i+(size_t)mlen>n) goto done;
+            for(int k=0;k<mlen;k++){
+                int jx=(int)(i%w), jy=(int)(i/w);
+                size_t src=tok==5?(size_t)jy*w+(w-1-jx)
+                                 :(size_t)(h-1-jy)*w+jx;
+                if(src>=i&&src!=i) { /* sym source must be decoded;
+                    encoder only emits on second half, src<i there;
+                    src==i is center column/row, residual vs itself
+                    is still well-defined only if px known -- reject */
+                    if(src>=i) goto done; }
+                int16_t tmpbuf[4]; int16_t *tmp[NCH];
+                for(int ch=0;ch<NCH;ch++) tmp[ch]=&tmpbuf[ch];
+                px_to_planes_x(px[src],tmp,0,cfg.xf);
+                int prev_r=0;
+                for(int ch=0;ch<NCH;ch++){
+                    int sign; mix_lit_residual(&cfg,planes,w,h,i,ch,&sign);
+                    MixCtx c; mix_ctx_fill(&s,planes,w,h,i,ch,prev_r,tok,&c);
+                    int r=0;
+                    if(mix_residual(&s,&c,NULL,&d,&r,NULL)) goto done;
+                    planes[ch][i]=(int16_t)(tmpbuf[ch]+r*sign);
+                    prev_r=r; }
+                px[i]=planes_to_px_x(planes,i,cfg.xf);
+                color_cache[cache_idx_of(px[i])]=px[i];
+                int mi=-1;
+                for(int j=0;j<mtf_n;j++) if(mtf[j]==px[i]){mi=j;break;}
+                if(mi>=0){memmove(&mtf[1],&mtf[0],sizeof(uint32_t)*mi);mtf[0]=px[i];}
+                else{int mv=mtf_n<cfg.mtf?mtf_n:cfg.mtf-1;
+                     memmove(&mtf[1],&mtf[0],sizeof(uint32_t)*mv);mtf[0]=px[i];
+                     if(mtf_n<cfg.mtf)mtf_n++;}
+                mix_ema_update(&s,planes,w,h,i,px);
+                i++; }
+        } else { /* literal */
+            int prev_r=0; int joint_done=0;
+            if(cfg.flags&128){
+                int hit=0;
+                mix_at_bit(&s,&s.esc,32+gb,NULL,&d,&hit,NULL);
+                if(hit){
+                    uint32_t bk=mix_jbucket(x?px[i-1]:0,y?px[i-w]:0);
+                    int idx=0;
+                    if(mix_value(&s,6,NULL,&d,&idx,NULL)) goto done;
+                    if(idx>=s.jsz[bk]) goto done;
+                    px[i]=s.jset[(size_t)bk*32+idx];
+                    px_to_planes_x(px[i],planes,i,cfg.xf);
+                    joint_done=1; } }
+            if(!joint_done) for(int ch=0;ch<NCH;ch++){
+                MixCtx c; mix_ctx_fill(&s,planes,w,h,i,ch,prev_r,2,&c);
+                int corr=mix_corr(&s,&c);
+                int r=0; int hit=0;
+                if(cfg.flags&256){
+                    mix_at_bit(&s,&s.esc,ch*8+c.act,NULL,&d,&hit,NULL);
+                    if(hit){
+                        int bk=mix_cbucket(&s,planes,w,i,ch);
+                        int idx=0;
+                        if(mix_value(&s,7,NULL,&d,&idx,NULL)) goto done;
+                        if(idx>=s.csz[(size_t)ch*16384+bk]) goto done;
+                        planes[ch][i]=s.cset[((size_t)ch*16384+bk)*32+idx];
+                        r=(planes[ch][i]-(c.pred+corr))*c.sign; } }
+                if(!hit){
+                    if(mix_residual(&s,&c,NULL,&d,&r,NULL)) goto done;
+                    planes[ch][i]=(int16_t)(c.pred+corr+r*c.sign); }
+                mix_corr_update(&s,&c,planes[ch][i]-c.pred,corr);
+                prev_r=r; }
+            px[i]=planes_to_px_x(planes,i,cfg.xf);
+            color_cache[cache_idx_of(px[i])]=px[i];
+            int mi=-1;
+            for(int j=0;j<mtf_n;j++) if(mtf[j]==px[i]){mi=j;break;}
+            if(mi>=0){memmove(&mtf[1],&mtf[0],sizeof(uint32_t)*mi);mtf[0]=px[i];}
+            else{int mv=mtf_n<cfg.mtf?mtf_n:cfg.mtf-1;
+                 memmove(&mtf[1],&mtf[0],sizeof(uint32_t)*mv);mtf[0]=px[i];
+                 if(mtf_n<cfg.mtf)mtf_n++;}
+            mix_ema_update(&s,planes,w,h,i,px);
+            i++;
+        }
+        pt=tok;
+    }
+    rc=0;
+done:
+    mix_state_free(&s);
+    for(int c=0;c<NCH;c++) free(planes[c]);
+    return rc; }
