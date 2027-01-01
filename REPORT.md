@@ -1215,3 +1215,34 @@ horizontal recurrence), val target <=2.36 pre-committed.
 5-10% all fronts NOT achieved. Pushed to github
 joshuagwatts/holopress lab/ for Grok (no corpus images/checkpoints/
 Kodak per-item rows). Install/site still Joshua go.
+
+## Image merge10 + copybit + learned v3 round 2026-12-31q (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts.
+(1) Merge10 (work-merge10): bitmix2 merged into merge9,
+renumbered hdr28->hdr30 (pattern-ctx/basis keep 28/29), plus
+copy-bit modeling (work-copybit cfg8, models 40-63 copy-only,
+12 trials). HP_MERGE10=1 archive tournament; plain/merge9
+byte-identical, compat 18/18. Full corpus SHA-256 exact
+hostile decode, never-worse vs merge9: archive 32 items
+4,412,988 vs 4,493,086 (-1.78%, 18W/14T/0L; bitmix2-only
+intermediate 4,437,374), fast 34 per-item identical
+6,055,263. Cathedral six archive 354,686 (-7.83% vs fm4).
+Holes vs fm4: flat-art-1 336,330 (+8.17%), screenshot
+245,842 (+1.30%), helix 57,361 (+4.04%). Copy bits were
+38.7% of flat-art-1; copyctx contexts (candidate color/pair
+hash, prev-hit/run, equality pattern, segment/color-age)
+cut every hole -1.45..-2.46% vs bitmix2. Cost: archive
+enc_cpu 3,441.9, dec 103.5, 12 trials gated items.
+(2) Learned v3 (work-learn3/learn_v3_*): >=0.27 bpsp lever
+identified (true PerLIC decoder-collected B value sets per
+exact (R,G), not neighbor sets) and implemented post-hoc,
+pre-committed, val first: Kodak int-sim 3.063 -> 2.575 bpsp
+(-0.487, gate <=2.80 PASSED, -10.7% vs cjxl 2.885), val
+2.629 -> 2.439. Honest caveat: Kodak Photo-CD lattice +
+host B head blind to exact (R,G) inflate gain; PerLIC
+general saving 0.79%; not a general -5% photo claim.
+Integer spec/roundtrip/C costing/broad corpus before any
+mainline claim; no Kodak re-eval for tuning.
+5-10% all fronts NOT achieved. Pushed to github
+joshuagwatts/holopress lab/ for Grok (no corpus images/
+checkpoints/Kodak per-item rows). Install/site Joshua go.
