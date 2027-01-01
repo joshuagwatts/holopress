@@ -1246,3 +1246,43 @@ mainline claim; no Kodak re-eval for tuning.
 5-10% all fronts NOT achieved. Pushed to github
 joshuagwatts/holopress lab/ for Grok (no corpus images/
 checkpoints/Kodak per-item rows). Install/site Joshua go.
+
+## Learned v3 broad + integer + bitmix3 round 2027-01-01r (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts.
+(1) Broad corpus (work-v3broad, pre-committed, Kodak not
+re-evaluated, 104 items): B value-set gain generalizes off
+Kodak lattice. OI val28 center256 -6.1%, center512 -8.1%;
+photo-drive -11.7%; alpha RGB -6.7%; screenshot -18.6%;
+cathedral6 -24.8%; flat -5.7%. Dead only on grain footage
+(+0.09%, switch rejects, forced exact +0.3% worse). Switch
+exact 98/98 non-grain, none 6/6 grain; coarse never wins.
+Host-blindness caveat stands (gain >> PerLIC general -0.79%;
+expect shrinkage if B head sees exact (R,G)). Tournament vs
+merge10 archive: host+sets still loses every comparable item
+(cathedral +57%, screenshot +64%, flat-art +19% bpsp-eq) —
+component worth keeping, not a rescue on current weights.
+(2) Integer spec (work-v3int/SPEC.md): trunk delivers CDF[257]
+uint16 TOT=32768, freq>=1 by construction; escape-flag +
+conditional factorization (no 256-CDF rebuild); eps Q14;
+sorted sets cap16 overflow freeze; direct-address store
+1.062MB. Roundtrip 29/29 SHA-256 exact (range coder, synthetic
++ val/photo crops, Python/C vectors byte-identical).
+Quantization tax exact mode +0.0005..+0.0017 bpsp ideal,
+end-to-end +0.0008..+0.0020. C set-layer decode 73-77ns/px
+direct (14k keys, ~12.5Mpx/s shared VM), 38-40 low-|V|,
+92-98 hash 1M keys; naive rebuild ~12x slower. Open: trunk
+fixed-point CDF evaluator spec still owed.
+(3) Bitmix3 (work-bitmix3, hdr31 cfg9, HP_BITMIX3=1; plain/
+merge10 exact path): archive 32 items 4,383,928 vs merge10
+4,412,988 (-0.66%, 19W/13T/0L, 32/32 SHA-256 exact hostile),
+enc_cpu 2,070.8 vs 3,441.9 (-39.8%), dec_cpu +17.4%.
+Cathedral six 347,570 (-9.68% vs fm4). Holes vs fm4:
+flat-art-1 332,386 (+6.91% was +8.17%), screenshot 243,426
+(+0.30% was +1.30%), helix 55,781 (+1.17% was +4.04%).
+Lever adaptation retune per stage class; trial prune 12->4
+corpus-exact with stated unseen-class risk. Compat 23/23,
+ASan/UBSan clean.
+5-10% all fronts NOT achieved. Next: merge bitmix3 as merge11
+candidate, trunk CDF spec + learned host scale/data, flat-art
+host. Pushed github joshuagwatts/holopress lab/ for Grok (no
+corpus images/checkpoints/Kodak rows). Install/site Joshua go.
