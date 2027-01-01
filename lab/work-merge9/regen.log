@@ -1,0 +1,51 @@
+patched pixbit.inc.c 28 hunks
+patched pixbit.inc.c decode-litres x4
+patched holopress6.c 1 hunks
+patched holopress6.c 5 hunks
+patched holopress6.c 9 hunks
+stage2 ok
+patched holopress6.c 9 hunks
+jlm2 patch ok
+patched holopress6.c 5 hunks
+elide hash ok
+patch_hostcost applied
+patched holopress6.c
+patched mixg.inc.c
+patched mixg.inc.c k3_encode (kodak4)
+patched /home/hatch/workspace/holopress/work-merge9/mixg.inc.c 19 hunks
+patched /home/hatch/workspace/holopress/work-merge9/holopress6.c 2 hunks
+patched holopress6.c 10 hunks
+patched mixg.inc.c 17 hunks
+patched holopress6.c 8 hunks
+patched mixg.inc.c 6 hunks
+patched pattern.inc.c 1 hunks
+patch_merge9 applied
+holopress6.c: In function 'rans_encode':
+holopress6.c:894:18: warning: argument 1 value '18446744073709551612' exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
+  894 |     uint8_t *out=malloc(total); size_t op=0;
+      |                  ^~~~~~~~~~~~~
+In file included from holopress6.c:100:
+/usr/include/stdlib.h:672:14: note: in a call to allocation function 'malloc' declared here
+  672 | extern void *malloc (size_t __size) __THROW __attribute_malloc__
+      |              ^~~~~~
+.refbuild/holopress6.c: In function 'rans_encode':
+.refbuild/holopress6.c:851:18: warning: argument 1 value '18446744073709551612' exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
+  851 |     uint8_t *out=malloc(total); size_t op=0;
+      |                  ^~~~~~~~~~~~~
+In file included from .refbuild/holopress6.c:100:
+/usr/include/stdlib.h:672:14: note: in a call to allocation function 'malloc' declared here
+  672 | extern void *malloc (size_t __size) __THROW __attribute_malloc__
+      |              ^~~~~~
+regen-built
+bab7981e66f87ba2c0cc368827e3ab7c  holopress6.c
+94487d52cb5d9bda8c2ad95b1c1005c9  cascade.inc.c
+69e173eefb373bce6bf350d980cec2c3  cath.inc.c
+18eae064a276d274992440f7dd1e7400  escmix.inc.c
+cfdd79db77b78d8e065ec9d265eeefa6  fitpred.inc.c
+f8846e5fd3a7d4fd36e3180841a838ed  flat2.inc.c
+50b358844cea8aa25b92089cdf384bb0  mixg.inc.c
+f87c7d4c4e6b4a7d42c9aa8aa9d15457  photo.inc.c
+45a158c40d7fde23caebdf1e8a822de0  vs2.inc.c
+c4910d5f5b5877ee1f4b3cbe6de1c888  pixbit.inc.c
+c835422d230a96f63b885e71a3039b04  holes.inc.c
+d0f22d890b13c6c7d4cdd8d7eea5ac62  pattern.inc.c

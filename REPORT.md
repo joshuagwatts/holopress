@@ -1127,3 +1127,48 @@ recurrent state/value sets, JPEG-vs-film-grain character), not
 data. 5-10% all fronts NOT achieved. Pushed to github
 joshuagwatts/holopress lab/ for Grok (manifest/results only, no
 corpus images/checkpoints). Install/site still Joshua go.
+
+## Image merge9 round 2026-12-31o (candidate only, no install/site push)
+Creator: Joshua Garrett Watts / Holowatts. Photo-first pattern
+round lanes merged into ONE candidate (work-merge9) on merge8
+base: hostcost (J adapt/K trials) + kodak4 (archive extra-xf) +
+pixbit2 (cfg subset/exact abort/hot loop) + jlm2 (fctx6) +
+pattern-ctx (hdr28) + pattern-basis (renumbered hdr29, internal
+ext256, archive-only). Pattern-dict/pattern-nl excluded (kill).
+HP_MERGE9=1 all lanes; plain/HP_MERGE8 byte-identical merge8
+(compat 47/47, regen byte-identical). Overlaps: hostcost trials
+reuse jlm2 plan — flat-art-1 fast 351,742 / archive 351,703
+hdr24, beats either lane alone (hostcost 352,247/352,255, jlm2
+357,416/357,366); pattern-ctx folds ext128/var1 into kodak3
+trial by replacement (no extra trial), kodak4 archive extras
+stay plain hdr27 min-selected (flat-ui-12 archive 86,687 exact
+lane size); basis gate tightened to measured isolation form
+(1 xf, 2 passes, mixg within 2%, >=2bpp, archive-only) after
+first bench showed lane defaults (2xf x 4 passes) costing
+flat-art-13 archive enc_cpu 115.8 vs 34.0 for a rejected trial
+(re-benched: helix 59,629 hdr29, flat-art-13 tie cpu 49.7);
+pixbit2 subset/abort at updated cur_best, sizes preserved.
+Full corpus hash-exact hostile decode, never-worse vs merge8:
+fast 34 items 6,055,263 vs 6,061,719 (-0.11%, 2W/32T/0L,
+enc_cpu 556.7 vs pub 524.5, dec 18.51 vs 17.82); archive 32
+items 4,493,086 vs 4,503,439 (-0.23%, 3/29/0, enc_cpu 1,271.2
+vs 1,152.1, dec 13.79 vs 12.10); edit identical. Wins:
+flat-art-1 both tiers, helix fast 63,034 hdr28 + archive
+59,629 hdr29 (basis, -2,913), flat-ui-12 archive. Cathedral
+six archive 364,561 (-5.26% vs fm4). Kodak fast all-24
+10,028,570 (+0.15% vs cjxl e9, held +0.47%, tune -0.16%,
+per-item identical to pattern-ctx lane, other lanes 0 trials);
+Kodak archive held-out 5,033,998 (-0.49% vs merge8, 10W/2T/0L,
+hdr29 basis wins 6/12 gate 10/12) = -0.18% AHEAD of cjxl e9
+held (merge8 +0.31% behind) — basis held+tournament measured
+never-worse, included archive-only; Kodak images not
+redistributed, aggregates only. Honest 5-10% gap status: NOT
+achieved on all fronts. Archive corpus -0.51% vs
+best-rival-per-item, fast ~-0.1%; Kodak fast +0.15% behind
+cjxl, archive held -0.18% ahead (not 5-10%). Holes vs fm4
+archive: flat-art-1 +13.12% (was +15.16%), screenshot +12.79%
+unchanged, helix +8.15% (was +13.43%), gradient +11.09%.
+Next: basis fast form at measured CPU, basis+ctx combined
+trial, hostcost plan-rebuild, screenshot host. Pushed to github
+joshuagwatts/holopress lab/ for Grok. Install/site still
+Joshua go.
