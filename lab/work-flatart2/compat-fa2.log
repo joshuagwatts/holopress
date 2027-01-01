@@ -1,0 +1,12 @@
+PASS merge11-dec flat-shapes cfg2,11,253,0,9,64,36,255,104,255 size=372 hdr3=32
+PASS merge11-dec cathedral-nave-helix cfg13,15,255,64,73,194,42,255,241,3 size=55537 hdr3=32
+PASS merge11-dec flat-shapes cfg15,15,255,0,201,66,42,239,241,3 size=211 hdr3=32
+PASS byte-ident flat-shapes plain-fast size=325/325
+PASS byte-ident flat-shapes merge10-fast size=325/325
+PASS byte-ident flat-shapes merge11-fast size=325/325
+PASS byte-ident flat-shapes merge10-archive-gated size=222/222
+PASS byte-ident cathedral-nave-helix plain-fast size=66933/66933
+PASS byte-ident cathedral-nave-helix merge10-fast size=63034/63034
+PASS byte-ident cathedral-nave-helix merge11-fast size=63034/63034
+PASS host-archive flat-shapes size=206 hdr3=31 enc_cpu=24.1 dec_cpu=0.45
+fails 0

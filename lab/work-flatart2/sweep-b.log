@@ -1,0 +1,10 @@
+tasks 8 skipped-done 0
+fh-paeth flat-art-1 322295 hdr 32 FAIL enc_cpu 20.302 dec_cpu None
+fh-grad flat-art-1 320842 hdr 32 FAIL enc_cpu 21.199 dec_cpu None
+fh-base1 flat-art-1 324190 hdr 32 FAIL enc_cpu 22.302 dec_cpu None
+fh-base2 flat-art-1 323727 hdr 32 FAIL enc_cpu 21.181 dec_cpu None
+fh-xf0 flat-art-1 318624 hdr 32 FAIL enc_cpu 21.469 dec_cpu None
+fh-xf3 flat-art-1 316934 hdr 32 FAIL enc_cpu 21.366 dec_cpu None
+fh-ols9 flat-art-1 319848 hdr 32 FAIL enc_cpu 20.039 dec_cpu None
+fh-mtf512 flat-art-1 343676 hdr 32 FAIL enc_cpu 22.944 dec_cpu None
+rows 8 pass 0

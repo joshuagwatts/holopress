@@ -1,0 +1,5 @@
+flat-shapes 2,11,253,0,9,64,36,255,104,255 size 372 enc_rc 0 dec_rc 0 sha_exact True err size 372
+ 
+cathedral-nave-helix 13,15,255,64,73,194,42,255,241,3 size 55537 enc_rc 0 dec_rc 0 sha_exact True err size 55537
+ 
+truncated-half dec_rc 1 err_tail 

@@ -1,0 +1,16 @@
+flat128: sha256 python==C True (289168 bytes)
+black: sha256 python==C True (38912 bytes)
+white: sha256 python==C True (38912 bytes)
+noise: sha256 python==C True (448512 bytes)
+checker: sha256 python==C True (151552 bytes)
+gradient: sha256 python==C True (2392064 bytes)
+tiny1x1: sha256 python==C True (272 bytes)
+tiny1x7: sha256 python==C True (1904 bytes)
+tiny7x1: sha256 python==C True (1136 bytes)
+train imgs 600 val imgs 40
+val0_c256: sha256 python==C True (9469952 bytes)
+val1_c256: sha256 python==C True (9469952 bytes)
+pointwise CDF == materialized CDF: OK (2000px x 3ch x 7 boundaries)
+roundtrip 16x16: sha_exact=True G/R stream 161+71B B stream 32B B stats {'applied': 252, 'hits': 252, 'applied_frac': 0.984375, 'hit_rate': 1.0, 'mean_nv_applied': 1.0, 'distinct_keys': 4, 'overflow_keys': 0}
+roundtrip 12x12: sha_exact=True G/R stream 119+71B B stream 86B B stats {'applied': 13, 'hits': 5, 'applied_frac': 0.09027777777777778, 'hit_rate': 0.38461538461538464, 'mean_nv_applied': 1.1538461538461537, 'distinct_keys': 131, 'overflow_keys': 0}
+ALL TESTS PASS

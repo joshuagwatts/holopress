@@ -1,0 +1,45 @@
+merge11ref partial archive (15 items, same-session cross-check) size diffs vs merge11 lane: none file_sha diffs: none
+archive32 merge12 vs merge11: n=32 new=4,362,702 old=4,370,569 delta=-7,867 (-0.180%) W/T/L=18/14/0 pass=32/32 enc_cpu=3260.7 vs 2388.8 (+36.5%) dec_cpu=147.7 vs 123.1 (+20.0%)
+  cathedral-deco-mandala: 63,336 vs 63,939 (-603) hdr32 enc 72.5 vs 48.7 dec 4.81 vs 4.21
+  cathedral-nave-coffer: 57,583 vs 58,027 (-444) hdr32 enc 68.4 vs 45.7 dec 4.71 vs 3.79
+  cathedral-nave-crypt: 57,477 vs 57,832 (-355) hdr32 enc 67.7 vs 45.7 dec 4.41 vs 3.84
+  cathedral-nave-curved: 59,509 vs 59,803 (-294) hdr32 enc 65.9 vs 46.5 dec 4.45 vs 3.23
+  cathedral-nave-helix: 55,484 vs 55,781 (-297) hdr32 enc 81.3 vs 59.6 dec 3.84 vs 3.34
+  cathedral-nave-mirror: 51,855 vs 52,188 (-333) hdr32 enc 68.0 vs 48.7 dec 4.54 vs 3.85
+  flat-art-1: 315,878 vs 319,027 (-3,149) hdr32 enc 273.4 vs 166.5 dec 19.61 vs 18.09
+  flat-art-13: 32,731 vs 33,041 (-310) hdr32 enc 88.9 vs 64.4 dec 3.63 vs 3.99
+  flat-logo-10: 68,736 vs 68,964 (-228) hdr32 enc 157.2 vs 102.0 dec 10.80 vs 9.67
+  flat-logo-11: 7,925 vs 7,966 (-41) hdr32 enc 43.0 vs 30.6 dec 2.88 vs 3.02
+  flat-logo-3: 21,666 vs 21,909 (-243) hdr32 enc 63.6 vs 46.1 dec 3.98 vs 3.20
+  flat-logo-7: 7,399 vs 7,430 (-31) hdr32 enc 29.6 vs 21.0 dec 1.77 vs 1.23
+  flat-logo-8: 2,664 vs 2,695 (-31) hdr32 enc 45.3 vs 40.9 dec 0.84 vs 0.71
+  flat-logo-alpha-2: 9,907 vs 10,041 (-134) hdr32 enc 43.7 vs 30.3 dec 2.76 vs 2.71
+  flat-logo-alpha-4: 391,579 vs 391,627 (-48) hdr32 enc 444.0 vs 212.4 dec 33.49 vs 22.83
+  flat-shapes: 204 vs 206 (-2) hdr32 enc 26.9 vs 23.4 dec 0.44 vs 0.49
+  flat-ui-12: 74,976 vs 76,018 (-1,042) hdr32 enc 381.1 vs 267.4 dec 13.47 vs 10.32
+  screenshot-1: 243,144 vs 243,426 (-282) hdr32 enc 272.5 vs 158.8 dec 21.70 vs 19.04
+cathedral 6: merge12=345,244 merge11=347,570 fm4=384,803
+  hole flat-art-1: merge12=315,878 merge11=319,027 fm4=310,913 (+1.60%)
+  hole screenshot-1: merge12=243,144 merge11=243,426 fm4=242,698 (+0.18%)
+  hole cathedral-nave-helix: merge12=55,484 merge11=55,781 fm4=55,135 (+0.63%)
+  hole cathedral-nave-mirror: merge12=51,855 merge11=52,188
+  hole flat-shapes: merge12=204 merge11=206
+  hole flat-ui-12: merge12=74,976 merge11=76,018
+fast34 merge12 vs merge11: n=34 new=5,967,301 old=6,055,263 delta=-87,962 (-1.453%) W/T/L=16/18/0 pass=34/34 enc_cpu=659.6 vs 546.0 (+20.8%) dec_cpu=62.3 vs 17.1 (+263.8%)
+  cathedral-deco-mandala: 66,971 vs 68,513 (-1,542) hdr33 enc 6.3 vs 4.9 dec 1.69 vs 0.12
+  cathedral-nave-coffer: 60,686 vs 61,245 (-559) hdr33 enc 6.1 vs 4.6 dec 1.43 vs 0.09
+  cathedral-nave-helix: 57,639 vs 63,034 (-5,395) hdr33 enc 9.9 vs 7.0 dec 1.42 vs 0.21
+  cathedral-nave-mirror: 54,239 vs 54,807 (-568) hdr33 enc 6.8 vs 4.1 dec 1.35 vs 0.08
+  flat-art-1: 340,204 vs 351,742 (-11,538) hdr33 enc 58.3 vs 41.3 dec 6.62 vs 0.72
+  flat-art-13: 34,340 vs 38,928 (-4,588) hdr33 enc 23.9 vs 18.9 dec 1.52 vs 0.78
+  flat-logo-10: 69,254 vs 72,046 (-2,792) hdr33 enc 46.5 vs 40.4 dec 6.80 vs 2.26
+  flat-logo-11: 8,021 vs 9,894 (-1,873) hdr33 enc 9.6 vs 6.8 dec 1.49 vs 0.56
+  flat-logo-3: 22,106 vs 23,417 (-1,311) hdr33 enc 14.1 vs 12.3 dec 2.02 vs 0.78
+  flat-logo-5: 2,990 vs 4,706 (-1,716) hdr33 enc 5.9 vs 4.8 dec 1.14 vs 0.31
+  flat-logo-7: 8,122 vs 8,725 (-603) hdr33 enc 6.7 vs 5.4 dec 0.70 vs 0.32
+  flat-logo-8: 2,686 vs 3,415 (-729) hdr33 enc 2.7 vs 2.0 dec 0.40 vs 0.15
+  flat-logo-alpha-2: 9,967 vs 12,896 (-2,929) hdr33 enc 8.9 vs 7.6 dec 1.69 vs 0.64
+  flat-logo-alpha-4: 393,060 vs 405,770 (-12,710) hdr33 enc 79.5 vs 52.6 dec 13.11 vs 1.63
+  flat-ui-12: 80,014 vs 90,957 (-10,943) hdr33 enc 127.2 vs 111.3 dec 6.14 vs 0.86
+  screenshot-1: 250,478 vs 278,644 (-28,166) hdr33 enc 46.4 vs 29.3 dec 7.89 vs 0.18
+fast hdr33 winners: [('cathedral-deco-mandala', 66971, 68513), ('cathedral-nave-coffer', 60686, 61245), ('cathedral-nave-helix', 57639, 63034), ('cathedral-nave-mirror', 54239, 54807), ('flat-art-1', 340204, 351742), ('flat-art-13', 34340, 38928), ('flat-logo-10', 69254, 72046), ('flat-logo-11', 8021, 9894), ('flat-logo-3', 22106, 23417), ('flat-logo-5', 2990, 4706), ('flat-logo-7', 8122, 8725), ('flat-logo-8', 2686, 3415), ('flat-logo-alpha-2', 9967, 12896), ('flat-logo-alpha-4', 393060, 405770), ('flat-ui-12', 80014, 90957), ('screenshot-1', 250478, 278644)]

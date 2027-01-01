@@ -1,0 +1,38 @@
+tasks 9 skipped-done 0
+fh-xf3 cathedral-nave-helix 70235 hdr 32 FAIL enc_cpu 5.715 dec_cpu None
+fh-xf3 flat-art-13 33429 hdr 32 FAIL enc_cpu 4.939 dec_cpu None
+fh-xf3 screenshot-1 246023 hdr 32 FAIL enc_cpu 27.57 dec_cpu None
+fh-xf3 cathedral-nave-mirror 71787 hdr 32 FAIL enc_cpu 5.453 dec_cpu None
+fh-xf3 flat-ui-12 83371 hdr 32 FAIL enc_cpu 15.026 dec_cpu None
+fh-xf3 cathedral-nave-curved 83732 hdr 32 FAIL enc_cpu 5.973 dec_cpu None
+fh-xf3 flat-shapes 370 hdr 32 FAIL enc_cpu 0.644 dec_cpu None
+fh-xf3 photo-ish 133856 hdr 32 FAIL enc_cpu 13.313 dec_cpu None
+fh-xf3 flat-logo-10 72589 hdr 32 FAIL enc_cpu 14.768 dec_cpu None
+rows 9 pass 0
+tasks 6 skipped-done 9
+t1bias-xf3 flat-art-1 322604 hdr 32 FAIL enc_cpu 16.768 dec_cpu None
+t1bias-xf3 screenshot-1 243586 hdr 32 FAIL enc_cpu 19.695 dec_cpu None
+t1bias-xf3 flat-art-13 32757 hdr 32 FAIL enc_cpu 3.94 dec_cpu None
+t0bias-xf3 flat-art-1 320212 hdr 32 FAIL enc_cpu 17.453 dec_cpu None
+t0bias-xf3 flat-art-13 33331 hdr 32 FAIL enc_cpu 4.197 dec_cpu None
+t0bias-xf3 screenshot-1 246498 hdr 32 FAIL enc_cpu 24.737 dec_cpu None
+rows 6 pass 0
+tasks 5 skipped-done 15
+t2bias-xf3 cathedral-nave-helix 55738 hdr 32 FAIL enc_cpu 3.529 dec_cpu None
+t2bias-xf3 cathedral-nave-curved 59741 hdr 32 FAIL enc_cpu 3.855 dec_cpu None
+t2bias-xf3 flat-logo-10 68944 hdr 32 FAIL enc_cpu 10.713 dec_cpu None
+t2bias-xf3 flat-art-1 333859 hdr 32 FAIL enc_cpu 18.869 dec_cpu None
+t2bias-xf3 cathedral-nave-mirror 53590 hdr 32 FAIL enc_cpu 3.867 dec_cpu None
+rows 5 pass 0
+tasks 4 skipped-done 20
+t3bias-xf3 cathedral-nave-mirror 52163 hdr 32 FAIL enc_cpu 4.932 dec_cpu None
+t3bias-xf3 flat-ui-12 75594 hdr 32 FAIL enc_cpu 13.454 dec_cpu None
+t3bias-xf3 flat-art-1 335181 hdr 32 FAIL enc_cpu 22.376 dec_cpu None
+t3bias-xf3 cathedral-nave-helix 56531 hdr 32 FAIL enc_cpu 4.577 dec_cpu None
+rows 4 pass 0
+tasks 4 skipped-done 24
+fh-xf0 cathedral-nave-helix 68478 hdr 32 FAIL enc_cpu 5.309 dec_cpu None
+fh-xf0 flat-art-13 33385 hdr 32 FAIL enc_cpu 4.529 dec_cpu None
+fh-xf0 screenshot-1 246023 hdr 32 FAIL enc_cpu 27.158 dec_cpu None
+fh-xf0 flat-ui-12 83635 hdr 32 FAIL enc_cpu 14.548 dec_cpu None
+rows 4 pass 0

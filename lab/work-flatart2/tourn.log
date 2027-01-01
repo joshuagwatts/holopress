@@ -1,0 +1,13 @@
+tasks 10 skipped-done 0
+tasks 10 skipped-done 0
+fa2-tourn cathedral-nave-helix 55537 hdr 32 PASS enc_cpu 34.893 dec_cpu 3.47
+fa2-tourn flat-art-13 32752 hdr 32 PASS enc_cpu 34.311 dec_cpu 3.825
+fa2-tourn flat-art-1 315878 hdr 32 PASS enc_cpu 169.678 dec_cpu 21.397
+fa2-tourn screenshot-1 243426 hdr 31 PASS enc_cpu 190.972 dec_cpu 20.632
+fa2-tourn cathedral-nave-mirror 52076 hdr 32 PASS enc_cpu 35.179 dec_cpu 4.115
+fa2-tourn cathedral-nave-curved 59498 hdr 32 PASS enc_cpu 36.224 dec_cpu 3.71
+fa2-tourn flat-ui-12 75443 hdr 32 PASS enc_cpu 115.581 dec_cpu 12.527
+fa2-tourn flat-shapes 206 hdr 31 PASS enc_cpu 3.314 dec_cpu 0.425
+fa2-tourn flat-logo-10 68865 hdr 32 PASS enc_cpu 94.175 dec_cpu 11.016
+fa2-tourn photo-ish 131812 hdr 32 PASS enc_cpu 95.428 dec_cpu 9.564
+rows 10 pass 10

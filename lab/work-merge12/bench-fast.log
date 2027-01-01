@@ -1,0 +1,40 @@
+/home/hatch/workspace/holopress/work-merge12/bench.py:76: DeprecationWarning: This process (pid=12394) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+merge12-fast flat-shapes 325 hdr 13 PASS cpu 1.387 wall 3.803
+merge12-fast gradient 511 hdr 0 PASS cpu 0.344 wall 0.899
+merge12-fast photo-ish 117033 hdr 22 PASS cpu 7.666 wall 22.117
+merge12-fast cathedral-deco-mandala 66971 hdr 33 PASS cpu 6.264 wall 17.598
+merge12-fast cathedral-nave-coffer 60686 hdr 33 PASS cpu 6.133 wall 17.983
+merge12-fast cathedral-nave-crypt 60516 hdr 19 PASS cpu 5.968 wall 16.9
+merge12-fast cathedral-nave-curved 60015 hdr 19 PASS cpu 6.499 wall 17.561
+merge12-fast cathedral-nave-helix 57639 hdr 33 PASS cpu 9.86 wall 26.919
+merge12-fast cathedral-nave-mirror 54239 hdr 33 PASS cpu 6.774 wall 18.417
+merge12-fast alpha-logo 538361 hdr 18 PASS cpu 7.568 wall 20.504
+merge12-fast alpha-gradient 509 hdr 0 PASS cpu 0.373 wall 1.012
+merge12-fast alpha-photo 155675 hdr 18 PASS cpu 10.755 wall 29.703
+merge12-fast alpha-cathedral 71545 hdr 19 PASS cpu 2.192 wall 5.891
+merge12-fast alpha-1 228675 hdr 20 PASS cpu 10.902 wall 29.807
+merge12-fast footage-3-crop512 143967 hdr 22 PASS cpu 16.845 wall 45.99
+merge12-fast alpha-2 211954 hdr 20 PASS cpu 10.828 wall 29.889
+merge12-fast alpha-3 292222 hdr 20 PASS cpu 11.853 wall 32.202
+merge12-fast alpha-4 238006 hdr 20 PASS cpu 11.352 wall 31.319
+merge12-fast noise 589834 hdr 0 PASS cpu 5.896 wall 16.411
+merge12-fast footage-1-crop512 262343 hdr 22 PASS cpu 14.837 wall 40.594
+merge12-fast screenshot-1 250478 hdr 33 PASS cpu 46.438 wall 129.501
+merge12-fast flat-logo-3 22106 hdr 33 PASS cpu 14.112 wall 38.792
+merge12-fast flat-art-1 340204 hdr 33 PASS cpu 58.34 wall 163.993
+merge12-fast photo-phone-1 1496898 hdr 16 PASS cpu 41.437 wall 102.088
+merge12-fast flat-art-13 34340 hdr 33 PASS cpu 23.926 wall 69.077
+/home/hatch/workspace/holopress/work-merge12/bench.py:76: DeprecationWarning: This process (pid=1713) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+merge12-fast flat-logo-10 69254 hdr 33 PASS cpu 46.491 wall 139.796
+merge12-fast flat-logo-11 8021 hdr 33 PASS cpu 9.629 wall 25.904
+merge12-fast flat-logo-5 2990 hdr 33 PASS cpu 5.856 wall 16.009
+merge12-fast flat-logo-7 8122 hdr 33 PASS cpu 6.733 wall 18.32
+merge12-fast flat-logo-8 2686 hdr 33 PASS cpu 2.747 wall 7.584
+merge12-fast flat-logo-alpha-1 38135 hdr 13 PASS cpu 34.012 wall 72.08
+merge12-fast flat-logo-alpha-2 9967 hdr 33 PASS cpu 8.864 wall 33.88
+merge12-fast flat-logo-alpha-4 393060 hdr 33 PASS cpu 79.51 wall 193.99
+merge12-fast flat-ui-12 80014 hdr 33 PASS cpu 127.238 wall 223.734
+rows 9 pass 9
+merge12-fast items 9 size 612249 enc_cpu 321.08 dec_cpu 32.27 pass 9

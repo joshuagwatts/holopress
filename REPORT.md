@@ -1346,3 +1346,44 @@ trials, decode-CPU trim, trunk upstream integer spec
 + C skeleton, data Phase A audit. Pushed github
 joshuagwatts/holopress lab/ for Grok (no corpus
 images/checkpoints/Kodak rows). Install/site Joshua go.
+
+## Merge12 + flatart2/holes2/bitmixlite + learned causal-leak round 2027-01-01t (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts.
+(1) Merge12 (work-merge12): HP_MERGE12=1 opt-in on merge11;
+plain/merge10/merge11 byte-identical, compat 49/49,
+ASan/UBSan clean (hdr33+hdr32 mutations 0 reports). Archive:
+merge11 5 trials + deduped added 5 (holes2 level2 cfg10
+18/27/19/27, then flatart2 fh-xf2 last for tightest abort;
+flatart2 cfg10=3 trio dropped as family duplicates --
+superset cfg10 stacks beat them on their win items, known
+cost curved 11 B), holes2 CPU gate (added trials only if a
+merge11 trial completed; no scout, threshold on one win
+item = overfit). Full corpus SHA-256 exact hostile decode,
+never-worse vs merge11: archive 32 items 4,362,702 vs
+4,370,569 (-0.180%, 18W/14T/0L), enc_cpu +36.5%, dec_cpu
++20.0%. Fast: bitmixlite hdr33 unchanged under merge12,
+34 items 5,967,301 vs 6,055,263 (-1.453%, 16W/18T/0L),
+enc_cpu +20.8%, dec_cpu 3.64x -- the fast price, stated.
+Cathedral six archive 345,244 (-10.28% vs fm4). Holes vs
+fm4: flat-art-1 315,878 (+1.60%, was +2.61%), screenshot
+243,144 (+0.18%), helix 55,484 (+0.63%). hdr33 only new
+format (merge11 decoder clean-rejects); archive hdr31/32
+files read by merge11 decoder.
+(2) Lanes merged: flatart2 (bias729+hashwide trials,
+fh-xf2 raw transform flat-art-1 -3,149, flat-only evidence,
+CPU price stated), holes2 (screenshot cfg10=18 no-bias,
+helix cfg10=27, level2 archive -4,718 gated enc +26.7%),
+bitmixlite (fast hdr33, 20-item -1.82%, dec 4.36x subset).
+(3) Learned lane (work-learn5, NOT merged): integer trunk
+specified + Python/C byte-identical + serial-causal
+roundtrip exact, but host v2 features are non-causal (edge
+padding reads current/future px, mincand reads current G);
+making it decodable costs +0.166 bpsp val28 c256 (2.8788
+vs 2.7133), rate gate FAILED. All prior learned rates
+carried the leak; B exact-set gain survives (+0.172).
+Scaled host must train causal from the start, gates
+re-baselined. No Kodak re-eval.
+5-10% all fronts NOT achieved. Next: archive/fast CPU trim,
+screenshot copy-ext depth, causal learned retrain. Pushed
+github joshuagwatts/holopress lab/ for Grok (no corpus
+images/checkpoints/Kodak rows). Install/site Joshua go.

@@ -1,0 +1,39 @@
+labels: ['fa2-tourn', 'fh-base1', 'fh-base2', 'fh-grad', 'fh-mtf512', 'fh-ols9', 'fh-paeth', 'fh-xf0', 'fh-xf2', 'fh-xf3', 'fh-xf3-rate1', 'fh-xf3-wshift1', 't0bias', 't0bias-xf2', 't0bias-xf2-hw', 't0bias-xf3', 't1bias', 't1bias-xf2-hw', 't1bias-xf3', 't1bias-xf3-hw', 't2bias', 't2bias-hw', 't2bias-xf2-hw', 't2bias-xf3', 't3bias', 't3bias-xf2-hw', 't3bias-xf3', 't3bias-xf3-hw']
+flat-art-1               merge11=319027 best_sweep=315878 tourn_min=315878 (-3149)  fa2-tourn=315878(-3149) fh-base1=324190(+5163) NODEC fh-base2=323727(+4700) NODEC fh-grad=320842(+1815) NODEC fh-mtf512=343676(+24649) NODEC fh-ols9=319848(+821) NODEC fh-paeth=322295(+3268) NODEC fh-xf0=318624(-403) NODEC fh-xf2=315878(-3149) NODEC fh-xf3=316934(-2093) NODEC fh-xf3-rate1=318153(-874) NODEC fh-xf3-wshift1=319511(+484) NODEC t0bias=321197(+2170) t0bias-xf2=318547(-480) NODEC t0bias-xf2-hw=318293(-734) NODEC t0bias-xf3=320212(+1185) NODEC t1bias=322937(+3910) NODEC t1bias-xf2-hw=320261(+1234) NODEC t1bias-xf3=322604(+3577) NODEC t2bias=334088(+15061) NODEC t2bias-xf3=333859(+14832) NODEC t3bias=335494(+16467) NODEC t3bias-xf3=335181(+16154) NODEC
+cathedral-nave-helix     merge11=55781 best_sweep=55537 tourn_min=55537 (-244)  fa2-tourn=55537(-244) fh-xf0=68478(+12697) NODEC fh-xf2=73927(+18146) NODEC fh-xf3=70235(+14454) NODEC t0bias=65309(+9528) t1bias=67442(+11661) NODEC t2bias=55659(-122) NODEC t2bias-hw=55537(-244) NODEC t2bias-xf2-hw=55757(-24) NODEC t2bias-xf3=55738(-43) NODEC t3bias=56447(+666) NODEC t3bias-xf2-hw=56540(+759) NODEC t3bias-xf3=56531(+750) NODEC
+flat-art-13              merge11=33041 best_sweep=32752 tourn_min=32752 (-289)  fa2-tourn=32752(-289) fh-xf0=33385(+344) NODEC fh-xf2=53474(+20433) NODEC fh-xf3=33429(+388) NODEC t0bias=33343(+302) t0bias-xf2=55313(+22272) NODEC t0bias-xf2-hw=55290(+22249) NODEC t0bias-xf3=33331(+290) NODEC t1bias=32808(-233) NODEC t1bias-xf2-hw=68155(+35114) NODEC t1bias-xf3=32757(-284) NODEC t1bias-xf3-hw=32752(-289) NODEC t2bias=35383(+2342) NODEC t3bias=35678(+2637) NODEC
+flat-ui-12               merge11=76018 best_sweep=75443 tourn_min=75443 (-575)  fa2-tourn=75443(-575) fh-xf0=83635(+7617) NODEC fh-xf2=93441(+17423) NODEC fh-xf3=83371(+7353) NODEC t0bias=84839(+8821) t1bias=83371(+7353) NODEC t2bias=77385(+1367) NODEC t3bias=75709(-309) NODEC t3bias-xf2-hw=75883(-135) NODEC t3bias-xf3=75594(-424) NODEC t3bias-xf3-hw=75443(-575) NODEC
+screenshot-1             merge11=243426 best_sweep=243426 tourn_min=243426 (+0)  fa2-tourn=243426(+0) fh-xf0=246023(+2597) NODEC fh-xf2=406790(+163364) NODEC fh-xf3=246023(+2597) NODEC t0bias=246509(+3083) t0bias-xf2=436793(+193367) NODEC t0bias-xf2-hw=436607(+193181) NODEC t0bias-xf3=246498(+3072) NODEC t1bias=243598(+172) NODEC t1bias-xf2-hw=568736(+325310) NODEC t1bias-xf3=243586(+160) NODEC t1bias-xf3-hw=243482(+56) NODEC t2bias=255095(+11669) NODEC t3bias=256757(+13331) NODEC
+cathedral-nave-mirror    merge11=52188 best_sweep=52076 tourn_min=52076 (-112)  fa2-tourn=52076(-112) fh-xf2=75754(+23566) NODEC fh-xf3=71787(+19599) NODEC t0bias=67152(+14964) t1bias=69197(+17009) NODEC t2bias=53541(+1353) NODEC t2bias-xf2-hw=53663(+1475) NODEC t2bias-xf3=53590(+1402) NODEC t3bias=52111(-77) NODEC t3bias-xf2-hw=52246(+58) NODEC t3bias-xf3=52163(-25) NODEC t3bias-xf3-hw=52076(-112) NODEC
+cathedral-nave-curved    merge11=59803 best_sweep=59498 tourn_min=59498 (-305)  fa2-tourn=59498(-305) fh-xf2=82876(+23073) NODEC fh-xf3=83732(+23929) NODEC t0bias=79850(+20047) t1bias=81087(+21284) NODEC t2bias=59674(-129) NODEC t2bias-hw=59498(-305) NODEC t2bias-xf2-hw=59642(-161) NODEC t2bias-xf3=59741(-62) NODEC t3bias=60091(+288) NODEC
+flat-shapes              merge11=206 best_sweep=206 tourn_min=206 (+0)  fa2-tourn=206(+0) fh-xf2=372(+166) NODEC fh-xf3=370(+164) NODEC t0bias=407(+201) t1bias=276(+70) NODEC t2bias=207(+1) NODEC t3bias=211(+5) NODEC
+flat-logo-10             merge11=68964 best_sweep=68865 tourn_min=68865 (-99)  fa2-tourn=68865(-99) fh-xf2=79770(+10806) NODEC fh-xf3=72589(+3625) NODEC t0bias=76980(+8016) t1bias=75124(+6160) NODEC t2bias=68944(-20) NODEC t2bias-xf2-hw=68992(+28) NODEC t2bias-xf3=68944(-20) NODEC t3bias=70024(+1060) NODEC
+photo-ish                merge11=116642 best_sweep=131812 tourn_min=116642 (+0)  fa2-tourn=131812(+15170) fh-xf2=146240(+29598) NODEC fh-xf3=133856(+17214) NODEC t0bias=132740(+16098) t1bias=131820(+15178) NODEC t2bias=139000(+22358) NODEC t3bias=140479(+23837) NODEC
+fa2-tourn: n=10 pass=10/10 enc_cpu=809.8 dec_cpu=90.7 wins_vs_merge11=['cathedral-nave-helix', 'flat-art-13', 'flat-art-1', 'cathedral-nave-mirror', 'cathedral-nave-curved', 'flat-ui-12', 'flat-logo-10'] sum_delta_vs_merge11=+10397
+fh-base1: n=1 pass=0/0 enc_cpu=22.3 dec_cpu=0.0 wins_vs_merge11=[] sum_delta_vs_merge11=+5163
+fh-base2: n=1 pass=0/0 enc_cpu=21.2 dec_cpu=0.0 wins_vs_merge11=[] sum_delta_vs_merge11=+4700
+fh-grad: n=1 pass=0/0 enc_cpu=21.2 dec_cpu=0.0 wins_vs_merge11=[] sum_delta_vs_merge11=+1815
+fh-mtf512: n=1 pass=0/0 enc_cpu=22.9 dec_cpu=0.0 wins_vs_merge11=[] sum_delta_vs_merge11=+24649
+fh-ols9: n=1 pass=0/0 enc_cpu=20.0 dec_cpu=0.0 wins_vs_merge11=[] sum_delta_vs_merge11=+821
+fh-paeth: n=1 pass=0/0 enc_cpu=20.3 dec_cpu=0.0 wins_vs_merge11=[] sum_delta_vs_merge11=+3268
+fh-xf0: n=5 pass=0/0 enc_cpu=73.0 dec_cpu=0.0 wins_vs_merge11=['flat-art-1'] sum_delta_vs_merge11=+22852
+fh-xf2: n=10 pass=0/0 enc_cpu=129.0 dec_cpu=0.0 wins_vs_merge11=['flat-art-1'] sum_delta_vs_merge11=+303426
+fh-xf3: n=10 pass=0/0 enc_cpu=114.8 dec_cpu=0.0 wins_vs_merge11=['flat-art-1'] sum_delta_vs_merge11=+87230
+fh-xf3-rate1: n=1 pass=0/0 enc_cpu=18.4 dec_cpu=0.0 wins_vs_merge11=['flat-art-1'] sum_delta_vs_merge11=-874
+fh-xf3-wshift1: n=1 pass=0/0 enc_cpu=16.1 dec_cpu=0.0 wins_vs_merge11=[] sum_delta_vs_merge11=+484
+t0bias: n=10 pass=10/10 enc_cpu=92.5 dec_cpu=90.1 wins_vs_merge11=[] sum_delta_vs_merge11=+83230
+t0bias-xf2: n=3 pass=0/0 enc_cpu=58.9 dec_cpu=0.0 wins_vs_merge11=['flat-art-1'] sum_delta_vs_merge11=+215159
+t0bias-xf2-hw: n=3 pass=0/0 enc_cpu=62.4 dec_cpu=0.0 wins_vs_merge11=['flat-art-1'] sum_delta_vs_merge11=+214696
+t0bias-xf3: n=3 pass=0/0 enc_cpu=46.4 dec_cpu=0.0 wins_vs_merge11=[] sum_delta_vs_merge11=+4547
+t1bias: n=10 pass=0/0 enc_cpu=82.2 dec_cpu=0.0 wins_vs_merge11=['flat-art-13'] sum_delta_vs_merge11=+82564
+t1bias-xf2-hw: n=3 pass=0/0 enc_cpu=54.8 dec_cpu=0.0 wins_vs_merge11=[] sum_delta_vs_merge11=+361658
+t1bias-xf3: n=3 pass=0/0 enc_cpu=40.4 dec_cpu=0.0 wins_vs_merge11=['flat-art-13'] sum_delta_vs_merge11=+3453
+t1bias-xf3-hw: n=2 pass=0/0 enc_cpu=20.4 dec_cpu=0.0 wins_vs_merge11=['flat-art-13'] sum_delta_vs_merge11=-233
+t2bias: n=10 pass=0/0 enc_cpu=87.3 dec_cpu=0.0 wins_vs_merge11=['cathedral-nave-helix', 'cathedral-nave-curved', 'flat-logo-10'] sum_delta_vs_merge11=+53880
+t2bias-hw: n=2 pass=0/0 enc_cpu=6.2 dec_cpu=0.0 wins_vs_merge11=['cathedral-nave-helix', 'cathedral-nave-curved'] sum_delta_vs_merge11=-549
+t2bias-xf2-hw: n=4 pass=0/0 enc_cpu=23.8 dec_cpu=0.0 wins_vs_merge11=['cathedral-nave-curved', 'cathedral-nave-helix'] sum_delta_vs_merge11=+1318
+t2bias-xf3: n=5 pass=0/0 enc_cpu=40.8 dec_cpu=0.0 wins_vs_merge11=['cathedral-nave-helix', 'cathedral-nave-curved', 'flat-logo-10'] sum_delta_vs_merge11=+16109
+t3bias: n=10 pass=0/0 enc_cpu=97.5 dec_cpu=0.0 wins_vs_merge11=['cathedral-nave-mirror', 'flat-ui-12'] sum_delta_vs_merge11=+57905
+t3bias-xf2-hw: n=3 pass=0/0 enc_cpu=22.8 dec_cpu=0.0 wins_vs_merge11=['flat-ui-12'] sum_delta_vs_merge11=+682
+t3bias-xf3: n=4 pass=0/0 enc_cpu=45.3 dec_cpu=0.0 wins_vs_merge11=['cathedral-nave-mirror', 'flat-ui-12'] sum_delta_vs_merge11=+16455
+t3bias-xf3-hw: n=2 pass=0/0 enc_cpu=14.4 dec_cpu=0.0 wins_vs_merge11=['cathedral-nave-mirror', 'flat-ui-12'] sum_delta_vs_merge11=-687

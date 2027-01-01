@@ -1,0 +1,17 @@
+tasks 3 skipped-done 0
+fh-xf3-rate1 flat-art-1 318153 hdr 32 FAIL enc_cpu 18.431 dec_cpu None
+fh-xf2 flat-art-1 315878 hdr 32 FAIL enc_cpu 18.845 dec_cpu None
+fh-xf3-wshift1 flat-art-1 319511 hdr 32 FAIL enc_cpu 16.093 dec_cpu None
+rows 3 pass 0
+tasks 2 skipped-done 3
+t1bias-xf3-hw flat-art-13 32752 hdr 32 FAIL enc_cpu 3.411 dec_cpu None
+t1bias-xf3-hw screenshot-1 243482 hdr 32 FAIL enc_cpu 17.036 dec_cpu None
+rows 2 pass 0
+tasks 2 skipped-done 5
+t2bias-hw cathedral-nave-helix 55537 hdr 32 FAIL enc_cpu 3.064 dec_cpu None
+t2bias-hw cathedral-nave-curved 59498 hdr 32 FAIL enc_cpu 3.107 dec_cpu None
+rows 2 pass 0
+tasks 2 skipped-done 7
+t3bias-xf3-hw cathedral-nave-mirror 52076 hdr 32 FAIL enc_cpu 3.214 dec_cpu None
+t3bias-xf3-hw flat-ui-12 75443 hdr 32 FAIL enc_cpu 11.225 dec_cpu None
+rows 2 pass 0

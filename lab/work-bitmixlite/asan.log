@@ -1,0 +1,6 @@
+cathedral-nave-helix enc rc 0 size 57639 hdr 33
+cathedral-nave-helix dec rc 0 exact True
+cathedral-nave-helix mutations bad 0 /60
+flat-art-13 enc rc 0 size 34340 hdr 33
+flat-art-13 dec rc 0 exact True
+flat-art-13 mutations bad 0 /60

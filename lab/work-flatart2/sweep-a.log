@@ -1,0 +1,43 @@
+t0bias flat-art-1 321197 hdr 32 PASS enc_cpu 17.733 dec_cpu 18.31
+tasks 39 skipped-done 1
+t0bias cathedral-nave-helix 65309 hdr 32 PASS enc_cpu 4.201 dec_cpu 4.35
+t0bias flat-art-13 33343 hdr 32 PASS enc_cpu 4.207 dec_cpu 4.062
+t0bias flat-ui-12 84839 hdr 32 PASS enc_cpu 12.793 dec_cpu 12.051
+t0bias screenshot-1 246509 hdr 32 PASS enc_cpu 22.732 dec_cpu 21.018
+t0bias cathedral-nave-mirror 67152 hdr 32 PASS enc_cpu 4.292 dec_cpu 4.215
+t0bias cathedral-nave-curved 79850 hdr 32 PASS enc_cpu 4.781 dec_cpu 5.168
+t0bias flat-shapes 407 hdr 32 PASS enc_cpu 0.413 dec_cpu 0.498
+t0bias flat-logo-10 76980 hdr 32 PASS enc_cpu 11.953 dec_cpu 10.907
+t0bias photo-ish 132740 hdr 32 PASS enc_cpu 9.392 dec_cpu 9.564
+tasks 30 skipped-done 10
+t1bias flat-art-1 322937 hdr 32 FAIL enc_cpu 15.386 dec_cpu None
+t1bias cathedral-nave-helix 67442 hdr 32 FAIL enc_cpu 3.955 dec_cpu None
+t1bias flat-art-13 32808 hdr 32 FAIL enc_cpu 3.467 dec_cpu None
+t1bias screenshot-1 243598 hdr 32 FAIL enc_cpu 20.047 dec_cpu None
+t1bias flat-ui-12 83371 hdr 32 FAIL enc_cpu 11.235 dec_cpu None
+t1bias cathedral-nave-mirror 69197 hdr 32 FAIL enc_cpu 4.1 dec_cpu None
+t1bias cathedral-nave-curved 81087 hdr 32 FAIL enc_cpu 4.782 dec_cpu None
+t1bias flat-shapes 276 hdr 32 FAIL enc_cpu 0.397 dec_cpu None
+t1bias flat-logo-10 75124 hdr 32 FAIL enc_cpu 10.613 dec_cpu None
+t1bias photo-ish 131820 hdr 32 FAIL enc_cpu 8.264 dec_cpu None
+t2bias flat-art-1 334088 hdr 32 FAIL enc_cpu 17.809 dec_cpu None
+t2bias screenshot-1 255095 hdr 32 FAIL enc_cpu 19.523 dec_cpu None
+t2bias cathedral-nave-helix 55659 hdr 32 FAIL enc_cpu 3.522 dec_cpu None
+t2bias flat-art-13 35383 hdr 32 FAIL enc_cpu 3.803 dec_cpu None
+t2bias cathedral-nave-mirror 53541 hdr 32 FAIL enc_cpu 3.758 dec_cpu None
+t2bias cathedral-nave-curved 59674 hdr 32 FAIL enc_cpu 3.833 dec_cpu None
+t2bias flat-ui-12 77385 hdr 32 FAIL enc_cpu 13.271 dec_cpu None
+t2bias flat-shapes 207 hdr 32 FAIL enc_cpu 0.482 dec_cpu None
+t2bias flat-logo-10 68944 hdr 32 FAIL enc_cpu 10.498 dec_cpu None
+t2bias photo-ish 139000 hdr 32 FAIL enc_cpu 10.828 dec_cpu None
+t3bias flat-art-1 335494 hdr 32 FAIL enc_cpu 21.028 dec_cpu None
+t3bias screenshot-1 256757 hdr 32 FAIL enc_cpu 23.987 dec_cpu None
+t3bias cathedral-nave-helix 56447 hdr 32 FAIL enc_cpu 4.411 dec_cpu None
+t3bias flat-art-13 35678 hdr 32 FAIL enc_cpu 4.067 dec_cpu None
+t3bias cathedral-nave-mirror 52111 hdr 32 FAIL enc_cpu 3.889 dec_cpu None
+t3bias flat-ui-12 75709 hdr 32 FAIL enc_cpu 12.409 dec_cpu None
+t3bias cathedral-nave-curved 60091 hdr 32 FAIL enc_cpu 3.878 dec_cpu None
+t3bias flat-shapes 211 hdr 32 FAIL enc_cpu 0.565 dec_cpu None
+t3bias flat-logo-10 70024 hdr 32 FAIL enc_cpu 11.283 dec_cpu None
+t3bias photo-ish 140479 hdr 32 FAIL enc_cpu 11.99 dec_cpu None
+rows 30 pass 0

@@ -1,0 +1,45 @@
+/home/hatch/workspace/holopress/work-bitmixlite/bench.py:75: DeprecationWarning: This process (pid=3255) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+lite-fast cathedral-nave-helix 57639 hdr 33 PASS cpu 9.424 wall 35.585
+lite-fast cathedral-nave-mirror 54239 hdr 33 PASS cpu 6.622 wall 28.625
+lite-fast cathedral-nave-coffer 60686 hdr 33 PASS cpu 6.658 wall 32.715
+lite-fast screenshot-1 250478 hdr 33 PASS cpu 46.835 wall 191.604
+lite-fast flat-art-1 351742 hdr 24 PASS cpu 51.21 wall 192.296
+lite-fast flat-art-13 34340 hdr 33 PASS cpu 22.894 wall 92.906
+lite-fast flat-ui-12 80014 hdr 33 PASS cpu 128.659 wall 463.129
+lite-fast flat-logo-10 69254 hdr 33 PASS cpu 46.604 wall 249.014
+lite-fast flat-logo-3 22106 hdr 33 PASS cpu 15.444 wall 61.798
+lite-fast flat-logo-11 8021 hdr 33 PASS cpu 9.725 wall 51.994
+lite-fast flat-logo-alpha-2 9967 hdr 33 PASS cpu 9.437 wall 44.499
+lite-fast flat-logo-alpha-4 393060 hdr 33 PASS cpu 82.775 wall 310.991
+lite-fast flat-shapes 325 hdr 13 PASS cpu 1.638 wall 4.93
+lite-fast gradient 511 hdr 0 PASS cpu 0.444 wall 2.699
+lite-fast photo-ish 117033 hdr 22 PASS cpu 7.427 wall 22.508
+lite-fast noise 589834 hdr 0 PASS cpu 6.138 wall 37.912
+lite-fast alpha-1 228675 hdr 20 PASS cpu 11.177 wall 57.777
+lite-fast alpha-logo 538361 hdr 18 PASS cpu 7.238 wall 21.891
+lite-fast photo-phone-1 1496898 hdr 16 PASS cpu 40.615 wall 176.287
+lite-fast footage-3-crop512 143967 hdr 22 PASS cpu 17.867 wall 62.881
+merge11ref-fast cathedral-nave-helix 63034 hdr 28 PASS cpu 7.505 wall 30.416
+merge11ref-fast cathedral-nave-mirror 54807 hdr 19 PASS cpu 4.654 wall 21.983
+merge11ref-fast cathedral-nave-coffer 61245 hdr 19 PASS cpu 4.78 wall 32.297
+merge11ref-fast screenshot-1 278644 hdr 26 PASS cpu 29.806 wall 107.901
+merge11ref-fast flat-art-1 351742 hdr 24 PASS cpu 43.384 wall 189.176
+merge11ref-fast flat-art-13 38928 hdr 25 PASS cpu 19.051 wall 79.99
+merge11ref-fast flat-ui-12 90957 hdr 23 PASS cpu 120.143 wall 452.096
+merge11ref-fast flat-logo-10 72046 hdr 25 PASS cpu 42.215 wall 157.902
+merge11ref-fast flat-logo-3 23417 hdr 25 PASS cpu 12.55 wall 67.41
+merge11ref-fast flat-logo-11 9894 hdr 25 PASS cpu 7.849 wall 35.807
+merge11ref-fast flat-logo-alpha-2 12896 hdr 25 PASS cpu 7.742 wall 44.799
+merge11ref-fast flat-logo-alpha-4 405770 hdr 15 PASS cpu 56.641 wall 231.381
+merge11ref-fast flat-shapes 325 hdr 13 PASS cpu 1.512 wall 8.169
+merge11ref-fast gradient 511 hdr 0 PASS cpu 0.363 wall 1.98
+merge11ref-fast photo-ish 117033 hdr 22 PASS cpu 7.809 wall 32.484
+merge11ref-fast noise 589834 hdr 0 PASS cpu 6.096 wall 31.085
+merge11ref-fast alpha-1 228675 hdr 20 PASS cpu 11.323 wall 36.209
+merge11ref-fast alpha-logo 538361 hdr 18 PASS cpu 7.992 wall 37.327
+merge11ref-fast photo-phone-1 1496898 hdr 16 PASS cpu 40.782 wall 128.974
+merge11ref-fast footage-3-crop512 143967 hdr 22 PASS cpu 13.61 wall 54.405
+rows 40 pass 40
+lite-fast items 20 size 4507150 enc_cpu 528.83 dec_cpu 53.33 pass 20
+merge11ref-fast items 20 size 4578984 enc_cpu 445.81 dec_cpu 13.33 pass 20

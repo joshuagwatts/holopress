@@ -1,0 +1,36 @@
+/home/hatch/workspace/holopress/work-merge11/bench.py:72: DeprecationWarning: This process (pid=8953) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+merge11-archive flat-shapes 206 hdr 31 PASS cpu 23.388 wall 62.759
+merge11-archive gradient 511 hdr 0 PASS cpu 2.686 wall 7.17
+merge11-archive photo-ish 116642 hdr 22 PASS cpu 63.359 wall 175.224
+merge11-archive cathedral-deco-mandala 63939 hdr 31 PASS cpu 48.668 wall 131.632
+merge11-archive cathedral-nave-coffer 58027 hdr 31 PASS cpu 45.664 wall 124.375
+merge11-archive cathedral-nave-crypt 57832 hdr 31 PASS cpu 45.695 wall 124.169
+merge11-archive cathedral-nave-curved 59803 hdr 31 PASS cpu 46.481 wall 125.485
+merge11-archive cathedral-nave-helix 55781 hdr 31 PASS cpu 59.603 wall 160.089
+merge11-archive cathedral-nave-mirror 52188 hdr 31 PASS cpu 48.684 wall 131.779
+merge11-archive alpha-logo 526385 hdr 0 PASS cpu 66.614 wall 178.697
+merge11-archive alpha-gradient 509 hdr 0 PASS cpu 3.029 wall 8.572
+merge11-archive alpha-photo 155659 hdr 18 PASS cpu 103.125 wall 277.392
+merge11-archive alpha-cathedral 71226 hdr 19 PASS cpu 46.198 wall 125.514
+merge11-archive alpha-1 228675 hdr 20 PASS cpu 86.907 wall 235.081
+merge11-archive footage-3-crop512 143764 hdr 22 PASS cpu 80.224 wall 217.226
+merge11-archive alpha-2 211954 hdr 20 PASS cpu 86.223 wall 234.491
+merge11-archive alpha-3 292222 hdr 20 PASS cpu 116.695 wall 315.408
+merge11-archive alpha-4 238006 hdr 20 PASS cpu 97.502 wall 263.728
+merge11-archive noise 589834 hdr 0 PASS cpu 43.926 wall 118.411
+merge11-archive footage-1-crop512 262224 hdr 22 PASS cpu 114.954 wall 310.899
+merge11-archive screenshot-1 243426 hdr 31 PASS cpu 158.75 wall 430.008
+merge11-archive flat-logo-3 21909 hdr 31 PASS cpu 46.127 wall 123.986
+merge11-archive flat-art-1 319027 hdr 32 PASS cpu 166.471 wall 455.193
+merge11-archive flat-art-13 33041 hdr 31 PASS cpu 64.423 wall 175.672
+merge11-archive flat-logo-10 68964 hdr 31 PASS cpu 102.033 wall 276.787
+merge11-archive flat-logo-11 7966 hdr 31 PASS cpu 30.598 wall 81.924
+merge11-archive flat-logo-5 3038 hdr 31 PASS cpu 18.971 wall 51.694
+merge11-archive flat-logo-7 7430 hdr 31 PASS cpu 20.975 wall 55.993
+merge11-archive flat-logo-8 2695 hdr 31 PASS cpu 40.869 wall 109.973
+merge11-archive flat-logo-alpha-2 10041 hdr 31 PASS cpu 30.261 wall 81.174
+merge11-archive flat-logo-alpha-4 391627 hdr 31 PASS cpu 212.355 wall 332.725
+merge11-archive flat-ui-12 76018 hdr 31 PASS cpu 267.392 wall 353.057
+rows 32 pass 32
+merge11-archive items 32 size 4370569 enc_cpu 2388.85 dec_cpu 123.06 pass 32
