@@ -1,0 +1,37 @@
+[
+ {
+  "tier": "lossless",
+  "label": "EXACT lossless (FFV1)",
+  "bytes": 106793596,
+  "enc_s": 14.2,
+  "file": "bench-footage/lossless.mkv",
+  "exact_hash": "FAIL"
+ },
+ {
+  "tier": "hq-x264",
+  "label": "High Quality MP4 x264 CRF16 slow \u2014 visually lossless, NOT lossless",
+  "bytes": 6798765,
+  "enc_s": 24.19,
+  "file": "bench-footage/hq-x264.mp4",
+  "psnr": "PSNR y:16.122248 u:37.789707 v:41.918369 average:17.872918 min:15.142884 max:41.301640",
+  "ssim": "SSIM Y:0.467306 (2.735225) U:0.896018 (9.830428) V:0.956406 (13.605698) All:0.620275 (4.205307)"
+ },
+ {
+  "tier": "hq-x265",
+  "label": "High Quality MP4 x265 CRF20 slow \u2014 visually lossless, NOT lossless",
+  "bytes": 5477883,
+  "enc_s": 106.97,
+  "file": "bench-footage/hq-x265.mp4",
+  "psnr": "PSNR y:16.158345 u:37.436031 v:41.930817 average:17.908307 min:15.182266 max:42.373658",
+  "ssim": "SSIM Y:0.498789 (2.999794) U:0.891390 (9.641298) V:0.958591 (13.829032) All:0.640856 (4.447315)"
+ },
+ {
+  "tier": "hq-av1",
+  "label": "High Quality MP4 SVT-AV1 CRF24 preset6 \u2014 visually lossless, NOT lossless",
+  "bytes": 5515583,
+  "enc_s": 140.92,
+  "file": "bench-footage/hq-av1.mp4",
+  "psnr": "PSNR y:16.158251 u:37.671864 v:42.226423 average:17.908828 min:15.183216 max:44.305461",
+  "ssim": "SSIM Y:0.499274 (3.003995) U:0.898115 (9.918908) V:0.962012 (14.203573) All:0.642870 (4.471741)"
+ }
+]

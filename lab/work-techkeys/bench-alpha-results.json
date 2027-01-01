@@ -1,0 +1,37 @@
+[
+ {
+  "tier": "lossless-alpha",
+  "label": "EXACT lossless+alpha (FFV1 bgra)",
+  "bytes": 7587243,
+  "enc_s": 5.48,
+  "file": "bench-alpha/lossless-alpha.mkv",
+  "exact_hash": "PASS"
+ },
+ {
+  "tier": "hq-x264",
+  "label": "High Quality MP4 x264 CRF16 slow \u2014 visually lossless, NOT lossless",
+  "bytes": 496109,
+  "enc_s": 6.79,
+  "file": "bench-alpha/hq-x264.mp4",
+  "psnr": "PSNR y:37.226539 u:51.240139 v:44.313102 average:38.739235 min:25.029167 max:51.753075",
+  "ssim": "SSIM Y:0.994644 (22.711695) U:0.995416 (23.387186) V:0.994257 (22.408824) All:0.994708 (22.763992)"
+ },
+ {
+  "tier": "hq-alpha-vp9",
+  "label": "High Quality+Alpha VP9 CRF18 \u2014 visually lossless, NOT lossless",
+  "bytes": 1055293,
+  "enc_s": 27.64,
+  "file": "bench-alpha/hq-alpha-vp9.webm",
+  "psnr": "PSNR y:26.524583 u:44.163089 v:34.251409 average:28.088100 min:21.572360 max:59.039966",
+  "ssim": "SSIM Y:0.964260 (14.468410) U:0.989481 (19.780156) V:0.978328 (16.641030) All:0.970808 (15.347346)"
+ },
+ {
+  "tier": "hq-alpha-prores",
+  "label": "High Quality+Alpha ProRes4444 \u2014 visually lossless, NOT lossless",
+  "bytes": 16165844,
+  "enc_s": 9.59,
+  "file": "bench-alpha/hq-alpha-prores.mov",
+  "psnr": "PSNR y:37.440928 u:56.415606 v:46.113772 a:30.806199 average:35.860331 min:21.881379 max:75.824405",
+  "ssim": "SSIM Y:0.999963 (44.341076) U:0.999979 (46.816081) V:0.999984 (47.860448) All:0.999975 (46.079717)"
+ }
+]

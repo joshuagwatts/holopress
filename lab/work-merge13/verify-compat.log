@@ -1,0 +1,116 @@
+PASS byte-ident flat-shapes plain-fast 325 vs 325
+PASS byte-ident flat-shapes merge11-fast 325 vs 325
+PASS byte-ident flat-shapes merge12-fast 325 vs 325
+PASS byte-ident flat-shapes merge12-archive 204 vs 204
+PASS byte-ident flat-shapes merge13off-archive 204 vs 204
+PASS byte-ident cathedral-nave-helix plain-fast 66933 vs 66933
+PASS byte-ident cathedral-nave-helix merge11-fast 63034 vs 63034
+PASS byte-ident cathedral-nave-helix merge12-fast 57639 vs 57639
+PASS byte-ident cathedral-nave-helix merge12-archive 55484 vs 55484
+PASS byte-ident cathedral-nave-helix merge13off-archive 55484 vs 55484
+PASS merge13 archive == holes3 flat-shapes 204 vs 204
+PASS merge13 fast == merge12 flat-shapes 325 vs 325
+PASS merge13 archive == holes3 flat-logo-5 3030 vs 3030
+PASS merge13 fast == merge12 flat-logo-5 2990 vs 2990
+PASS merge13 + explicit holes3=0 == merge12 flat-logo-5 3038 vs 3038
+PASS hdr35 forced screenshot-1 size hdr35 240918
+PASS hdr35 hostile exact screenshot-1 
+PASS merge12 clean-reject hdr35 screenshot-1 rc=1 outlen=0
+PASS hdr35 byte-ident vs holes3 screenshot-1 240918 vs 240918
+PASS hdr35 forced cathedral-nave-helix size hdr35 55054
+PASS hdr35 hostile exact cathedral-nave-helix 
+PASS merge12 clean-reject hdr35 cathedral-nave-helix rc=1 outlen=0
+PASS hdr35 byte-ident vs holes3 cathedral-nave-helix 55054 vs 55054
+PASS hdr35 forced flat-art-1 size hdr35 312700
+PASS hdr35 hostile exact flat-art-1 
+PASS merge12 clean-reject hdr35 flat-art-1 rc=1 outlen=0
+PASS hdr35 byte-ident vs holes3 flat-art-1 312700 vs 312700
+PASS hdr34 forced helix 55120 55120
+PASS hdr34 hostile exact 
+PASS merge12 clean-reject hdr34 rc=1
+PASS hdr33 isolation cathedral-nave-helix 57639 hdr33 size 57639
+PASS hdr33 hostile decode exact cathedral-nave-helix 
+PASS hdr33 in merge11 decoder clean reject cathedral-nave-helix rc=1
+PASS hdr33 trunc cathedral-nave-helix 28819 no-crash rc=1
+PASS hdr33 trunc cathedral-nave-helix 20 no-crash rc=1
+PASS hdr33 trunc cathedral-nave-helix 9 no-crash rc=1
+PASS hdr33 bitflip cathedral-nave-helix no-crash rc=1
+PASS unknown hdr36 clean reject cathedral-nave-helix rc=1
+PASS hdr33 isolation flat-art-13 34340 hdr33 size 34340
+PASS hdr33 hostile decode exact flat-art-13 
+PASS hdr33 in merge11 decoder clean reject flat-art-13 rc=1
+PASS hdr33 trunc flat-art-13 17170 no-crash rc=1
+PASS hdr33 trunc flat-art-13 20 no-crash rc=1
+PASS hdr33 trunc flat-art-13 9 no-crash rc=1
+PASS hdr33 bitflip flat-art-13 no-crash rc=1
+PASS unknown hdr36 clean reject flat-art-13 rc=1
+PASS hdr35 trunc/bitflip no-crash 80 bad=0
+PASS edge 1x1 hdr35 exact size=39
+PASS edge 2x2 hdr35 exact size=43
+PASS edge 3x1 hdr35 exact size=41
+PASS edge 1x7 hdr35 exact size=49
+PASS edge 17x13 hdr35 exact size=381
+PASS edge 64x64 hdr35 exact size=4451
+PASS lite edge 1x1 cfg13 size 36
+PASS lite edge 1x1 cfg1, size 36
+PASS lite edge 64x1 cfg13 size 285
+PASS lite edge 64x1 cfg1, size 335
+PASS lite edge 1x64 cfg13 size 285
+PASS lite edge 1x64 cfg1, size 340
+PASS lite edge 16x16 cfg13 size 704
+PASS lite edge 16x16 cfg1, size 1155
+PASS lite edge 37x23 cfg13 size 1597
+PASS lite edge 37x23 cfg1, size 3642
+PASS lite edge 128x96 cfg13 size 12652
+PASS lite edge 128x96 cfg1, size 50601
+PASS synthetic byte-ident 64x64 cfg11/12=61/11 lite0 size 39 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=1/10 lite0 size 39 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=29/7 lite0 size 39 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=29/15 lite0 size 39 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=29/4 lite0 size 39 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=29/12 lite0 size 39 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=255/3 lite0 size 39 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=93/1 lite0 size 39 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=0/0 lite1 size 36 hdr33
+PASS synthetic byte-ident 64x64 cfg11/12=0/0 lite1 size 36 hdr33
+PASS synthetic byte-ident 64x64 cfg11/12=61/11 lite0 size 84 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=1/10 lite0 size 74 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=29/7 lite0 size 43 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=29/15 lite0 size 41 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=29/4 lite0 size 41 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=29/12 lite0 size 41 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=255/3 lite0 size 83 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=93/1 lite0 size 83 hdr35
+PASS synthetic byte-ident 64x64 cfg11/12=0/0 lite1 size 41 hdr33
+PASS synthetic byte-ident 64x64 cfg11/12=0/0 lite1 size 42 hdr33
+PASS synthetic byte-ident 53x41 cfg11/12=61/11 lite0 size 1592 hdr35
+PASS synthetic byte-ident 53x41 cfg11/12=1/10 lite0 size 1468 hdr35
+PASS synthetic byte-ident 53x41 cfg11/12=29/7 lite0 size 983 hdr35
+PASS synthetic byte-ident 53x41 cfg11/12=29/15 lite0 size 1155 hdr35
+PASS synthetic byte-ident 53x41 cfg11/12=29/4 lite0 size 1161 hdr35
+PASS synthetic byte-ident 53x41 cfg11/12=29/12 lite0 size 1150 hdr35
+PASS synthetic byte-ident 53x41 cfg11/12=255/3 lite0 size 1571 hdr35
+PASS synthetic byte-ident 53x41 cfg11/12=93/1 lite0 size 1589 hdr35
+PASS synthetic byte-ident 53x41 cfg11/12=0/0 lite1 size 1362 hdr33
+PASS synthetic byte-ident 53x41 cfg11/12=0/0 lite1 size 1551 hdr33
+PASS synthetic byte-ident 37x23 cfg11/12=61/11 lite0 size 2802 hdr35
+PASS synthetic byte-ident 37x23 cfg11/12=1/10 lite0 size 2852 hdr35
+PASS synthetic byte-ident 37x23 cfg11/12=29/7 lite0 size 2788 hdr35
+PASS synthetic byte-ident 37x23 cfg11/12=29/15 lite0 size 2807 hdr35
+PASS synthetic byte-ident 37x23 cfg11/12=29/4 lite0 size 2789 hdr35
+PASS synthetic byte-ident 37x23 cfg11/12=29/12 lite0 size 2789 hdr35
+PASS synthetic byte-ident 37x23 cfg11/12=255/3 lite0 size 2803 hdr35
+PASS synthetic byte-ident 37x23 cfg11/12=93/1 lite0 size 2781 hdr35
+PASS synthetic byte-ident 37x23 cfg11/12=0/0 lite1 size 2791 hdr33
+PASS synthetic byte-ident 37x23 cfg11/12=0/0 lite1 size 2787 hdr33
+PASS synthetic byte-ident 128x96 cfg11/12=61/11 lite0 size 163 hdr35
+PASS synthetic byte-ident 128x96 cfg11/12=1/10 lite0 size 124 hdr35
+PASS synthetic byte-ident 128x96 cfg11/12=29/7 lite0 size 96 hdr35
+PASS synthetic byte-ident 128x96 cfg11/12=29/15 lite0 size 139 hdr35
+PASS synthetic byte-ident 128x96 cfg11/12=29/4 lite0 size 135 hdr35
+PASS synthetic byte-ident 128x96 cfg11/12=29/12 lite0 size 135 hdr35
+PASS synthetic byte-ident 128x96 cfg11/12=255/3 lite0 size 158 hdr35
+PASS synthetic byte-ident 128x96 cfg11/12=93/1 lite0 size 161 hdr35
+PASS synthetic byte-ident 128x96 cfg11/12=0/0 lite1 size 163 hdr33
+PASS synthetic byte-ident 128x96 cfg11/12=0/0 lite1 size 171 hdr33
+compat13 115/115 pass

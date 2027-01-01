@@ -25,7 +25,7 @@ TIERS = {
                  "-pix_fmt", "bgr24"], "mkv", True),
     "lossless-alpha": ("EXACT lossless+alpha (FFV1 bgra)",
                  ["-c:v", "ffv1", "-level", "3", "-pix_fmt", "bgra"], "mkv", True),
-    "hq-x264": ("High Quality MP4 x264 CRF16 slow — visually lossless, NOT lossless",
+    "hq-x264": ("High Quality MP4 x264 CRF16 slow — visually lossless, NOT lossless, alpha DROPPED (flattened)",
                  ["-c:v", "libx264", "-crf", "16", "-preset", "slow",
                   "-pix_fmt", "yuv420p", "-movflags", "+faststart",
                   "-c:a", "aac", "-b:a", "192k"], "mp4", False),
@@ -36,6 +36,19 @@ TIERS = {
     "hq-av1": ("High Quality MP4 SVT-AV1 CRF24 preset6 — visually lossless, NOT lossless",
                  ["-c:v", "libsvtav1", "-crf", "24", "-preset", "6",
                   "-pix_fmt", "yuv420p10le", "-movflags", "+faststart",
+                  "-c:a", "aac", "-b:a", "192k"], "mp4", False),
+    "hq-av1-grain": ("High Quality MP4 SVT-AV1 CRF24 preset6 + film-grain synthesis 16 "
+                 "— visually lossless, NOT lossless (grain regenerated at decode, "
+                 "PSNR vs source understates it; judge by eye)",
+                 ["-c:v", "libsvtav1", "-crf", "24", "-preset", "6",
+                  "-svtav1-params", "film-grain=16:film-grain-denoise=1",
+                  "-pix_fmt", "yuv420p10le", "-movflags", "+faststart",
+                  "-c:a", "aac", "-b:a", "192k"], "mp4", False),
+    "hq-alpha-stacked": ("High Quality Stacked-Alpha MP4 x264 CRF16 — visually lossless, "
+                 "NOT lossless, NOT native alpha (color top half, alpha matte bottom "
+                 "half, double height; needs unstack/shader, plays anywhere)",
+                 ["-c:v", "libx264", "-crf", "16", "-preset", "slow",
+                  "-pix_fmt", "yuv420p", "-movflags", "+faststart",
                   "-c:a", "aac", "-b:a", "192k"], "mp4", False),
     "hq-alpha-vp9": ("High Quality+Alpha VP9 CRF18 — visually lossless, NOT lossless",
                  ["-c:v", "libvpx-vp9", "-crf", "18", "-b:v", "0",
@@ -66,13 +79,14 @@ def probe_hdr(path):
                 "-of", "csv=p=0", path])
     return any(k in r.stdout for k in ("arib-std-b67", "smpte2084"))
 
-def psnr_ssim(ref_args, dist, frames, hdr=False, fps='24'):
+def psnr_ssim(ref_args, dist, frames, hdr=False, fps='24', decoder=None, dist_pre=''):
     out = {}
     for metric in ("psnr", "ssim"):
-        r, _ = run(["ffmpeg", "-v", "info", "-i", dist] + ref_args +
+        dec = ["-c:v", decoder] if decoder else []  # vp9 alpha: native decoder drops it
+        r, _ = run(["ffmpeg", "-v", "info"] + dec + ["-i", dist] + ref_args +
                    ["-frames:v", str(frames), "-lavfi",
-                    (f"[0:v]settb=AVTB,setpts=N/({fps}*TB)[d];"
-                     f"[1:v]{TONEMAP + ',' if hdr else ''}settb=AVTB,setpts=N/({fps}*TB)[r];"
+                    (f"[0:v]{dist_pre + ',' if dist_pre else ''}trim=end_frame={frames},settb=AVTB,setpts=N/({fps}*TB)[d];"
+                     f"[1:v]{TONEMAP + ',' if hdr else ''}trim=end_frame={frames},settb=AVTB,setpts=N/({fps}*TB)[r];"
                      f"[d][r]{metric}"), "-f", "null", "-"])
         for line in r.stderr.splitlines():
             if metric.upper() in line and ("average" in line or "All" in line):
@@ -107,13 +121,22 @@ def main():
         args = list(args)
         if hdr and name == "hq-x264":
             args = ["-vf", TONEMAP] + args
-        if hdr and name in ("hq-x265", "hq-av1"):
+        if hdr and name in ("hq-x265", "hq-av1", "hq-av1-grain"):
             args += ["-color_primaries", "bt2020", "-color_trc", "arib-std-b67",
                      "-colorspace", "bt2020nc"]
         out = os.path.join(a.out, f"{name}.{ext}")
-        r, enc_s = run(["ffmpeg", "-y", "-v", "error"] + src +
-                       ["-map", "0:v:0", "-map", "0:a?", "-frames:v", str(a.frames),
-                        "-r", a.fps, "-metadata:s:v:0", "rotate=0"] + args + [out])
+        if name == "hq-alpha-stacked":
+            graph = ("[0:v]format=bgra,split[c][al];[c]format=yuv420p[top];"
+                     "[al]extractplanes=a,format=gray,format=yuv420p[bot];"
+                     "[top][bot]vstack[v]")
+            cmd = (["ffmpeg", "-y", "-v", "error"] + src +
+                   ["-filter_complex", graph, "-map", "[v]", "-map", "0:a?",
+                    "-frames:v", str(a.frames), "-r", a.fps] + args + [out])
+        else:
+            cmd = (["ffmpeg", "-y", "-v", "error"] + src +
+                   ["-map", "0:v:0", "-map", "0:a?", "-frames:v", str(a.frames),
+                    "-r", a.fps, "-metadata:s:v:0", "rotate=0"] + args + [out])
+        r, enc_s = run(cmd)
         if r.returncode != 0:
             results.append({"tier": name, "error": r.stderr[-300:]}); continue
         row = {"tier": name, "label": label, "bytes": os.path.getsize(out),
@@ -124,7 +147,13 @@ def main():
             got = framemd5(out, a.frames, pix)
             row["exact_hash"] = "PASS" if ref == got and ref else "FAIL"
         else:
-            row.update(psnr_ssim(src, out, a.frames, hdr=(hdr and name == "hq-x264"), fps=a.fps))
+            unstack = ("split[top][bot];[top]crop=iw:ih/2:0:0,format=bgra[c];"
+                       "[bot]crop=iw:ih/2:0:ih/2,format=gray[al];[c][al]alphamerge"
+                       if name == "hq-alpha-stacked" else "")
+            row.update(psnr_ssim(src, out, a.frames, hdr=(hdr and name == "hq-x264"),
+                                 fps=a.fps,
+                                 decoder="libvpx-vp9" if name == "hq-alpha-vp9" else None,
+                                 dist_pre=unstack))
         results.append(row); print(json.dumps(row))
     json.dump(results, open(os.path.join(a.out, "results.json"), "w"), indent=1)
 

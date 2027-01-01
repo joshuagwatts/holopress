@@ -1,0 +1,280 @@
+{
+ "footage": [
+  {
+   "name": "x264-tm-crf16-slow",
+   "bytes": 6875374,
+   "enc_s": 69.22,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/x264-tm-crf16-slow.mp4",
+   "psnr": 39.598557,
+   "psnr_y": 38.566446,
+   "ssim": 0.982048,
+   "ssim_y": 0.991972
+  },
+  {
+   "name": "x264-tm-crf16-slow-tunegrain",
+   "bytes": 11977388,
+   "enc_s": 79.89,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/x264-tm-crf16-slow-tunegrain.mp4",
+   "psnr": 43.172271,
+   "psnr_y": 42.080706,
+   "ssim": 0.992316,
+   "ssim_y": 0.996038
+  },
+  {
+   "name": "x264-tm-crf18-slow-denoise-regrain",
+   "bytes": 5821528,
+   "enc_s": 68.62,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/x264-tm-crf18-slow-denoise-regrain.mp4",
+   "psnr": 37.953865,
+   "psnr_y": 36.818685,
+   "ssim": 0.976925,
+   "ssim_y": 0.987955
+  },
+  {
+   "name": "av1-crf20-p8",
+   "bytes": 6824937,
+   "enc_s": 81.26,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/av1-crf20-p8.mp4",
+   "psnr": 42.221654,
+   "psnr_y": 40.971321,
+   "ssim": 0.990756,
+   "ssim_y": 0.994712
+  },
+  {
+   "name": "av1-crf24-p8",
+   "bytes": 5786668,
+   "enc_s": 68.49,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/av1-crf24-p8.mp4",
+   "psnr": 41.092982,
+   "psnr_y": 39.841378,
+   "ssim": 0.988154,
+   "ssim_y": 0.993289
+  },
+  {
+   "name": "av1-crf28-p8",
+   "bytes": 4445414,
+   "enc_s": 49.47,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/av1-crf28-p8.mp4",
+   "psnr": 39.397187,
+   "psnr_y": 38.10473,
+   "ssim": 0.98363,
+   "ssim_y": 0.990328
+  },
+  {
+   "name": "av1-crf24-p8-filmgrain16",
+   "bytes": 5530166,
+   "enc_s": 66.67,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/av1-crf24-p8-filmgrain16.mp4",
+   "psnr": 39.81387,
+   "psnr_y": 38.634827,
+   "ssim": 0.982493,
+   "ssim_y": 0.990875
+  },
+  {
+   "name": "av1-crf24-p8-filmgrain16-denoise",
+   "bytes": 5530166,
+   "enc_s": 68.18,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/av1-crf24-p8-filmgrain16-denoise.mp4",
+   "psnr": 39.81387,
+   "psnr_y": 38.634827,
+   "ssim": 0.982493,
+   "ssim_y": 0.990875
+  },
+  {
+   "name": "av1-crf28-p8-filmgrain16-denoise",
+   "bytes": 4299791,
+   "enc_s": 97.9,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/av1-crf28-p8-filmgrain16-denoise.mp4",
+   "psnr": 38.535181,
+   "psnr_y": 37.288509,
+   "ssim": 0.978621,
+   "ssim_y": 0.987914
+  },
+  {
+   "name": "av1-crf24-p8-tune0",
+   "bytes": 6067191,
+   "enc_s": 53.9,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/av1-crf24-p8-tune0.mp4",
+   "psnr": 40.987227,
+   "psnr_y": 39.734316,
+   "ssim": 0.987885,
+   "ssim_y": 0.993086
+  },
+  {
+   "name": "x265-crf16-med",
+   "bytes": 7525919,
+   "enc_s": 54.42,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/x265-crf16-med.mp4",
+   "psnr": 42.731622,
+   "psnr_y": 41.370553,
+   "ssim": 0.993132,
+   "ssim_y": 0.995569
+  },
+  {
+   "name": "x265-crf20-med",
+   "bytes": 4902563,
+   "enc_s": 43.57,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/x265-crf20-med.mp4",
+   "psnr": 39.803455,
+   "psnr_y": 38.507408,
+   "ssim": 0.985621,
+   "ssim_y": 0.991719
+  },
+  {
+   "name": "x265-crf24-med",
+   "bytes": 3203558,
+   "enc_s": 37.66,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/x265-crf24-med.mp4",
+   "psnr": 36.907883,
+   "psnr_y": 35.532728,
+   "ssim": 0.975551,
+   "ssim_y": 0.984006
+  },
+  {
+   "name": "x265-crf20-med-tunegrain",
+   "bytes": 4891736,
+   "enc_s": 43.7,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/x265-crf20-med-tunegrain.mp4",
+   "psnr": 38.317748,
+   "psnr_y": 36.859762,
+   "ssim": 0.983824,
+   "ssim_y": 0.986935
+  },
+  {
+   "name": "x265-crf20-med-psy",
+   "bytes": 4896279,
+   "enc_s": 46.02,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/x265-crf20-med-psy.mp4",
+   "psnr": 39.72444,
+   "psnr_y": 38.427039,
+   "ssim": 0.985513,
+   "ssim_y": 0.991753
+  },
+  {
+   "name": "x265-crf22-med-denoise",
+   "bytes": 3761967,
+   "enc_s": 40.36,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/x265-crf22-med-denoise.mp4",
+   "psnr": 38.346696,
+   "psnr_y": 37.025322,
+   "ssim": 0.980853,
+   "ssim_y": 0.988439
+  },
+  {
+   "name": "x265-crf22-med-denoise-regrain",
+   "bytes": 4482748,
+   "enc_s": 44.57,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/x265-crf22-med-denoise-regrain.mp4",
+   "psnr": 37.994932,
+   "psnr_y": 36.681837,
+   "ssim": 0.980188,
+   "ssim_y": 0.987571
+  },
+  {
+   "name": "av1-crf24-p6",
+   "bytes": 5513222,
+   "enc_s": 129.4,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/av1-crf24-p6.mp4",
+   "psnr": 41.369206,
+   "psnr_y": 40.117889,
+   "ssim": 0.988864,
+   "ssim_y": 0.993638
+  },
+  {
+   "name": "av1-crf24-p6-filmgrain16-denoise",
+   "bytes": 5249308,
+   "enc_s": 129.93,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/av1-crf24-p6-filmgrain16-denoise.mp4",
+   "psnr": 39.977103,
+   "psnr_y": 38.802151,
+   "ssim": 0.983018,
+   "ssim_y": 0.991126
+  }
+ ],
+ "alpha": [
+  {
+   "name": "vp9-alpha-crf12",
+   "bytes": 1363801,
+   "enc_s": 30.33,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/vp9-alpha-crf12.webm",
+   "alpha_psnr": 57.330873,
+   "comp_black_psnr": 54.871835,
+   "comp_black_psnr_y": 53.65915,
+   "comp_black_ssim": 0.999038
+  },
+  {
+   "name": "vp9-alpha-crf18",
+   "bytes": 1055293,
+   "enc_s": 27.58,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/vp9-alpha-crf18.webm",
+   "alpha_psnr": 54.908766,
+   "comp_black_psnr": 53.988886,
+   "comp_black_psnr_y": 52.824777,
+   "comp_black_ssim": 0.998887
+  },
+  {
+   "name": "vp9-alpha-crf24",
+   "bytes": 861701,
+   "enc_s": 28.18,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/vp9-alpha-crf24.webm",
+   "alpha_psnr": 53.118543,
+   "comp_black_psnr": 53.167367,
+   "comp_black_psnr_y": 52.037929,
+   "comp_black_ssim": 0.99873
+  },
+  {
+   "name": "vp9-alpha444-crf18",
+   "error": "vost#0:0/libvpx-vp9 @ 0x59b3108725c0] [enc:libvpx-vp9 @ 0x59b310872b80] Could not open encoder before EOF\n[vost#0:0/libvpx-vp9 @ 0x59b3108725c0] Task finished with error: Invalid argument\n[vost#0:0/libvpx-vp9 @ 0x59b3108725c0] Terminating thread with error: Invalid argument\n[out#0/webm @ 0x59b310871e40] Nothing was written into output file, because at least one of its streams received no packets.\n"
+  },
+  {
+   "name": "prores4444",
+   "bytes": 16165844,
+   "enc_s": 12.1,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/prores4444.mov",
+   "alpha_psnr": "inf",
+   "comp_black_psnr": 65.96208,
+   "comp_black_psnr_y": 64.972966,
+   "comp_black_ssim": 0.999824
+  },
+  {
+   "name": "x264-flat-crf16",
+   "bytes": 496109,
+   "enc_s": 12.42,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/x264-flat-crf16.mp4",
+   "alpha_psnr": 0.779113,
+   "comp_black_psnr": 30.156548,
+   "comp_black_psnr_y": 28.480154,
+   "comp_black_ssim": 0.97077
+  },
+  {
+   "name": "stacked-x264-crf16",
+   "bytes": 781523,
+   "enc_s": 19.61,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/stacked-x264-crf16.mp4",
+   "alpha_psnr": 49.60884,
+   "comp_black_psnr": 52.595737,
+   "comp_black_psnr_y": 51.373442,
+   "comp_black_ssim": 0.998662
+  },
+  {
+   "name": "stacked-x265-crf20",
+   "bytes": 772699,
+   "enc_s": 91.9,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/stacked-x265-crf20.mp4",
+   "alpha_psnr": 49.378432,
+   "comp_black_psnr": 51.519901,
+   "comp_black_psnr_y": 50.687363,
+   "comp_black_ssim": 0.998532
+  },
+  {
+   "name": "twostream-x265-crf20",
+   "bytes": 786122,
+   "enc_s": 65.19,
+   "file": "/home/hatch/workspace/holopress/work-techkeys/lane-d-out/twostream-x265-crf20.mp4",
+   "alpha_psnr": 49.315691,
+   "comp_black_psnr": 51.625611,
+   "comp_black_psnr_y": 50.70034,
+   "comp_black_ssim": 0.99855
+  }
+ ]
+}

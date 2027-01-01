@@ -1,0 +1,11 @@
+[
+ {
+  "tier": "hq-x264",
+  "label": "High Quality MP4 x264 CRF16 slow \u2014 visually lossless, NOT lossless",
+  "bytes": 6877727,
+  "enc_s": 28.43,
+  "file": "bench-footage3/hq-x264.mp4",
+  "psnr": "PSNR y:15.955290 u:33.963651 v:34.222954 average:17.682977 min:15.235062 max:41.000855",
+  "ssim": "SSIM Y:0.469055 (2.749501) U:0.815748 (7.345882) V:0.834290 (7.806523) All:0.587709 (3.847966)"
+ }
+]

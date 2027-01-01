@@ -1462,3 +1462,52 @@ archive enc scout, fast dec Pareto gate decision, learned
 host fix. Pushed github joshuagwatts/holopress lab/ for
 Grok (no corpus images/checkpoints/Kodak rows).
 Install/site Joshua go.
+
+## Merge13/fastdec2 + learned causal + TechKeys beautiful round 2027-01-01v (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts. Consolidates
+round u (merge13) with fastdec round 2 and the TechKeys
+beautiful-tier lane; all candidates, nothing installed,
+site untouched.
+(1) Merge13 archive 32 items 4,352,335 (-0.238% vs
+merge12 4,362,702, never-worse, SHA-256 exact hostile
+decode). Holes vs fm4: screenshot -0.73% CLOSED, helix
+-0.15% CLOSED, flat-art-1 +0.57% remaining (the last
+archive hole vs fm4). Cathedral six -10.49% vs fm4.
+Fast 34 items 5,967,301, size/file_sha identical to
+merge12 34/34.
+(2) Fastdec round 2 (work-fastdec, exact decode trim on
+round 1, no format change): prof-6 hdr33 decode
+interleaved A/B ratio 0.547x merge12 (-45.3%; 0.847x
+round 1), sizes identical (fast 5,967,301, file_sha
+34/34 vs merge12/round 1), compat 69/69, ASan/UBSan
+clean. Est. fast decode ~2.2x merge11 (was 3.64x
+merge12) -- still the fast price, stated. Candidate for
+next merge; round 1 already in merge13.
+(3) Learned causal retrain (work-learn6, NOT merged):
+pre-committed gate G1 FAIL -- val28 c256 integer
+switched 2.9199 bpsp vs gate <=2.80. Exact-(R,G) B
+value-set gain 0.1902 bpsp survives (G2 pass). Kodak
+not evaluated; the earlier leaked (non-causal) rate is
+not decodable and must not be quoted. Host is the
+bottleneck; next stability/QAT/per-channel grids with
+re-baselined gates.
+(4) TechKeys beautiful tier (work-techkeys RESULTS2,
+visually lossless NOT lossless): PSNR bug fixed --
+harness frame pairing dragged x264 footage PSNR y to
+24.49; true x264 CRF16 y38.57, grain never binding at
+CRF16-24. AV1 film-grain synthesis -4.8% bytes at
+preset6 CRF24, added as opt-in tier hq-av1-grain
+(default unchanged until Joshua judges by eye).
+Alpha: stacked-alpha x264 MP4 781,523 B, composite
+PSNR 52.60 (26% smaller than VP9 alpha CRF18, plays
+anywhere, needs unstack); VP9 alpha true alpha PSNR
+54.91 via libvpx decode (ffmpeg native drops alpha).
+HEVC alpha not producible in this stack (libx265/
+SVT-AV1/libaom expose no alpha format; yuva silently
+flattens) -- no HEVC-alpha claim.
+5-10% all fronts NOT achieved (flat-art +0.57% vs fm4,
+fast decode ~2.2x merge11, learned G1 failed). Next:
+flat-art host, fastdec2 into next merge, learned host
+fix, Joshua's eye on AV1 grain + stacked alpha. Pushed
+github joshuagwatts/holopress lab/ for Grok (no corpus
+images/checkpoints/Kodak rows). Install/site Joshua go.

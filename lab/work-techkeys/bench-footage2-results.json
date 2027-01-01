@@ -1,0 +1,19 @@
+[
+ {
+  "tier": "lossless",
+  "label": "EXACT lossless (FFV1)",
+  "bytes": 106793613,
+  "enc_s": 12.11,
+  "file": "bench-footage2/lossless.mkv",
+  "exact_hash": "PASS"
+ },
+ {
+  "tier": "hq-x264",
+  "label": "High Quality MP4 x264 CRF16 slow \u2014 visually lossless, NOT lossless",
+  "bytes": 6798765,
+  "enc_s": 22.85,
+  "file": "bench-footage2/hq-x264.mp4",
+  "psnr": "PSNR y:16.122248 u:37.789707 v:41.918369 average:17.872918 min:15.142884 max:41.301640",
+  "ssim": "SSIM Y:0.467306 (2.735225) U:0.896018 (9.830428) V:0.956406 (13.605698) All:0.620275 (4.205307)"
+ }
+]

@@ -1,0 +1,38 @@
+/home/hatch/workspace/holopress/work-fastdec/bench.py:77: DeprecationWarning: This process (pid=2879) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+fastdec-fast flat-shapes 325 hdr 13 PASS cpu 1.518 wall 7.917
+fastdec-fast gradient 511 hdr 0 PASS cpu 0.356 wall 2.17
+fastdec-fast photo-ish 117033 hdr 22 PASS cpu 8.269 wall 50.667
+fastdec-fast cathedral-deco-mandala 66971 hdr 33 PASS cpu 5.637 wall 20.672
+fastdec-fast cathedral-nave-coffer 60686 hdr 33 PASS cpu 5.176 wall 22.285
+fastdec-fast cathedral-nave-crypt 60516 hdr 19 PASS cpu 5.778 wall 28.586
+fastdec-fast cathedral-nave-curved 60015 hdr 19 PASS cpu 6.051 wall 27.883
+fastdec-fast cathedral-nave-helix 57639 hdr 33 PASS cpu 8.591 wall 43.107
+fastdec-fast cathedral-nave-mirror 54239 hdr 33 PASS cpu 5.285 wall 20.071
+fastdec-fast alpha-logo 538361 hdr 18 PASS cpu 7.724 wall 35.216
+fastdec-fast alpha-gradient 509 hdr 0 PASS cpu 0.363 wall 1.972
+fastdec-fast alpha-photo 155675 hdr 18 PASS cpu 10.299 wall 50.828
+fastdec-fast alpha-cathedral 71545 hdr 19 PASS cpu 2.308 wall 7.277
+fastdec-fast alpha-1 228675 hdr 20 PASS cpu 10.793 wall 38.181
+fastdec-fast footage-3-crop512 143967 hdr 22 PASS cpu 15.824 wall 62.27
+fastdec-fast alpha-2 211954 hdr 20 PASS cpu 10.583 wall 37.188
+fastdec-fast alpha-3 292222 hdr 20 PASS cpu 11.19 wall 53.789
+fastdec-fast alpha-4 238006 hdr 20 PASS cpu 11.934 wall 38.118
+fastdec-fast noise 589834 hdr 0 PASS cpu 5.94 wall 26.129
+fastdec-fast footage-1-crop512 262343 hdr 22 PASS cpu 15.163 wall 53.814
+fastdec-fast screenshot-1 250478 hdr 33 PASS cpu 38.762 wall 185.192
+fastdec-fast flat-logo-3 22106 hdr 33 PASS cpu 13.784 wall 72.807
+fastdec-fast flat-art-1 340204 hdr 33 PASS cpu 50.53 wall 242.903
+fastdec-fast photo-phone-1 1496898 hdr 16 PASS cpu 40.37 wall 177.806
+fastdec-fast flat-art-13 34340 hdr 33 PASS cpu 21.497 wall 80.291
+fastdec-fast flat-logo-10 69254 hdr 33 PASS cpu 44.307 wall 234.123
+fastdec-fast flat-logo-11 8021 hdr 33 PASS cpu 8.716 wall 42.393
+fastdec-fast flat-logo-5 2990 hdr 33 PASS cpu 6.157 wall 31.022
+fastdec-fast flat-logo-7 8122 hdr 33 PASS cpu 5.999 wall 19.901
+fastdec-fast flat-logo-8 2686 hdr 33 PASS cpu 2.45 wall 17.617
+fastdec-fast flat-logo-alpha-1 38135 hdr 13 PASS cpu 37.125 wall 149.563
+fastdec-fast flat-logo-alpha-2 9967 hdr 33 PASS cpu 9.702 wall 74.505
+fastdec-fast flat-logo-alpha-4 393060 hdr 33 PASS cpu 73.342 wall 332.896
+fastdec-fast flat-ui-12 80014 hdr 33 PASS cpu 123.128 wall 470.89
+rows 34 pass 34
+fastdec-fast items 34 size 5967301 enc_cpu 624.65 dec_cpu 41.48 pass 34

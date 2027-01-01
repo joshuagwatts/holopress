@@ -17,7 +17,114 @@ archive semantics/sizes are untouched. No format change;
 merge12/merge11 decoder compatibility is exactly as merge12
 (hdr33 still clean-rejected by merge11).
 
-## Headline
+## Round 2 (2027-01-01, on top of round 1 below)
+
+`patch_fastdec2.py` regenerates `bitmix.inc.c` (md5 807e8bf7…)
+from round-1 `bitmix.fastdec1.inc.c` (6981cb36…); `./regen.sh`
+runs both patches in order, md5-stable. Again every change is
+output-identical for every config: fast size stays
+**5,967,301 (−1.453% vs merge11, never-worse per item)**,
+file_sha identical to merge12 and round 1 on 34/34, no format
+change. (Round 1 already merged into merge13; round 2 is a
+further exact trim for the next merge, same patch shape.)
+
+- **Prof-6 hdr33 decode interleaved A/B (2 reps median,
+  per-child rusage, SHA-exact, `dectime-r2.json`): merge12
+  26.21 → round1 16.93 → round2 14.34 CPU-s; round2/merge12
+  ratio 0.547 (−45.3%), round2/round1 0.847 (−15.3%)**, per
+  item vs merge12 0.48–0.63. VM contended by parallel lanes;
+  interleaved ratio is the claim.
+- **Full fast corpus bench (34/34 SHA-exact hostile decode,
+  `fastdec2.jsonl`): size 5,967,301, enc_cpu 624.65,
+  dec_cpu 41.48** (round1 lane 643.6/48.89, merge12 lane
+  659.6/62.34, cross-session). Estimated fast dec vs merge11
+  at prof ratio: hdr33 55.42×0.547≈30.3 + non-hdr33 ~6.9 ≈
+  37.2 vs 17.1 = **~2.2×** (was 3.64× merge12, ~2.3× round1).
+  Still a real fast-tier price; 5–10% better on all fronts
+  NOT achieved.
+- Archive spot (flat-shapes/flat-logo-5/flat-logo-7/helix,
+  merge12 archive): 4/4 PASS, size/file_sha identical
+  (66,125), enc_cpu 121.85, dec_cpu 3.01 (`archive-spot2.jsonl`;
+  round1 spot 134.3/4.88 cross-session).
+
+| item | trial | merge12 dec | round1 | round2 | r2/m12 |
+|---|---|---:|---:|---:|---:|
+| cathedral-nave-helix | id | 1.679 | 0.978 | 0.811 | 0.483 |
+| screenshot-1 | lit | 8.314 | 4.805 | 4.175 | 0.502 |
+| flat-logo-5 | id | 0.948 | 0.678 | 0.598 | 0.631 |
+| flat-art-13 | lit | 1.516 | 1.045 | 0.858 | 0.566 |
+| flat-ui-12 | id | 7.199 | 4.991 | 4.248 | 0.590 |
+| flat-art-1 | lit | 6.553 | 4.433 | 3.648 | 0.557 |
+
+Stage A/B (4 items, 2 reps, median-sum vs round1 7.584):
+stage1 mixer core 6.728, +stage2 smap32 6.484, +stage3 walk
+arrays 6.839 (noise, contended), +stage4 arena 6.378
+(ratio 0.841); stage5 hash-sharing in prof-6 above.
+
+Round-2 exact optimizations (all byte-identical):
+1. Mixer core: BmAct entries (tab ptr/mask/shift-table/model)
+   replace tab_e/tabmask/sh_of indirection; entry pointers
+   prefetch-all then values cached from sum loop into update
+   loop (no reload/re-address); tab update specialized by bit
+   (sign of diff known, p∈[2,16382]); APM updates from loaded
+   entries; weight update skipped when logit==0 (identity,
+   W already clamped).
+2. Successor entries 48B→32B: val[4..7] moved to parallel
+   smapx allocated only cfg10&32 (depth-8 MRU semantics
+   preserved); slot passed from hash (no ptr-diff); put
+   reuses hit status from pixel start; MRU fast path when
+   val already slot 0.
+3. Walk arrays removed: prev-row segment + horizontal-run
+   derived from a monotonic equal-run pointer over prev-row
+   pixels (seglen=pe−ps, segoff=x−ps, segrem=pe−x−1,
+   hrun_prev[x]=x−ps; exact incl. segrem=−1 bucket edge);
+   hitrow uint8, vrun uint8 capped at bucket cap 64; dead
+   spreadbk/grad729 skips on copy/mtf/id hits.
+4. Table arena: tabs+smaps+valid+smapx+idmap+indres+col in
+   one mmap with MADV_HUGEPAGE on Linux (TLB reach over
+   ~40MB random-access tables), calloc fallback per object;
+   allocation strategy only, no semantics. Encode benefits
+   too (enc_cpu above).
+5. Hash sharing: hash32(cur) once per pixel serves
+   end-of-pixel id lookup + next pixel succ-W entry +
+   hbase[1]; hash32(cN) serves succ-N entry + hbase[2] +
+   id cid lookup; id-lookup skip on hits while palette not
+   full (cur is a prior pixel value, already inserted).
+
+Compat/robustness round 2: `compat_fastdec.py` **69/69 PASS**
+(`compat-r2.log`, same suite as round 1: byte-identity vs
+merge11 ref, hdr31/32/33 isolation, hostile-env SHA-exact,
+clean rejects, truncations/bitflip, lite edges, synthetic
+byte-identity incl. white/white sentinel); ASan+UBSan
+(`asan-r2.log`): hdr33 helix/flat-art-13 + all 5 merge12
+hdr32 trials encode + hostile decode SHA-exact, 60+60 hdr33
++ 60 hdr32 mutations, 0 sanitizer reports. Bench decode
+hostile-env as round 1. Pareto cheaper-hdr33 gate options
+from round 1 unchanged, still NOT shipped.
+
+Files round 2: `patch_fastdec2.py` (BM_STAGE_MAX caps stages
+for A/B), `bitmix.fastdec1.inc.c`, `dectime-r2.json`,
+`fastdec2.jsonl`, `bench-fastdec2.log`, `archive-spot2.jsonl`,
+`compat-r2.log`, `asan-r2.log`, `bmh-fastdec1`/`hp6-fastdec1`
+(round-1 builds for A/B).
+
+```sh
+cd ~/workspace/holopress/work-fastdec
+./regen.sh
+python3 dectime.py 2 ./bmh12:merge12 ./bmh-fastdec1:fd1 ./bmh-fastdec:fd2 -- cathedral-nave-helix screenshot-1 flat-logo-5 flat-art-13 flat-ui-12 flat-art-1
+python3 compat_fastdec.py
+gcc -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -o bmh-fastdec-asan harness.c -lm
+python3 asan_fastdec.py
+rm -f fastdec2.jsonl; timeout 7200 python3 bench.py fastdec-fast all 4 fastdec2.jsonl
+```
+
+Verdict round 2: **keep as candidate** — exact trim, fast
+size 5,967,301 unchanged (−1.453% vs merge11, never-worse),
+hdr33 dec 0.547× merge12 / 0.847× round1 interleaved (est.
+fast dec ~2.2× merge11 vs 3.64×), enc also faster.
+Install/site Joshua go. Round-1 detail below.
+
+## Headline (round 1)
 
 - **Prof-9 hdr33 decode (84% of hdr33 dec_cpu, interleaved
   A/B, per-child rusage, SHA-exact): 60.11 → 35.21 CPU-s,

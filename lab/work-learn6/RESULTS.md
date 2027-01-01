@@ -175,3 +175,30 @@ python3 test_causal.py         # G4 audits/roundtrip (dev data)
 python3 eval_all.py 3          # val28 + broad integer (resume-safe)
 python3 eval_bridge.py         # float/int-sim bridge val28 c256
 ```
+
+## Addendum 2027-01-01 — honest rate vs cjxl 2.885, re-verification
+cjxl e9 2.885 bpsp is a **Kodak-24 full-frame** number
+(work-leap-learn2/work-learn3). This lane's causal rates are
+**Open Images val28 center crops**, a different corpus/crop, and
+Kodak was test-only and not evaluated here per PRECOMMIT — so
+no like-for-like cjxl verdict exists for the causal host, and
+none is claimed. Arithmetic only, labeled non-comparable:
+causal retrained val28 c256 switched 2.9199 is +0.0349 bpsp
+(+1.21%) above the Kodak cjxl figure; best causal baseline
+(old weights made causal, val28 c256) 2.8788 is -0.0062
+(-0.21%) below it. Neither says the causal host beats or loses
+to cjxl on Kodak. The only same-corpus Kodak learned number,
+2.575 bpsp (-10.7% vs cjxl), is leak-inflated/non-decodable
+and must not be quoted. A causal Kodak rate remains unmeasured
+until a future pre-committed one-shot test (scaled-host gate);
+evaluating Kodak now, after the val28 G1 failure, would spend
+that test on a killed configuration.
+Re-verification this session: manifest re-counted 640 rows,
+600 train / 40 val, 640/640 CC BY 2.0 license + author + sha256;
+results.json aggregates re-read (val28 c256 none 3.1101 /
+exact=switched 2.9199 / gain 0.1902, exact 28/28; c512
+2.9514 / 2.7125 / 0.2389); `python3 test_causal.py` re-run
+ALL TESTS PASS (causality audit synthetic+val0, blockwise==
+trunk_image incl. borders/tiny, C eval==Python eval, serial-
+causal SHA-256 roundtrips). Verdict unchanged: G1 FAIL, G2/G3/
+G4 PASS, configuration killed, best causal baseline 2.8788.

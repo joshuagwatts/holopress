@@ -190,3 +190,22 @@ never-worse, screenshot/helix holes closed vs fm4, flat
 +0.57%; fast size identical 5,967,301 with hdr33 dec
 −37.6% interleaved A/B; archive enc/dec CPU also down
 cross-session. Install/site Joshua go.
+
+## Independent re-verification (Lane B task, 2027-01-01)
+
+Re-checked from the lane artifacts, no numbers taken on
+trust: jsonl audit reproduces archive 32 = 4,352,335 vs
+merge12 4,362,702 (−10,367, −0.238%, 12W/20T/0L, 32/32
+PASS, file_sha = holes3 32/32) and fast 34 = 5,967,301
+(size + file_sha identical merge12 34/34, 34/34 PASS);
+holes flat-art-1 312,700 (+0.57% vs fm4 310,913),
+screenshot-1 240,918 (−0.73% vs 242,698, CLOSED),
+helix 55,054 (−0.15% vs 55,135, CLOSED), all hdr35 PASS;
+cathedral six 344,456 (−10.49% vs fm4). Regen from
+pristine merge12 copies in a scratch dir reproduces
+md5 holopress6.c 35878d9b…, bitmix.inc.c 888fd2cb…,
+harness.c a9758032… exactly. Compat re-run 115/115
+(`verify-compat.log`), ASan/UBSan re-run bad_total 0
+(`verify-asan.log`; first attempt lost to a VM restart,
+rerun clean). Candidate merge13 stands; flat-art-1
+remains the one open hole at +0.57%. No install/site/push.

@@ -40,7 +40,7 @@
    hdr31 (cfg9 carrier, no cfg10 byte) but lite semantics --
    candidate set capped at the base 12 (no copyx/slots47),
    work-fastdec: exact decode-cost trim, byte-identical output
-   for every config (see patch_fastdec.py),
+   for every config (see patch_fastdec.py + patch_fastdec2.py),
    model tables capped at 2^18, successor maps 2^18/2^17,
    active-model-only table/hash/vote work. Old decoders clean-
    reject hdr33. Non-lite paths output-identical to merge11:
@@ -198,22 +198,27 @@ static const int bm_sizes[BM_NM]={
     1<<12,1<<18,1<<11,1<<19,1<<19,1<<12,1<<18,1<<10,
     1<<9,1<<12,1<<18,1<<13,1<<13,1<<12,1<<12,1<<18};
 typedef struct { uint32_t *e; } BmTab; /* (p^8192)|(n<<16) */
-typedef struct { uint64_t key; uint32_t val[8]; uint32_t pos; } BmSEnt;
+#if defined(__linux__)
+#include <sys/mman.h>
+#endif
+typedef struct { uint64_t key; uint32_t val[4]; uint32_t pos; } BmSEnt;
+typedef struct { uint32_t *e; int mask; const uint8_t *sh; int m; } BmAct;
 typedef struct {
     BmTab tab[BM_NM]; BmTab apm1, apm2;
     int cfg10, cur_model;
     int lite, sbits[6], tabmask[BM_NM], need_hbase, need_vote;
     int idmapalloc, colmask;
+    void *arena; size_t arena_len, arena_off;
     int16_t *stretch_xor; uint16_t *squash_full;
     uint8_t sh_norm[256], sh_hash[256], sh_apm[2][256];
     const uint8_t *sh_of[BM_NM]; uint32_t *tab_e[BM_NM];
-    int act_copy[BM_NM], act_lit[BM_NM], act_non[BM_NM];
+    BmAct act_copy[BM_NM], act_lit[BM_NM], act_non[BM_NM];
     int nact_copy, nact_lit, nact_non;
     int16_t *valrow[4]; int plo_ch[4], phi_ch[4];
     int16_t bias729[4][729]; int type_ema[32];
     int cand_freqfine, cand_agefine;
     int16_t wgt[BM_NWCTX][BM_NM]; /* fp64: 512 = weight 8 */
-    BmSEnt *smap[6]; uint8_t *smap_valid[6]; /* 0:(W,N) 1:W 2:N 3:(W,NW) 4:(NW,N) 5:(N,NE) */
+    BmSEnt *smap[6]; uint8_t *smap_valid[6]; uint32_t *smapx[6]; /* 0:(W,N) 1:W 2:N 3:(W,NW) 4:(NW,N) 5:(N,NE) */
     uint32_t *mtf; int mtfsz, mtfn, mtfmaxpos;
     int xf, rate, wshift, olsshift, actsplit, copyon;
     int olsinit, biasfast, predbase;
@@ -229,14 +234,12 @@ typedef struct {
     int extctx, adaptprof, cur_copystage, apmrate2;
     size_t enc_limit;
     int runfine, segremfine, cand_agebk2;
-    int *hrun_prev, *hrun_cur;
     uint32_t *col_c; int32_t *col_pos, *col_cnt;
     uint32_t cand_px;
     int cand_type, cand_triedmask, cand_distinct, cand_eqpat;
     int cand_age_bk, cand_freq_bk, cand_distW_bk, cand_distN_bk;
     int cand_runbk, vrunbk, succage1bk, succage2bk;
-    int *hitrow_prev, *hitrow_cur;
-    int *seglen_prev, *segoff_prev, *seglen_cur, *segoff_cur;
+    uint8_t *hitrow_prev, *hitrow_cur;
     int hitabove, seglenbk, segoffbk, segrembk, streakbk;
     int since_lit, lit_streak, signpat;
     uint64_t mask64; uint8_t *palvalid;
@@ -251,8 +254,7 @@ typedef struct {
     int16_t bias[4][27];
     int ema[4];
     int16_t *resrow[3];
-    int *vrun;
-    int32_t *indres; /* indirect: last residual under hash(W,N,ch) */
+    int32_t *indres; uint8_t *vrun8; /* indirect: last residual under hash(W,N,ch) */
     /* match state */
     long match_off; int match_len;
     /* per-pixel context */
@@ -276,6 +278,30 @@ static inline int bm_stretch(int p14){
 static inline int bm_squash(int logit){
     int x=(logit>>2)+512; if(x<0)x=0; if(x>1023)x=1023; int f=logit&3;
     return bm_squash_tab[x]+(((int)bm_squash_tab[x+1]-bm_squash_tab[x])*f>>2); }
+/* zeroed arena for tabs/smaps: one mmap, MADV_HUGEPAGE where
+   available (random access over ~40MB of tables; TLB reach).
+   Allocation strategy only -- no format semantics. Fallback:
+   calloc per object (arena NULL) when mmap unavailable. */
+static void *bm_arena_alloc(BmState*s,size_t bytes){
+    bytes=(bytes+63)&~(size_t)63;
+    if(s->arena){ void *p=(char*)s->arena+s->arena_off;
+        s->arena_off+=bytes; return p; }
+    return calloc(1,bytes); }
+static void bm_arena_open(BmState*s,size_t total){
+    s->arena=NULL; s->arena_len=0; s->arena_off=0;
+#if defined(__linux__)
+    total=(total+(2u<<20)-1)&~((size_t)(2u<<20)-1);
+    void *p=mmap(NULL,total,PROT_READ|PROT_WRITE,
+                 MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
+    if(p!=MAP_FAILED){ s->arena=p; s->arena_len=total;
+#ifdef MADV_HUGEPAGE
+        madvise(p,total,MADV_HUGEPAGE);
+#endif
+    }
+#else
+    (void)total;
+#endif
+}
 static void bm_tab_init(BmTab*t,int size){
     t->e=calloc((size_t)size,4); } /* p=8192,n=0 */
 static inline int bm_ishash(int m){
@@ -367,11 +393,8 @@ static int bm_state_init(BmState*s,int w,int cfg10,int lite){
     s->idmapsz=8192; s->idmapmask=8191;
     for(int c=0;c<4;c++)for(int a=0;a<16;a++)for(int k=0;k<7;k++)
         s->predema[c][a][k]=256;
-    s->vrun=calloc(w,4);
-    s->hrun_prev=calloc(w,4); s->hrun_cur=calloc(w,4);
-    s->hitrow_prev=calloc(w,4); s->hitrow_cur=calloc(w,4);
-    s->seglen_prev=calloc(w,4); s->segoff_prev=calloc(w,4);
-    s->seglen_cur=calloc(w,4); s->segoff_cur=calloc(w,4);
+    s->vrun8=calloc(w,1);
+    s->hitrow_prev=calloc(w,1); s->hitrow_cur=calloc(w,1);
     for(int i=0;i<w;i++) s->hitrow_prev[i]=24;
     for(int r=0;r<3;r++) s->resrow[r]=calloc((size_t)w*4,2);
     return 1; }
@@ -389,24 +412,42 @@ static void bm_tabs_init(BmState*s){
     if(s->cfg10&4) for(int m=72;m<76;m++) act[m]=1;
     if(s->cfg10&8) for(int m=80;m<84;m++) act[m]=1;
     if(s->cfg10&16) for(int m=84;m<88;m++) act[m]=1;
+    { size_t total=0;
+      for(int m=0;m<BM_NM;m++) if(act[m]){
+          int sz=bm_sizes[m]<<((s->cfg10&2)&&bm_ishash(m)?1:0);
+          if(s->lite&&sz>(1<<18)) sz=1<<18;
+          total+=(size_t)sz*4+64; }
+      for(int m=0;m<6;m++){
+          if(m>=3&&!(s->copyctx&16)) continue;
+          total+=((size_t)1<<s->sbits[m])*sizeof(BmSEnt)+64;
+          total+=((size_t)1<<(s->sbits[m]-3))+64;
+          if(s->cfg10&32) total+=((size_t)1<<s->sbits[m])*16+64; }
+      if(s->copyctx&2){ int cb=s->lite?17:19;
+          total+=(size_t)(1<<cb)*12+192; }
+      total+=(size_t)(s->lite?s->idmapsz:262144)*8+64;
+      if(act[29]) total+=(size_t)(1<<18)*4+64;
+      bm_arena_open(s,total); }
     for(int m=0;m<BM_NM;m++){
         if(!act[m]){ s->tab[m].e=NULL; s->tab_e[m]=NULL;
                       s->tabmask[m]=0; continue; }
         int sz=bm_sizes[m]<<((s->cfg10&2)&&bm_ishash(m)?1:0);
         if(s->lite&&sz>(1<<18)) sz=1<<18;
-        bm_tab_init(&s->tab[m],sz);
+        s->tab[m].e=bm_arena_alloc(s,(size_t)sz*4);
         s->tab_e[m]=s->tab[m].e;
         s->tabmask[m]=sz-1; }
     { int nc=0,nl=0,nn=0;
+#define BM_ACT(dst,cnt,m) dst[cnt++]=(BmAct){s->tab_e[m],s->tabmask[m],0,m}
       for(int m=0;m<40;m++) if(act[m]){
-          s->act_copy[nc++]=m; s->act_lit[nl++]=m; s->act_non[nn++]=m; }
-      for(int m=40;m<64;m++) if(act[m]) s->act_copy[nc++]=m;
-      if(s->extctx&4) for(int m=64;m<68;m++) s->act_copy[nc++]=m;
+          BM_ACT(s->act_copy,nc,m); BM_ACT(s->act_lit,nl,m);
+          BM_ACT(s->act_non,nn,m); }
+      for(int m=40;m<64;m++) if(act[m]) BM_ACT(s->act_copy,nc,m);
+      if(s->extctx&4) for(int m=64;m<68;m++) BM_ACT(s->act_copy,nc,m);
       if(s->extctx&8) for(int m=68;m<72;m++){
-          s->act_lit[nl++]=m; s->act_non[nn++]=m; }
-      if(s->cfg10&4) for(int m=72;m<76;m++) s->act_lit[nl++]=m;
-      if(s->cfg10&8) for(int m=80;m<84;m++) s->act_copy[nc++]=m;
-      if(s->cfg10&16) for(int m=84;m<88;m++) s->act_copy[nc++]=m;
+          BM_ACT(s->act_lit,nl,m); BM_ACT(s->act_non,nn,m); }
+      if(s->cfg10&4) for(int m=72;m<76;m++) BM_ACT(s->act_lit,nl,m);
+      if(s->cfg10&8) for(int m=80;m<84;m++) BM_ACT(s->act_copy,nc,m);
+      if(s->cfg10&16) for(int m=84;m<88;m++) BM_ACT(s->act_copy,nc,m);
+#undef BM_ACT
       s->nact_copy=nc; s->nact_lit=nl; s->nact_non=nn; }
     { static const uint8_t thr[4][5]={
           {0,0,0,0,0},{2,8,32,128,224},{3,12,48,160,0},
@@ -427,7 +468,11 @@ static void bm_tabs_init(BmState*s){
           dst[t][n]=(uint8_t)sh; }
       for(int m=0;m<BM_NM;m++)
           s->sh_of[m]=((s->cfg10&128)&&bm_ishash(m))?
-                      s->sh_hash:s->sh_norm; }
+                      s->sh_hash:s->sh_norm;
+      { BmAct *lists[3]={s->act_copy,s->act_lit,s->act_non};
+        int ns[3]={s->nact_copy,s->nact_lit,s->nact_non};
+        for(int l=0;l<3;l++) for(int k=0;k<ns[l];k++)
+            lists[l][k].sh=s->sh_of[lists[l][k].m]; } }
     static const int8_t hb_of[BM_NM]={
         -1,-1,-1,-1,0,1,2,3,-1,-1,-1,-1,-1,-1,-1,-1,
         -1,-1,-1,-1,-1,-1,4,5,-1,-1,6,7,8,-1,9,-1,
@@ -442,74 +487,102 @@ static void bm_tabs_init(BmState*s){
     s->need_vote=act[16]||act[62]||act[83];
     for(int m=0;m<6;m++){
         if(m>=3&&!(s->copyctx&16)){ s->smap[m]=NULL; continue; }
-        s->smap[m]=calloc((size_t)1<<(s->sbits[m]),sizeof(BmSEnt));
-        s->smap_valid[m]=calloc((size_t)1<<(s->sbits[m]-3),1);
+        s->smap[m]=bm_arena_alloc(s,
+            ((size_t)1<<(s->sbits[m]))*sizeof(BmSEnt));
+        s->smap_valid[m]=bm_arena_alloc(s,
+            (size_t)1<<(s->sbits[m]-3));
+        s->smapx[m]=(s->cfg10&32)?bm_arena_alloc(s,
+            ((size_t)1<<(s->sbits[m]))*16):NULL;
         } /* calloc + valid bitmap = sentinel miss, any key */
     if(s->copyctx&2){
         int cb=s->lite?17:19; s->colmask=(1<<cb)-1;
-        s->col_c=malloc(sizeof(uint32_t)*(1<<cb));
-        s->col_pos=malloc(sizeof(int32_t)*(1<<cb));
-        s->col_cnt=calloc(1<<cb,4);
+        s->col_c=bm_arena_alloc(s,sizeof(uint32_t)*(1<<cb));
+        s->col_pos=bm_arena_alloc(s,sizeof(int32_t)*(1<<cb));
+        s->col_cnt=bm_arena_alloc(s,sizeof(int32_t)*(1<<cb));
         memset(s->col_pos,0xFF,sizeof(int32_t)*(1<<cb)); }
     s->idmapalloc=s->lite?s->idmapsz:262144;
-    s->idmap_e=calloc((size_t)s->idmapalloc,8);
+    s->idmap_e=bm_arena_alloc(s,(size_t)s->idmapalloc*8);
     if(act[29]){
-        s->indres=malloc(sizeof(int32_t)*(1<<18));
+        s->indres=bm_arena_alloc(s,sizeof(int32_t)*(1<<18));
         for(int i=0;i<(1<<18);i++) s->indres[i]=0x7FFFFFFF; } }
 static void bm_state_free(BmState*s){
-    for(int m=0;m<BM_NM;m++) free(s->tab[m].e);
+    if(s->arena){
+#if defined(__linux__)
+        munmap(s->arena,s->arena_len);
+#endif
+        s->arena=NULL;
+    } else {
+        for(int m=0;m<BM_NM;m++) free(s->tab[m].e);
+        for(int m=0;m<6;m++){ free(s->smap[m]); free(s->smapx[m]);
+            free(s->smap_valid[m]); }
+        free(s->col_c); free(s->col_pos); free(s->col_cnt);
+        free(s->idmap_e); free(s->indres);
+    }
     free(s->apm1.e); free(s->apm2.e);
     free(s->stretch_xor); free(s->squash_full);
     for(int r=0;r<4;r++) free(s->valrow[r]);
-    for(int m=0;m<6;m++) free(s->smap[m]);
-    free(s->mtf); free(s->palvalid); free(s->vrun); free(s->indres);
-    free(s->hrun_prev); free(s->hrun_cur);
-    free(s->col_c); free(s->col_pos); free(s->col_cnt);
+    free(s->mtf); free(s->palvalid); free(s->vrun8);
     free(s->hitrow_prev); free(s->hitrow_cur);
-    free(s->seglen_prev); free(s->segoff_prev);
-    free(s->seglen_cur); free(s->segoff_cur);
-    free(s->idmap_e);
     for(int r=0;r<3;r++) free(s->resrow[r]); }
-static inline BmSEnt* bm_smap_ent(BmState*s,int m,uint64_t key){
+static inline BmSEnt* bm_smap_ent(BmState*s,int m,uint64_t key,
+                                   uint32_t*slot){
     uint32_t h=bm_hash32((uint32_t)key^(uint32_t)(key>>32)*0x85EBCA6Bu);
-    return &s->smap[m][h&((1u<<s->sbits[m])-1)]; }
+    *slot=h&((1u<<s->sbits[m])-1);
+    return &s->smap[m][*slot]; }
+/* entry from precomputed hash32(key) (single-pixel keys W/N) */
+static inline BmSEnt* bm_smap_ent_h(BmState*s,int m,uint32_t h,
+                                    uint32_t*slot){
+    *slot=h&((1u<<s->sbits[m])-1);
+    return &s->smap[m][*slot]; }
 /* 0 miss, 1 valid hit, 2 sentinel false-hit: original memset
    0xFF entry has key=~0,val/pos=0xFFFFFFFF, so an empty slot
    "hits" key ~0 (white/white neighbor pair) -- format semantics,
    emulated exactly */
-static inline int bm_smap_hit(BmState*s,int m,BmSEnt*e,uint64_t key){
-    size_t slot=(size_t)(e-s->smap[m]);
+static inline int bm_smap_hit(BmState*s,int m,uint32_t slot,
+                              BmSEnt*e,uint64_t key){
     if((s->smap_valid[m][slot>>3]>>(slot&7))&1)
         return e->key==key?1:0;
     return key==~0ull?2:0; }
 static inline uint32_t bm_smap_get(BmState*s,int m,uint64_t key,
                                    int*hit,uint32_t*pos){
-    BmSEnt*e=bm_smap_ent(s,m,key);
-    int st=bm_smap_hit(s,m,e,key);
+    uint32_t slot; BmSEnt*e=bm_smap_ent(s,m,key,&slot);
+    int st=bm_smap_hit(s,m,slot,e,key);
     *hit=st!=0;
     *pos=st==1?e->pos:0xFFFFFFFFu;
     return st==1?e->val[0]:0xFFFFFFFFu; }
+/* st = hit status from pixel start (no smap writes between
+   then and put, per map); val[4..7] live in smapx (cfg10&32) */
 static inline void bm_smap_put_ent(BmState*s,int m,BmSEnt*e,
+                                   uint32_t slot,int st,
                                    uint64_t key,uint32_t val,
                                    uint32_t pos){
-    int depth=(s->cfg10&32)?8:4;
-    int st=bm_smap_hit(s,m,e,key);
+    if(st==1&&e->val[0]==val){ e->pos=pos; return; }
+    uint32_t *vx=s->smapx[m]?s->smapx[m]+(size_t)slot*4:NULL;
     if(!st){ e->key=key;
-        size_t slot=(size_t)(e-s->smap[m]);
         s->smap_valid[m][slot>>3]|=(uint8_t)(1u<<(slot&7));
-        for(int k=0;k<8;k++) e->val[k]=val; }
+        for(int k=0;k<4;k++) e->val[k]=val;
+        if(vx) for(int k=0;k<4;k++) vx[k]=val; }
     else { if(st==2){ e->key=key;
-            for(int k=0;k<8;k++) e->val[k]=0xFFFFFFFFu;
-            size_t slot=(size_t)(e-s->smap[m]);
+            for(int k=0;k<4;k++) e->val[k]=0xFFFFFFFFu;
+            if(vx) for(int k=0;k<4;k++) vx[k]=0xFFFFFFFFu;
             s->smap_valid[m][slot>>3]|=(uint8_t)(1u<<(slot&7)); }
-        int k=0; while(k<depth&&e->val[k]!=val)k++;
-        if(k==depth)k=depth-1;
-        for(int j=k;j>0;j--) e->val[j]=e->val[j-1];
-        e->val[0]=val; }
+        if(vx){ int k=0;
+            while(k<8&&(k<4?e->val[k]:vx[k-4])!=val)k++;
+            if(k==8)k=7;
+            for(int j=k;j>0;j--){
+                uint32_t pv=j-1<4?e->val[j-1]:vx[j-5];
+                if(j<4)e->val[j]=pv; else vx[j-4]=pv; }
+            e->val[0]=val; }
+        else { int k=0; while(k<4&&e->val[k]!=val)k++;
+            if(k==4)k=3;
+            for(int j=k;j>0;j--) e->val[j]=e->val[j-1];
+            e->val[0]=val; } }
     e->pos=pos; }
 static inline void bm_smap_put(BmState*s,int m,uint64_t key,
                                uint32_t val,uint32_t pos){
-    bm_smap_put_ent(s,m,bm_smap_ent(s,m,key),key,val,pos); }
+    uint32_t slot; BmSEnt*e=bm_smap_ent(s,m,key,&slot);
+    bm_smap_put_ent(s,m,e,slot,bm_smap_hit(s,m,slot,e,key),
+                    key,val,pos); }
 /* one mixer bit; encode: *bit in, decode: *bit out.
    stage 0..15 copy, 16 mtf-hit, 17..28 mtf-exp, 29..39 mtf-mant,
    40/41 runext, 48+ch*20+sc literal. */
@@ -760,23 +833,26 @@ static void bm_bit(BmState*s,int stage,int*bit){
     if(s->copyctx&8) idx[55]=(int)(((bm_hash32(s->hbase[0]^s->cand_px*0x85EBCA6Bu
                     ^(uint32_t)(cstage<<8)))*0x9E3779B1u)>>(32-20));
     } }
-    int logits[BM_NM]; int sum=0;
+    int logits[BM_NM]; uint32_t *eptr[BM_NM]; uint32_t eval_[BM_NM];
+    int sum=0;
     int16_t *W=s->wgt[wctx];
-    const int *actlist=copystage?s->act_copy:lit?s->act_lit:s->act_non;
+    const BmAct *actlist=copystage?s->act_copy:lit?s->act_lit:s->act_non;
     int nact=copystage?s->nact_copy:lit?s->nact_lit:s->nact_non;
-    for(int k=0;k<nact;k++){ int m=actlist[k];
-        if(k+8<nact){ int m8=actlist[k+8];
-            __builtin_prefetch(&s->tab_e[m8][idx[m8]&s->tabmask[m8]],0,1); }
-        idx[m]&=s->tabmask[m];
-        int lg=s->stretch_xor[s->tab_e[m][idx[m]]&0xFFFF];
-        logits[m]=lg; sum+=W[m]*lg; }
+    for(int k=0;k<nact;k++){ const BmAct*a=&actlist[k];
+        eptr[k]=a->e+(idx[a->m]&a->mask); }
+    for(int k=0;k<nact;k++) __builtin_prefetch(eptr[k],1,1);
+    { const int16_t *stretch=s->stretch_xor;
+      for(int k=0;k<nact;k++){ uint32_t en=*eptr[k]; eval_[k]=en;
+          int lg=stretch[en&0xFFFF]; logits[k]=lg;
+          sum+=W[actlist[k].m]*lg; } }
     int logit=sum>>14;
     int pmix=s->squash_full[logit<-2048?0:logit>2047?4095:logit+2048];
     /* APM1: per weight-context; APM2: stageclass x activity */
     int xx=logit+2048; if(xx<0)xx=0; if(xx>4095)xx=4095;
     int ap1=wctx*33+(xx>>7); if(ap1>wctx*33+31)ap1=wctx*33+31;
-    int ap1a=(int)(s->apm1.e[ap1]&0xFFFF)^8192;
-    int ap1b=(int)(s->apm1.e[ap1+1]&0xFFFF)^8192;
+    uint32_t a1e0=s->apm1.e[ap1], a1e1=s->apm1.e[ap1+1];
+    int ap1a=(int)(a1e0&0xFFFF)^8192;
+    int ap1b=(int)(a1e1&0xFFFF)^8192;
     int p=ap1a+((ap1b-ap1a)*(xx&127)>>7);
     int lg2=s->stretch_xor[(p<2?2:p>16382?16382:p)^8192];
     int yy=lg2+2048; if(yy<0)yy=0; if(yy>4095)yy=4095;
@@ -787,8 +863,9 @@ static void bm_bit(BmState*s,int stage,int*bit){
             |(node&1)
         :((sc*8+(s->actbk&7))<<1)|(node&1);
     int ap2=ap2ctx*33+(yy>>7); if(ap2>ap2ctx*33+31)ap2=ap2ctx*33+31;
-    int ap2a=(int)(s->apm2.e[ap2]&0xFFFF)^8192;
-    int ap2b=(int)(s->apm2.e[ap2+1]&0xFFFF)^8192;
+    uint32_t a2e0=s->apm2.e[ap2], a2e1=s->apm2.e[ap2+1];
+    int ap2a=(int)(a2e0&0xFFFF)^8192;
+    int ap2b=(int)(a2e1&0xFFFF)^8192;
     p=ap2a+((ap2b-ap2a)*(yy&127)>>7);
     if(p<2)p=2; if(p>16382)p=16382;
     if(s->enc){
@@ -810,21 +887,54 @@ static void bm_bit(BmState*s,int stage,int*bit){
         while(d->range<0x1000000u){
             d->range<<=8; d->code=(d->code<<8)|dec_byte(d); }
     }
-    int err=((*bit)<<14)-pmix;
+    int bitv=*bit;
+    int err=(bitv<<14)-pmix;
     int wsh=s->wshift+((copystage&&(s->cfg10&128))?1:0);
-    for(int k=0;k<nact;k++){ int m=actlist[k];
-        bm_tab_upd_sh(&s->tab[m],idx[m],*bit,s->sh_of[m]);
-        int nw=W[m]+((err*logits[m])>>wsh);
-        if(nw>4096)nw=4096; if(nw<-2048)nw=-2048;
-        W[m]=(int16_t)nw; }
+    /* tab update sign is known from bit (p in [2,16382]);
+       weight update is identity when logit==0 (W already
+       clamped to [-2048,4096] by init/updates) */
+    if(bitv){
+      for(int k=0;k<nact;k++){ uint32_t en=eval_[k];
+        int pp=(int)(en&0xFFFF)^8192;
+        int sh=actlist[k].sh[en>>16];
+        pp+=(16384-pp+(1<<(sh-1)))>>sh; if(pp>16382)pp=16382;
+        int n=(int)(en>>16); if(n<255)n++;
+        *eptr[k]=(uint32_t)(pp^8192)|((uint32_t)n<<16);
+        int lg=logits[k];
+        if(lg){ int m=actlist[k].m;
+          int nw=W[m]+((err*lg)>>wsh);
+          if(nw>4096)nw=4096; if(nw<-2048)nw=-2048;
+          W[m]=(int16_t)nw; } }
+    } else {
+      for(int k=0;k<nact;k++){ uint32_t en=eval_[k];
+        int pp=(int)(en&0xFFFF)^8192;
+        int sh=actlist[k].sh[en>>16];
+        pp-=(pp+(1<<(sh-1)))>>sh; if(pp<2)pp=2;
+        int n=(int)(en>>16); if(n<255)n++;
+        *eptr[k]=(uint32_t)(pp^8192)|((uint32_t)n<<16);
+        int lg=logits[k];
+        if(lg){ int m=actlist[k].m;
+          int nw=W[m]+((err*lg)>>wsh);
+          if(nw>4096)nw=4096; if(nw<-2048)nw=-2048;
+          W[m]=(int16_t)nw; } }
+    }
     { const uint8_t *ash=s->sh_apm[lit?0:1];
-      bm_tab_upd_sh(&s->apm1,ap1,*bit,ash);
-      bm_tab_upd_sh(&s->apm1,ap1+1,*bit,ash);
-      bm_tab_upd_sh(&s->apm2,ap2,*bit,ash);
-      bm_tab_upd_sh(&s->apm2,ap2+1,*bit,ash); }
+      uint32_t *aptr[4]={&s->apm1.e[ap1],&s->apm1.e[ap1+1],
+                         &s->apm2.e[ap2],&s->apm2.e[ap2+1]};
+      uint32_t aen[4]={a1e0,a1e1,a2e0,a2e1};
+      if(bitv) for(int k=0;k<4;k++){ uint32_t en=aen[k];
+          int pp=(int)(en&0xFFFF)^8192, sh=ash[en>>16];
+          pp+=(16384-pp+(1<<(sh-1)))>>sh; if(pp>16382)pp=16382;
+          int n=(int)(en>>16); if(n<255)n++;
+          *aptr[k]=(uint32_t)(pp^8192)|((uint32_t)n<<16); }
+      else for(int k=0;k<4;k++){ uint32_t en=aen[k];
+          int pp=(int)(en&0xFFFF)^8192, sh=ash[en>>16];
+          pp-=(pp+(1<<(sh-1)))>>sh; if(pp<2)pp=2;
+          int n=(int)(en>>16); if(n<255)n++;
+          *aptr[k]=(uint32_t)(pp^8192)|((uint32_t)n<<16); } }
     if(copystage&&(s->cfg10&8)){
         int t=s->cand_type&31;
-        s->type_ema[t]+=(((*bit)<<8)-s->type_ema[t])>>4; }
+        s->type_ema[t]+=((bitv<<8)-s->type_ema[t])>>4; }
 }
 /* precomputed candidate residual predbit parts: a,e,rc>0 */
 static inline int bm_predbit_pre(int a,int e,int pos,int sc){
@@ -866,16 +976,18 @@ static void bm_set_src(BmState*s,int sc,int candres[8],int ncand){
 }
 static int bm_hashcache(BmState*s){ return s->palmode==6; }
 static int bm_ring(BmState*s){ return s->palmode==3||s->palmode==4; }
-static int bm_id_lookup(BmState*s,uint32_t c){
+static int bm_id_lookup_h(BmState*s,uint32_t c,uint32_t hc){
     if(bm_hashcache(s)){
-        int slot=(int)(bm_hash32(c)&(uint32_t)(s->mtfsz-1));
+        int slot=(int)(hc&(uint32_t)(s->mtfsz-1));
         return (s->palvalid[slot]&&s->mtf[slot]==c)?slot:-1; }
-    uint32_t h=bm_hash32(c)&(uint32_t)s->idmapmask;
+    uint32_t h=hc&(uint32_t)s->idmapmask;
     for(;;){ uint64_t e=s->idmap_e[h];
         if(!(e>>32)) return -1;
         if((uint32_t)e==c){ int id=(int)(e>>32)-1;
             return (id<s->mtfn&&s->mtf[id]==c)?id:-1; }
         h=(h+1)&(uint32_t)s->idmapmask; } }
+static int bm_id_lookup(BmState*s,uint32_t c){
+    return bm_id_lookup_h(s,c,bm_hash32(c)); }
 static void bm_id_insert(BmState*s,uint32_t c,int id){
     uint32_t h=bm_hash32(c)&(uint32_t)s->idmapmask;
     for(;;){ uint64_t e=s->idmap_e[h];
@@ -960,7 +1072,15 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
     int16_t zero_vals[4];
     { int zv[4]; bm_vals(s,0,zv);
       for(int c=0;c<4;c++) zero_vals[c]=(int16_t)zv[c]; }
+    int need_seg=(s->copyctx&9)||(s->extctx&12)||(s->cfg10&16);
+    uint32_t prev_hash=0; /* hash32(prev cur) */
     for(int y=0;y<h;y++){
+        /* prev-row equal-run [ps,pe] containing x, monotonic;
+           seglen=pe-ps, segoff=x-ps, segrem=pe-x-1,
+           hrun_prev[x]=x-ps (exact vs old seg/hrun arrays) */
+        int ps=0,pe=0,ps_prev=0;
+        const uint32_t *prow=y?px+(size_t)(y-1)*w:NULL;
+        if(y&&need_seg){ while(pe+1<w&&prow[pe+1]==prow[0])pe++; }
         int16_t *valcur=s->valrow[y&3];
         int16_t *valprev=s->valrow[(y+3)&3];
         int16_t *valprev2=s->valrow[(y+2)&3];
@@ -972,6 +1092,8 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
         int16_t *rprev2=s->resrow[(y+1)%3];
         for(int x=0;x<w;x++){
             s->x=x;
+            if(y&&need_seg) while(x>pe){ ps_prev=ps; ps=pe+1; pe=ps;
+                while(pe+1<w&&prow[pe+1]==prow[ps])pe++; }
             size_t i=(size_t)y*w+x;
             uint32_t cur=s->enc?px[i]:0;
             s->cW=x?px[i-1]:0; s->cN=y?px[i-w]:0;
@@ -982,14 +1104,18 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
             s->cNNN=y>2?px[i-3*w]:s->cNN;
             uint32_t spos[6]={0,0,0,0,0,0};
             uint64_t key0=((uint64_t)s->cW<<32)|s->cN;
-            BmSEnt *se0=bm_smap_ent(s,0,key0);
-            BmSEnt *se1=bm_smap_ent(s,1,s->cW);
-            BmSEnt *se2=bm_smap_ent(s,2,s->cN);
+            uint32_t sl0,sl1,sl2,sl3=0,sl4=0,sl5=0;
+            int st3=0,st4=0,st5=0;
+            uint32_t hashW=x?prev_hash:0; /* hash32(cW), cW=0 at x=0 */
+            uint32_t hashN=y?bm_hash32(s->cN):0;
+            BmSEnt *se0=bm_smap_ent(s,0,key0,&sl0);
+            BmSEnt *se1=bm_smap_ent_h(s,1,hashW,&sl1);
+            BmSEnt *se2=bm_smap_ent_h(s,2,hashN,&sl2);
             BmSEnt *se3=NULL,*se4=NULL,*se5=NULL;
             uint64_t key3=0,key4=0,key5=0;
-            int st0=bm_smap_hit(s,0,se0,key0);
-            int st1=bm_smap_hit(s,1,se1,s->cW);
-            int st2=bm_smap_hit(s,2,se2,s->cN);
+            int st0=bm_smap_hit(s,0,sl0,se0,key0);
+            int st1=bm_smap_hit(s,1,sl1,se1,s->cW);
+            int st2=bm_smap_hit(s,2,sl2,se2,s->cN);
             s->succ_hit[0]=st0!=0;
             s->succ_hit[1]=st1!=0;
             s->succ_hit[2]=st2!=0;
@@ -1023,15 +1149,13 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
                      run<=31?5:run<=63?6:7;
             if((s->extctx&4)||(s->cfg10&16)){
                 s->runfine=bm_finebk(run);
-                s->segremfine=bm_finebk(y&&s->seglen_prev[x]>0?
-                    s->seglen_prev[x]-s->segoff_prev[x]-1:0); }
-            s->vrunbk=bm_runbk_of(s->vrun[x]);
+                s->segremfine=bm_finebk(y&&pe>ps?pe-x-1:0); }
+            s->vrunbk=bm_runbk_of(s->vrun8[x]);
             s->hitabove=y?s->hitrow_prev[x]:24;
             if((s->copyctx&8)||(s->extctx&12)){
-              s->seglenbk=bm_runbk_of(y?s->seglen_prev[x]:0);
-              s->segoffbk=bm_runbk_of(y?s->segoff_prev[x]:0);
-              s->segrembk=bm_runbk_of(y&&s->seglen_prev[x]>0?
-                  s->seglen_prev[x]-s->segoff_prev[x]-1:0);
+              s->seglenbk=bm_runbk_of(y?pe-ps:0);
+              s->segoffbk=bm_runbk_of(y?x-ps:0);
+              s->segrembk=bm_runbk_of(y&&pe>ps?pe-x-1:0);
               s->streakbk=bm_runbk_of(s->prev_hit>=21?s->lit_streak
                                                       :s->since_lit); }
             if(s->copyctx&8){ int sp=0;
@@ -1041,8 +1165,8 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
                   sp=sp*3+(d>0?2:d<0?0:1); }
               s->signpat=sp; }
             if(s->need_hbase&(1<<0)) s->hbase[0]=bm_hash32(s->cW*0x9E3779B1u^s->cN);
-            if(s->need_hbase&(1<<1)) s->hbase[1]=bm_hash32(s->cW);
-            if(s->need_hbase&(1<<2)) s->hbase[2]=bm_hash32(s->cN);
+            if(s->need_hbase&(1<<1)) s->hbase[1]=hashW;
+            if(s->need_hbase&(1<<2)) s->hbase[2]=hashN;
             if(s->need_hbase&(1<<3)) s->hbase[3]=bm_hash32(s->cNW^s->cNE*3u^s->cWW*5u^s->cNN*7u);
             if(s->need_hbase&(1<<4)) s->hbase[4]=bm_hash32(((s->cW>>2)&0x3F3F3F3Fu)*0x9E3779B1u^
                                   ((s->cN>>2)&0x3F3F3F3Fu));
@@ -1086,12 +1210,12 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
                     key3=((uint64_t)s->cW<<32)|s->cNW;
                     key4=((uint64_t)s->cNW<<32)|s->cN;
                     key5=((uint64_t)s->cN<<32)|s->cNE;
-                    se3=bm_smap_ent(s,3,key3);
-                    se4=bm_smap_ent(s,4,key4);
-                    se5=bm_smap_ent(s,5,key5);
-                    int st3=bm_smap_hit(s,3,se3,key3);
-                    int st4=bm_smap_hit(s,4,se4,key4);
-                    int st5=bm_smap_hit(s,5,se5,key5);
+                    se3=bm_smap_ent(s,3,key3,&sl3);
+                    se4=bm_smap_ent(s,4,key4,&sl4);
+                    se5=bm_smap_ent(s,5,key5,&sl5);
+                    st3=bm_smap_hit(s,3,sl3,se3,key3);
+                    st4=bm_smap_hit(s,4,sl4,se4,key4);
+                    st5=bm_smap_hit(s,5,sl5,se5,key5);
                     succx_hit[0]=st3!=0;
                     succx_hit[1]=st4!=0;
                     succx_hit[2]=st5!=0;
@@ -1104,7 +1228,8 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
                 uint32_t succslot47[4]={0xFFFFFFFFu,0xFFFFFFFFu,
                                         0xFFFFFFFFu,0xFFFFFFFFu};
                 if((s->cfg10&32)&&st0==1)
-                  for(int k=0;k<4;k++) succslot47[k]=se0->val[4+k];
+                  for(int k=0;k<4;k++)
+                      succslot47[k]=s->smapx[0][(size_t)sl0*4+k];
                 uint32_t call_[25]={s->cW,s->matchpx,s->cN,succslot[0],
                     succslot[1],succslot[2],succslot[3],s->cNW,s->cNE,
                     s->succ[1],s->succ[2],succw1,
@@ -1188,11 +1313,11 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
                             s->cand_distN_bk=bm_coldist_bk(cands[ci],s->cN); }
                         if(s->copyctx&1) s->cand_runbk=
                             ord[ci]==0||ord[ci]==16?s->runbk:
-                            ord[ci]==2?bm_runbk_of(y?s->hrun_prev[x]:0):
+                            ord[ci]==2?bm_runbk_of(y?x-ps:0):
                             ord[ci]==7?bm_runbk_of((x&&y)?
-                                s->hrun_prev[x-1]:0):
+                                (x>ps?x-1-ps:(x-1)-ps_prev):0):
                             ord[ci]==8?bm_runbk_of(y?
-                                s->hrun_prev[x+1<w?x+1:x]:0):
+                                (x+1<w?(x+1<=pe?x+1-ps:0):x-ps):0):
                             ord[ci]==17?s->vrunbk:0;
                         if(s->copyctx&2)
                             bm_col_lookup(s,cands[ci],(long)i,
@@ -1240,8 +1365,8 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
                     int cid[4];
                     cid[0]=s->match_len>0?bm_id_lookup(s,s->matchpx):-1;
                     cid[1]=s->succ_hit[0]?bm_id_lookup(s,s->succ[0]):-1;
-                    cid[2]=y?bm_id_lookup(s,s->cN):-1;
-                    cid[3]=x?bm_id_lookup(s,s->cW):-1;
+                    cid[2]=y?bm_id_lookup_h(s,s->cN,hashN):-1;
+                    cid[3]=x?bm_id_lookup_h(s,s->cW,hashW):-1;
                     int id=s->enc?pos:0,node=1;
                     if(s->iddelta){
                         int pred_id=cid[1]>=0?cid[1]:
@@ -1555,7 +1680,7 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
                 int g1=bm_qgrad(Wv[ch]-NWv[ch]);
                 int g2=bm_qgrad(Nv[ch]-NWv[ch]);
                 int g3=bm_qgrad(NEv[ch]-Nv[ch]);
-                s->grad729=(g1*9+g2)*9+g3;
+                if(!done||(s->cfg10&1)) s->grad729=(g1*9+g2)*9+g3;
                 int bctx=((g1/3)*3+(g2/3))*3+(g3/3);
                 int16_t *ow=s->olsw[ch][s->actclass];
                 long acc=0;
@@ -1567,7 +1692,7 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
                 if(pred>s->phi_ch[ch])pred=s->phi_ch[ch];
                 s->pred=pred;
                 int spread=0;
-                { int mn=Wv[ch],mx=Wv[ch];
+                if(!done){ int mn=Wv[ch],mx=Wv[ch];
                   int all[6]={Wv[ch],Nv[ch],NWv[ch],NEv[ch],WWv[ch],NNv[ch]};
                   for(int k=1;k<6;k++){ if(all[k]<mn)mn=all[k];
                                         if(all[k]>mx)mx=all[k]; }
@@ -1677,23 +1802,28 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
                 if(!s->enc){ int cv[4]; bm_vals(s,cur,cv);
                     for(int c=0;c<4;c++) valcur[x*4+c]=(int16_t)cv[c]; } }
             px[i]=cur;
-            s->vrun[x]=(y&&cur==s->cN)?s->vrun[x]+1:0;
+            s->vrun8[x]=(y&&cur==s->cN)?
+                (s->vrun8[x]<64?s->vrun8[x]+1:64):0;
             if(x&&cur==s->cW) run++; else run=0;
             s->prev2_hit=s->prev_hit;
             s->prev_hit=ispend?23:hit_ci>=0?hit_ci:done?22:21;
-            s->hrun_cur[x]=(x&&cur==s->cW)?s->hrun_cur[x-1]+1:0;
             if(s->copyctx&2) bm_col_update(s,cur,(long)i);
             s->hitrow_cur[x]=s->prev_hit;
             if(s->prev_hit>=21&&s->prev_hit!=23){
                 s->lit_streak++; s->since_lit=0; }
             else { s->since_lit++; s->lit_streak=0; }
+            prev_hash=bm_hash32(cur);
             if(s->mtfsz>0&&s->idcode){
-                if(bm_hashcache(s)){
-                    int slot=(int)(bm_hash32(cur)&
+                if(s->palmode==0&&done&&s->mtfn<s->mtfsz){
+                    /* cur is a prior pixel value: already in
+                       palette (every prior cur inserted while
+                       not full), lookup would be a no-op */ }
+                else if(bm_hashcache(s)){
+                    int slot=(int)(prev_hash&
                                    (uint32_t)(s->mtfsz-1));
                     s->mtf[slot]=cur; s->palvalid[slot]=1; }
                 else if(bm_ring(s)){
-                    if(bm_id_lookup(s,cur)<0){
+                    if(bm_id_lookup_h(s,cur,prev_hash)<0){
                         int slot;
                         if(s->mtfn<s->mtfsz) slot=s->mtfn++;
                         else { slot=s->ringptr;
@@ -1706,11 +1836,11 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
                             for(int k=0;k<s->mtfn;k++)
                                 bm_id_insert(s,s->mtf[k],k);
                             s->ringn=0; } } }
-                else if(bm_id_lookup(s,cur)<0&&s->mtfn<s->mtfsz){
+                else if(bm_id_lookup_h(s,cur,prev_hash)<0&&s->mtfn<s->mtfsz){
                     bm_id_insert(s,cur,s->mtfn);
                     s->mtf[s->mtfn++]=cur; }
                 else if(s->palmode==7){
-                    int pos=bm_id_lookup(s,cur);
+                    int pos=bm_id_lookup_h(s,cur,prev_hash);
                     if(pos>0){ uint32_t other=s->mtf[pos-1];
                         s->mtf[pos-1]=cur; s->mtf[pos]=other;
                         bm_id_insert(s,cur,pos-1);
@@ -1735,14 +1865,14 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
             } else if(s->succ_hit[0]&&spos[0]<i&&px[spos[0]]==cur){
                 s->match_off=(long)i-(long)spos[0]; s->match_len=1;
             } else s->match_len=0;
-            bm_smap_put_ent(s,0,se0,key0,cur,(uint32_t)i);
-            bm_smap_put_ent(s,1,se1,s->cW,cur,(uint32_t)i);
-            bm_smap_put_ent(s,2,se2,s->cN,cur,(uint32_t)i);
+            bm_smap_put_ent(s,0,se0,sl0,st0,key0,cur,(uint32_t)i);
+            bm_smap_put_ent(s,1,se1,sl1,st1,s->cW,cur,(uint32_t)i);
+            bm_smap_put_ent(s,2,se2,sl2,st2,s->cN,cur,(uint32_t)i);
             if(s->copyctx&16){
                 if(se3){
-                    bm_smap_put_ent(s,3,se3,key3,cur,(uint32_t)i);
-                    bm_smap_put_ent(s,4,se4,key4,cur,(uint32_t)i);
-                    bm_smap_put_ent(s,5,se5,key5,cur,(uint32_t)i);
+                    bm_smap_put_ent(s,3,se3,sl3,st3,key3,cur,(uint32_t)i);
+                    bm_smap_put_ent(s,4,se4,sl4,st4,key4,cur,(uint32_t)i);
+                    bm_smap_put_ent(s,5,se5,sl5,st5,key5,cur,(uint32_t)i);
                 } else {
                     bm_smap_put(s,3,((uint64_t)s->cW<<32)|s->cNW,cur,
                                 (uint32_t)i);
@@ -1751,21 +1881,8 @@ static int bm_walk(BmState*s,uint32_t*px,int w,int h){
                     bm_smap_put(s,5,((uint64_t)s->cN<<32)|s->cNE,cur,
                                 (uint32_t)i); } }
         }
-        { int *t=s->hrun_prev; s->hrun_prev=s->hrun_cur;
-          s->hrun_cur=t; }
-        { int *t=s->hitrow_prev; s->hitrow_prev=s->hitrow_cur;
+        { uint8_t *t=s->hitrow_prev; s->hitrow_prev=s->hitrow_cur;
           s->hitrow_cur=t; }
-        { int sx=0;
-          while(sx<w){ int ex=sx;
-              while(ex+1<w&&px[(size_t)y*w+ex+1]==px[(size_t)y*w+sx])
-                  ex++;
-              for(int k=sx;k<=ex;k++){
-                  s->seglen_cur[k]=ex-sx; s->segoff_cur[k]=k-sx; }
-              sx=ex+1; }
-          int *t=s->seglen_prev; s->seglen_prev=s->seglen_cur;
-          s->seglen_cur=t;
-          t=s->segoff_prev; s->segoff_prev=s->segoff_cur;
-          s->segoff_cur=t; }
     }
     return 0;
 }

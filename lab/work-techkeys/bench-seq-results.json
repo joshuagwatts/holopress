@@ -1,0 +1,19 @@
+[
+ {
+  "tier": "lossless-alpha",
+  "label": "EXACT lossless+alpha (FFV1 bgra)",
+  "bytes": 1277794,
+  "enc_s": 3.39,
+  "file": "bench-seq/lossless-alpha.mkv",
+  "exact_hash": "PASS"
+ },
+ {
+  "tier": "hq-x264",
+  "label": "High Quality MP4 x264 CRF16 slow \u2014 visually lossless, NOT lossless",
+  "bytes": 121073,
+  "enc_s": 5.6,
+  "file": "bench-seq/hq-x264.mp4",
+  "psnr": "PSNR y:50.405950 u:52.871874 v:49.796564 average:50.615470 min:50.378014 max:50.807063",
+  "ssim": "SSIM Y:0.998007 (27.004413) U:0.996185 (24.184850) V:0.996152 (24.147439) All:0.997394 (25.840170)"
+ }
+]
