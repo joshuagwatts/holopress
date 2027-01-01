@@ -1,0 +1,12 @@
+cathedral-nave-helix enc rc 0 size 57639 hdr 33
+cathedral-nave-helix dec rc 0 exact True
+cathedral-nave-helix mutations bad 0 /60
+flat-art-13 enc rc 0 size 34340 hdr 33
+flat-art-13 dec rc 0 exact True
+flat-art-13 mutations bad 0 /60
+flat-shapes 1,15,255,0,9,224,42,239,40,18 enc rc 0 size 268 hdr 32 dec rc 0 exact True
+cathedral-nave-helix 13,15,255,64,73,194,42,255,241,27 enc rc 0 size 55484 hdr 32 dec rc 0 exact True
+cathedral-nave-helix hdr32 mutations bad 0 /60
+flat-shapes 1,15,255,0,9,224,42,239,40,19 enc rc 0 size 278 hdr 32 dec rc 0 exact True
+flat-shapes 13,15,255,0,201,66,42,239,241,27 enc rc 0 size 207 hdr 32 dec rc 0 exact True
+flat-shapes 2,11,253,0,9,64,36,255,104,255 enc rc 0 size 372 hdr 32 dec rc 0 exact True

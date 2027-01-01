@@ -1,0 +1,10 @@
+cathedral-nave-helix 13,15,191,64,73,226,42,155,241,31,61,11 enc rc 0 size 55054 hdr 35
+cathedral-nave-helix dec rc 0 exact True
+cathedral-nave-helix mutations bad 0 /60
+flat-shapes 0,207,255,0,9,160,42,143,40,18,1,10 enc rc 0 size 261 hdr 35
+flat-shapes dec rc 0 exact True
+flat-shapes mutations bad 0 /60
+flat-shapes 2,15,253,0,9,64,36,159,248,191,29,7 enc rc 0 size 214 hdr 35
+flat-shapes dec rc 0 exact True
+flat-shapes mutations bad 0 /60
+asan3 bad_total 0

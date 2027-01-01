@@ -1,0 +1,12 @@
+ff-ord4napm2:flat-art-1:2,11,253,0,9,64,36,159,232,255
+ff-ord4napm2hash:flat-art-1:2,11,253,0,9,64,36,159,232,255,1
+ff-napm2hash:flat-art-1:2,11,253,0,9,64,36,255,232,255,1
+ff-ord4lapm3napm2:flat-art-1:2,11,253,0,9,64,36,159,248,255
+ff-ord4lapm1napm2:flat-art-1:2,11,253,0,9,64,36,159,216,255
+ff-ord4lapm0napm2:flat-art-1:2,11,253,0,9,64,36,159,200,255
+ff-ord4napm1:flat-art-1:2,11,253,0,9,64,36,159,168,255
+ff-ord4napm3:flat-art-1:2,11,253,0,9,64,36,159,104,255
+ff-ord4napm0:flat-art-1:2,11,253,0,9,64,36,159,40,255
+ff-napm2adapt1:flat-art-1:2,11,253,0,9,64,36,255,233,255
+ff-napm2ext64:flat-art-1:2,11,253,0,9,64,36,255,236,255
+ff-napm2noext68:flat-art-1:2,11,253,0,9,64,36,255,224,255

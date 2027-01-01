@@ -1,0 +1,36 @@
+/home/hatch/workspace/holopress/work-holes3/bench.py:80: DeprecationWarning: This process (pid=19305) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+holes3-archive flat-shapes 204 hdr 32 PASS cpu 27.533 wall 103.306
+holes3-archive gradient 511 hdr 0 PASS cpu 3.277 wall 19.114
+holes3-archive photo-ish 116642 hdr 22 PASS cpu 72.208 wall 301.202
+holes3-archive cathedral-deco-mandala 63336 hdr 32 PASS cpu 88.403 wall 319.631
+holes3-archive cathedral-nave-coffer 57583 hdr 32 PASS cpu 83.907 wall 323.979
+holes3-archive cathedral-nave-crypt 57477 hdr 32 PASS cpu 86.547 wall 377.7
+holes3-archive cathedral-nave-curved 59151 hdr 35 PASS cpu 86.735 wall 324.266
+holes3-archive cathedral-nave-helix 55054 hdr 35 PASS cpu 100.851 wall 385.989
+holes3-archive cathedral-nave-mirror 51855 hdr 32 PASS cpu 88.689 wall 395.403
+holes3-archive alpha-logo 526385 hdr 0 PASS cpu 66.788 wall 238.208
+holes3-archive alpha-gradient 509 hdr 0 PASS cpu 3.269 wall 18.513
+holes3-archive alpha-photo 155659 hdr 18 PASS cpu 110.574 wall 381.481
+holes3-archive alpha-cathedral 71226 hdr 19 PASS cpu 50.616 wall 157.817
+holes3-archive alpha-1 228675 hdr 20 PASS cpu 99.647 wall 286.579
+holes3-archive footage-3-crop512 143764 hdr 22 PASS cpu 88.098 wall 259.17
+holes3-archive alpha-2 211954 hdr 20 PASS cpu 90.835 wall 254.013
+holes3-archive alpha-3 292222 hdr 20 PASS cpu 121.913 wall 336.897
+holes3-archive alpha-4 238006 hdr 20 PASS cpu 96.458 wall 265.424
+holes3-archive noise 589834 hdr 0 PASS cpu 42.574 wall 114.674
+holes3-archive footage-1-crop512 262224 hdr 22 PASS cpu 121.421 wall 331.785
+holes3-archive screenshot-1 240918 hdr 35 PASS cpu 361.129 wall 989.684
+holes3-archive flat-logo-3 21617 hdr 35 PASS cpu 78.368 wall 212.68
+holes3-archive flat-art-1 312700 hdr 35 PASS cpu 367.727 wall 988.79
+holes3-archive flat-art-13 32726 hdr 35 PASS cpu 102.818 wall 279.769
+holes3-archive flat-logo-10 67991 hdr 35 PASS cpu 205.079 wall 556.802
+holes3-archive flat-logo-11 7925 hdr 32 PASS cpu 50.114 wall 134.989
+holes3-archive flat-logo-5 3030 hdr 35 PASS cpu 31.662 wall 85.087
+holes3-archive flat-logo-7 7312 hdr 35 PASS cpu 33.851 wall 90.675
+holes3-archive flat-logo-8 2630 hdr 35 PASS cpu 45.545 wall 123.02
+holes3-archive flat-logo-alpha-2 9682 hdr 35 PASS cpu 52.758 wall 146.281
+holes3-archive flat-logo-alpha-4 388557 hdr 35 PASS cpu 516.521 wall 742.745
+holes3-archive flat-ui-12 74976 hdr 32 PASS cpu 379.469 wall 577.856
+rows 32 pass 32
+holes3-archive items 32 size 4352335 enc_cpu 3755.38 dec_cpu 161.4 pass 32

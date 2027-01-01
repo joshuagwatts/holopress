@@ -1,0 +1,198 @@
+[
+ {
+  "variant": "full",
+  "item": "cathedral-nave-helix",
+  "size": 57639,
+  "enc_cpu": 0.951,
+  "dec_cpu": 0.95
+ },
+ {
+  "variant": "full",
+  "item": "screenshot-1",
+  "size": 250478,
+  "enc_cpu": 5.833,
+  "dec_cpu": 5.59
+ },
+ {
+  "variant": "full",
+  "item": "flat-ui-12",
+  "size": 80014,
+  "enc_cpu": 5.54,
+  "dec_cpu": 5.413
+ },
+ {
+  "variant": "full",
+  "item": "flat-logo-10",
+  "size": 69254,
+  "enc_cpu": 4.362,
+  "dec_cpu": 4.333
+ },
+ {
+  "variant": "cc1",
+  "item": "cathedral-nave-helix",
+  "size": 58157,
+  "enc_cpu": 0.885,
+  "dec_cpu": 0.874
+ },
+ {
+  "variant": "cc1",
+  "item": "screenshot-1",
+  "size": 251890,
+  "enc_cpu": 4.017,
+  "dec_cpu": 4.042
+ },
+ {
+  "variant": "cc1",
+  "item": "flat-ui-12",
+  "size": 82280,
+  "enc_cpu": 4.345,
+  "dec_cpu": 4.032
+ },
+ {
+  "variant": "cc1",
+  "item": "flat-logo-10",
+  "size": 69764,
+  "enc_cpu": 3.709,
+  "dec_cpu": 3.527
+ },
+ {
+  "variant": "cc0",
+  "item": "cathedral-nave-helix",
+  "size": 58731,
+  "enc_cpu": 0.655,
+  "dec_cpu": 0.701
+ },
+ {
+  "variant": "cc0",
+  "item": "screenshot-1",
+  "size": 255030,
+  "enc_cpu": 3.749,
+  "dec_cpu": 3.538
+ },
+ {
+  "variant": "cc0",
+  "item": "flat-ui-12",
+  "size": 84423,
+  "enc_cpu": 3.562,
+  "dec_cpu": 3.44
+ },
+ {
+  "variant": "cc0",
+  "item": "flat-logo-10",
+  "size": 70439,
+  "enc_cpu": 3.109,
+  "dec_cpu": 3.278
+ },
+ {
+  "variant": "nomixx",
+  "item": "cathedral-nave-helix",
+  "size": 58841,
+  "enc_cpu": 0.944,
+  "dec_cpu": 0.799
+ },
+ {
+  "variant": "nomixx",
+  "item": "screenshot-1",
+  "size": 250478,
+  "enc_cpu": 5.583,
+  "dec_cpu": 5.635
+ },
+ {
+  "variant": "nomixx",
+  "item": "flat-ui-12",
+  "size": 81198,
+  "enc_cpu": 4.372,
+  "dec_cpu": 4.467
+ },
+ {
+  "variant": "nomixx",
+  "item": "flat-logo-10",
+  "size": 70279,
+  "enc_cpu": 3.481,
+  "dec_cpu": 3.59
+ },
+ {
+  "variant": "cc1-nomixx",
+  "item": "cathedral-nave-helix",
+  "size": 59509,
+  "enc_cpu": 0.7,
+  "dec_cpu": 0.671
+ },
+ {
+  "variant": "cc1-nomixx",
+  "item": "screenshot-1",
+  "size": 251890,
+  "enc_cpu": 3.803,
+  "dec_cpu": 4.388
+ },
+ {
+  "variant": "cc1-nomixx",
+  "item": "flat-ui-12",
+  "size": 84164,
+  "enc_cpu": 3.4,
+  "dec_cpu": 3.55
+ },
+ {
+  "variant": "cc1-nomixx",
+  "item": "flat-logo-10",
+  "size": 71362,
+  "enc_cpu": 2.935,
+  "dec_cpu": 2.745
+ },
+ {
+  "variant": "mask-nohash",
+  "item": "cathedral-nave-helix",
+  "size": 59724,
+  "enc_cpu": 0.834,
+  "dec_cpu": 0.92
+ },
+ {
+  "variant": "mask-nohash",
+  "item": "screenshot-1",
+  "size": 250897,
+  "enc_cpu": 4.16,
+  "dec_cpu": 4.174
+ },
+ {
+  "variant": "mask-nohash",
+  "item": "flat-ui-12",
+  "size": 81858,
+  "enc_cpu": 5.089,
+  "dec_cpu": 4.391
+ },
+ {
+  "variant": "mask-nohash",
+  "item": "flat-logo-10",
+  "size": 72701,
+  "enc_cpu": 3.884,
+  "dec_cpu": 3.691
+ },
+ {
+  "variant": "cc1-mask-nohash",
+  "item": "cathedral-nave-helix",
+  "size": 60370,
+  "enc_cpu": 0.726,
+  "dec_cpu": 0.674
+ },
+ {
+  "variant": "cc1-mask-nohash",
+  "item": "screenshot-1",
+  "size": 252676,
+  "enc_cpu": 3.489,
+  "dec_cpu": 3.249
+ },
+ {
+  "variant": "cc1-mask-nohash",
+  "item": "flat-ui-12",
+  "size": 84334,
+  "enc_cpu": 3.921,
+  "dec_cpu": 3.694
+ },
+ {
+  "variant": "cc1-mask-nohash",
+  "item": "flat-logo-10",
+  "size": 73358,
+  "enc_cpu": 3.199,
+  "dec_cpu": 3.076
+ }
+]

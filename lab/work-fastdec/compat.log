@@ -1,0 +1,70 @@
+PASS byte-ident flat-shapes plain-fast 325 vs 325
+PASS byte-ident flat-shapes merge11-fast 325 vs 325
+PASS byte-ident flat-shapes merge12off-fast 325 vs 325
+PASS byte-ident flat-shapes merge11-archive 206 vs 206
+PASS byte-ident cathedral-nave-helix plain-fast 66933 vs 66933
+PASS byte-ident cathedral-nave-helix merge11-fast 63034 vs 63034
+PASS byte-ident cathedral-nave-helix merge12off-fast 63034 vs 63034
+PASS byte-ident cathedral-nave-helix merge11-archive 55781 vs 55781
+PASS byte-ident photo-ish plain-fast 124722 vs 124722
+PASS byte-ident photo-ish merge11-fast 117033 vs 117033
+PASS byte-ident photo-ish merge12off-fast 117033 vs 117033
+PASS hdr31 isolation helix unchanged hdr31 55781
+PASS hdr31 hostile decode exact 
+PASS hdr32 FH isolation flat-art-1 unchanged hdr32 319027
+PASS merge11-dec added-trial flat-shapes cfg1,15,255,0,9,224,42,239,40,18 size=268 hdr3=32
+PASS merge11-dec added-trial cathedral-nave-helix cfg13,15,255,64,73,194,42,255,241,27 size=55484 hdr3=32
+PASS merge11-dec added-trial flat-shapes cfg1,15,255,0,9,224,42,239,40,19 size=278 hdr3=32
+PASS merge11-dec added-trial flat-shapes cfg13,15,255,0,201,66,42,239,241,27 size=207 hdr3=32
+PASS merge11-dec added-trial flat-shapes cfg2,11,253,0,9,64,36,255,104,255 size=372 hdr3=32
+PASS hdr33 isolation cathedral-nave-helix hdr33 size 57639
+PASS hdr33 hostile decode exact cathedral-nave-helix 
+PASS hdr33 in merge11 decoder clean reject cathedral-nave-helix rc=1
+PASS hdr33 trunc cathedral-nave-helix 28819 no-crash rc=1
+PASS hdr33 trunc cathedral-nave-helix 20 no-crash rc=1
+PASS hdr33 trunc cathedral-nave-helix 9 no-crash rc=1
+PASS hdr33 bitflip cathedral-nave-helix no-crash rc=1
+PASS unknown hdr34 clean reject cathedral-nave-helix rc=1
+PASS hdr33 isolation flat-art-13 hdr33 size 34340
+PASS hdr33 hostile decode exact flat-art-13 
+PASS hdr33 in merge11 decoder clean reject flat-art-13 rc=1
+PASS hdr33 trunc flat-art-13 17170 no-crash rc=1
+PASS hdr33 trunc flat-art-13 20 no-crash rc=1
+PASS hdr33 trunc flat-art-13 9 no-crash rc=1
+PASS hdr33 bitflip flat-art-13 no-crash rc=1
+PASS unknown hdr34 clean reject flat-art-13 rc=1
+PASS lite edge 1x1 cfg13 size 36
+PASS lite edge 1x1 cfg1, size 36
+PASS lite edge 64x1 cfg13 size 285
+PASS lite edge 64x1 cfg1, size 335
+PASS lite edge 1x64 cfg13 size 285
+PASS lite edge 1x64 cfg1, size 340
+PASS lite edge 16x16 cfg13 size 704
+PASS lite edge 16x16 cfg1, size 1155
+PASS lite edge 37x23 cfg13 size 1597
+PASS lite edge 37x23 cfg1, size 3642
+PASS lite edge 128x96 cfg13 size 12652
+PASS lite edge 128x96 cfg1, size 50601
+PASS merge12 host-archive flat-shapes size=204 hdr3=32 enc_cpu=22.7
+PASS merge12 host-fast flat-shapes size=325 hdr3=13 enc_cpu=1.9
+PASS synthetic byte-ident 64x64 cfg13 lite1 size 36
+PASS synthetic byte-ident 64x64 cfg1, lite1 size 36
+PASS synthetic byte-ident 64x64 cfg13 lite0 size 37
+PASS synthetic byte-ident 64x64 cfg1, lite0 size 37
+PASS synthetic byte-ident 64x64 cfg13 lite1 size 41
+PASS synthetic byte-ident 64x64 cfg1, lite1 size 42
+PASS synthetic byte-ident 64x64 cfg13 lite0 size 40
+PASS synthetic byte-ident 64x64 cfg1, lite0 size 41
+PASS synthetic byte-ident 53x41 cfg13 lite1 size 1362
+PASS synthetic byte-ident 53x41 cfg1, lite1 size 1551
+PASS synthetic byte-ident 53x41 cfg13 lite0 size 1005
+PASS synthetic byte-ident 53x41 cfg1, lite0 size 1018
+PASS synthetic byte-ident 37x23 cfg13 lite1 size 2791
+PASS synthetic byte-ident 37x23 cfg1, lite1 size 2787
+PASS synthetic byte-ident 37x23 cfg13 lite0 size 2790
+PASS synthetic byte-ident 37x23 cfg1, lite0 size 2781
+PASS synthetic byte-ident 128x96 cfg13 lite1 size 163
+PASS synthetic byte-ident 128x96 cfg1, lite1 size 171
+PASS synthetic byte-ident 128x96 cfg13 lite0 size 134
+PASS synthetic byte-ident 128x96 cfg1, lite0 size 138
+tail checks 22 pass 22 fails 0

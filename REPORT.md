@@ -1409,3 +1409,56 @@ exact 106,793,613 PASS vs x264 6,877,727 (grain binds PSNR y
 framemd5 map video only; PSNR timestamp sync pairs wrong frames.
 Ready for Joshua's image/sequence/video; his eye judges beautiful.
 Pushed github lab/ only. Install/site Joshua go.
+
+## Merge13 + holes3/fastdec + learned causal-retrain round 2027-01-01u (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts.
+(1) Merge13 (work-merge13): HP_MERGE13=1 opt-in on merge12
+(= HP_HOLES3 + HP_MERGE12, explicit lane env wins; fastdec
+exact opts unconditional in engine, output-identical every
+config). Plain/merge11/merge12 byte-identical merge12,
+compat 115/115, ASan/UBSan clean (hdr35+hdr33 mutations
+0 reports), regen md5-stable. Full corpus SHA-256 exact
+hostile decode, never-worse vs merge12: archive 32 items
+4,352,335 vs 4,362,702 (-0.238%, 12W/20T/0L, file_sha =
+holes3 lane 32/32), enc_cpu 2,422.9 vs 3,260.7 (-25.7%
+cross-session), dec_cpu 83.3 vs 147.7 (-43.6%). Fast 34
+items 5,967,301 size+file_sha identical merge12 34/34,
+enc_cpu -5.6%, dec_cpu 46.1 vs 62.3; prof-9 hdr33 decode
+interleaved A/B ratio 0.624 (-37.6%, fastdec lane 0.586),
+est. fast dec ~2.3-2.7x merge11 (was 3.64x) -- still the
+fast price, stated. Cathedral six archive 344,456
+(-10.49% vs fm4). Holes vs fm4: flat-art-1 312,700
+(+0.57%, was +1.60%), screenshot 240,918 (-0.73% CLOSED),
+helix 55,054 (-0.15% CLOSED). hdr34/cfg11 + hdr35/cfg12
+only new formats (merge12 decoder clean-rejects).
+(2) Lanes merged: holes3 (3 hdr35 archive trials after
+merge12's 10, exact-abort, gate refine-completed-best;
+lever APM-off -- screenshot APM2-off, helix/flat both-off
+-- plus copyord4, hash-x4, ext28, predmode1, clamp x2,
+hash-rate-1; archive -0.238% at lane enc +15.2% before
+fastdec trim), fastdec (exact decode trim, no format
+change: packed entries, full stretch/squash tables, shift
+tables, compact act lists, succ-entry cache, val-row
+cache, flat-equal shortcut, sentinel-exact calloc;
+adapted to cfg11/cfg12 -- ext-model act lists, APM-off,
+clamp x2, hash-rate-1 shift table -- byte-identical
+verified vs holes3/merge12). Pareto cheaper-hdr33 gates
+measured in lane, not shipped.
+(3) Learned lane (work-learn6, NOT merged, no code taken):
+causal retrain same host/budget, pre-committed gates,
+Kodak not evaluated. G1 FAILED: val28 c256 integer
+switched 2.9199 bpsp vs gate <=2.80 (sets-off 3.1101 vs
+<=2.97), worse than old leaked-trained weights made
+causal (2.8788) -- leak recovery negative. Exact-(R,G) B
+set gain survives/grows 0.1902 bpsp (G2 PASS, exact
+28/28); host is the bottleneck (training instability +
+scalar int8 activation-grid tax). Best causal baseline
+remains 2.8788; leaked rates not decodable, do not quote.
+Next: stability/QAT/per-channel grids/border-aware tiles,
+gates re-baselined, own pre-commits.
+5-10% all fronts NOT achieved (flat +0.57% vs fm4, fast
+dec ~2.3-2.7x merge11). Next: flat APM-off trial variants,
+archive enc scout, fast dec Pareto gate decision, learned
+host fix. Pushed github joshuagwatts/holopress lab/ for
+Grok (no corpus images/checkpoints/Kodak rows).
+Install/site Joshua go.

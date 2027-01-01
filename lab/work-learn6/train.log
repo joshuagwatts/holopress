@@ -1,0 +1,85 @@
+train imgs 600 val imgs 40
+val12 px 786432
+init val12 causal float 4.0660333832105 params 19126 macs/px 18828
+step 1/560 train_ema 3.8782 gn 2.069 lr 4.00e-03 3s
+step 8/560 train_ema 3.9340 gn 0.874 lr 4.00e-03 26s
+step 16/560 train_ema 3.7644 gn 0.666 lr 3.99e-03 52s
+step 24/560 train_ema 3.7180 gn 0.873 lr 3.97e-03 71s
+step 32/560 train_ema 3.4997 gn 1.181 lr 3.95e-03 82s
+step 40/560 train_ema 3.5411 gn 0.435 lr 3.93e-03 94s
+step 48/560 train_ema 3.5747 gn 0.615 lr 3.90e-03 103s
+step 56/560 train_ema 3.5180 gn 0.748 lr 3.86e-03 114s
+CKPT {'step': 56, 'samples': 1376256, 'train_ema': 3.5179735589147305, 'val12_bpsp': 2.7705245506432323, 'elapsed_s': 142.2114155292511}
+step 64/560 train_ema 3.5397 gn 0.725 lr 3.82e-03 178s
+step 72/560 train_ema 3.3157 gn 2.526 lr 3.77e-03 223s
+step 80/560 train_ema 3.4816 gn 0.993 lr 3.72e-03 268s
+step 88/560 train_ema 3.3941 gn 1.073 lr 3.66e-03 315s
+step 96/560 train_ema 3.3947 gn 2.499 lr 3.60e-03 364s
+step 104/560 train_ema 3.4971 gn 3.848 lr 3.53e-03 416s
+step 112/560 train_ema 3.4158 gn 6.215 lr 3.46e-03 461s
+CKPT {'step': 112, 'samples': 2752512, 'train_ema': 3.4157740747532443, 'val12_bpsp': 2.8162965228160224, 'elapsed_s': 526.9179217815399}
+step 120/560 train_ema 3.3956 gn 1.357 lr 3.39e-03 579s
+step 128/560 train_ema 3.3991 gn 2.349 lr 3.31e-03 623s
+step 136/560 train_ema 3.4037 gn 11.402 lr 3.22e-03 658s
+step 144/560 train_ema 3.5103 gn 23.720 lr 3.14e-03 690s
+step 152/560 train_ema 3.5142 gn 2.644 lr 3.05e-03 726s
+step 160/560 train_ema 3.5220 gn 31.727 lr 2.96e-03 764s
+step 168/560 train_ema 3.5260 gn 0.990 lr 2.86e-03 804s
+CKPT {'step': 168, 'samples': 4128768, 'train_ema': 3.5260099187085596, 'val12_bpsp': 3.098975018494659, 'elapsed_s': 859.2164530754089}
+step 176/560 train_ema 3.5450 gn 10.869 lr 2.77e-03 883s
+step 184/560 train_ema 3.4406 gn 2.953 lr 2.67e-03 915s
+step 192/560 train_ema 3.3243 gn 3.233 lr 2.57e-03 950s
+step 200/560 train_ema 3.3528 gn 4.764 lr 2.47e-03 989s
+step 208/560 train_ema 3.5084 gn 3.443 lr 2.37e-03 1024s
+step 216/560 train_ema 3.5097 gn 5.057 lr 2.26e-03 1071s
+step 224/560 train_ema 3.4102 gn 4.591 lr 2.16e-03 1115s
+CKPT {'step': 224, 'samples': 5505024, 'train_ema': 3.410154779725859, 'val12_bpsp': 2.8710321014126143, 'elapsed_s': 1177.1055722236633}
+step 232/560 train_ema 3.4649 gn 2.051 lr 2.06e-03 1222s
+step 240/560 train_ema 3.3739 gn 40.992 lr 1.95e-03 1282s
+step 248/560 train_ema 3.4186 gn 20.875 lr 1.85e-03 1339s
+step 256/560 train_ema 3.5507 gn 29.247 lr 1.75e-03 1389s
+step 264/560 train_ema 3.6003 gn 17.541 lr 1.65e-03 1449s
+step 272/560 train_ema 3.5091 gn 20.894 lr 1.55e-03 1499s
+step 280/560 train_ema 3.4358 gn 15.336 lr 1.46e-03 1561s
+CKPT {'step': 280, 'samples': 6881280, 'train_ema': 3.4357503187518965, 'val12_bpsp': 2.8531596486767135, 'elapsed_s': 1634.927163362503}
+step 288/560 train_ema 3.3477 gn 20.988 lr 1.36e-03 1697s
+step 296/560 train_ema 3.4098 gn 68.292 lr 1.27e-03 1752s
+step 304/560 train_ema 3.4603 gn 29.843 lr 1.18e-03 1817s
+step 312/560 train_ema 3.4488 gn 31.858 lr 1.10e-03 1895s
+step 320/560 train_ema 3.3527 gn 79.765 lr 1.01e-03 1961s
+step 328/560 train_ema 3.4405 gn 32.198 lr 9.34e-04 2013s
+step 336/560 train_ema 3.2453 gn 35.919 lr 8.59e-04 2070s
+CKPT {'step': 336, 'samples': 8257536, 'train_ema': 3.24530375482376, 'val12_bpsp': 2.8799813050362797, 'elapsed_s': 2125.1239199638367}
+step 344/560 train_ema 3.4255 gn 13.365 lr 7.88e-04 2184s
+step 352/560 train_ema 3.4384 gn 36.447 lr 7.21e-04 2246s
+step 360/560 train_ema 3.3807 gn 33.738 lr 6.59e-04 2317s
+step 368/560 train_ema 3.3619 gn 25.648 lr 6.02e-04 2379s
+step 376/560 train_ema 3.3448 gn 88.170 lr 5.50e-04 2448s
+step 384/560 train_ema 3.2934 gn 51.333 lr 5.02e-04 2509s
+step 392/560 train_ema 3.2754 gn 31.787 lr 4.60e-04 2582s
+CKPT {'step': 392, 'samples': 9633792, 'train_ema': 3.275445810162541, 'val12_bpsp': 2.7861834135320453, 'elapsed_s': 2655.803185939789}
+step 400/560 train_ema 3.1967 gn 75.085 lr 4.23e-04 2734s
+step 408/560 train_ema 3.2714 gn 12.462 lr 3.92e-04 2796s
+step 416/560 train_ema 3.4338 gn 54.585 lr 3.66e-04 2863s
+step 424/560 train_ema 3.4179 gn 88.569 lr 3.46e-04 2925s
+step 432/560 train_ema 3.3671 gn 31.383 lr 3.32e-04 2999s
+step 440/560 train_ema 3.3857 gn 51.229 lr 3.23e-04 3080s
+step 448/560 train_ema 3.4842 gn 16.193 lr 3.20e-04 3164s
+CKPT {'step': 448, 'samples': 11010048, 'train_ema': 3.4841578323826514, 'val12_bpsp': 2.776902121802171, 'elapsed_s': 3263.0217776298523}
+step 456/560 train_ema 3.5039 gn 43.334 lr 9.88e-04 3333s
+step 464/560 train_ema 3.5599 gn 32.840 lr 9.54e-04 3427s
+step 472/560 train_ema 3.5707 gn 126.711 lr 9.00e-04 3516s
+step 480/560 train_ema 3.5114 gn 49.969 lr 8.27e-04 3602s
+step 488/560 train_ema 3.4314 gn 36.397 lr 7.40e-04 3670s
+step 496/560 train_ema 3.5176 gn 119.294 lr 6.42e-04 3751s
+step 504/560 train_ema 3.3334 gn 50.239 lr 5.40e-04 3837s
+CKPT {'step': 504, 'samples': 12386304, 'train_ema': 3.333366510781365, 'val12_bpsp': 2.7809094140926995, 'elapsed_s': 3948.0200169086456}
+step 512/560 train_ema 3.3661 gn 32.387 lr 4.38e-04 4052s
+step 520/560 train_ema 3.4211 gn 33.486 lr 3.40e-04 4146s
+step 528/560 train_ema 3.3488 gn 61.836 lr 2.53e-04 4255s
+step 536/560 train_ema 3.3468 gn 26.931 lr 1.80e-04 4361s
+step 544/560 train_ema 3.3736 gn 28.473 lr 1.26e-04 4476s
+step 552/560 train_ema 3.4665 gn 36.787 lr 9.15e-05 4597s
+step 560/560 train_ema 3.3057 gn 33.748 lr 8.00e-05 4657s
+CKPT {'step': 560, 'samples': 13762560, 'train_ema': 3.3057132354409546, 'val12_bpsp': 2.750829196638531, 'elapsed_s': 4731.925373315811}
+done 4732 best val12 ckpt {'step': 560, 'samples': 13762560, 'train_ema': 3.3057132354409546, 'val12_bpsp': 2.750829196638531, 'elapsed_s': 4731.925373315811}

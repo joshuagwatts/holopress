@@ -1,0 +1,24 @@
+archive32 merge13 vs merge12: n=32 new=4,352,335 old=4,362,702 delta=-10,367 (-0.238%) W/T/L=12/20/0 pass=32/32 file_sha_same=20/32 enc_cpu=2422.9 vs 3260.7 (-25.7%) dec_cpu=83.3 vs 147.7 (-43.6%)
+  cathedral-nave-curved: 59,151 vs 59,509 (-358) hdr35 enc 52.3 vs 65.9 dec 1.98 vs 4.45
+  cathedral-nave-helix: 55,054 vs 55,484 (-430) hdr35 enc 65.4 vs 81.3 dec 1.96 vs 3.84
+  flat-art-1: 312,700 vs 315,878 (-3,178) hdr35 enc 206.2 vs 273.4 dec 10.50 vs 19.61
+  flat-art-13: 32,726 vs 32,731 (-5) hdr35 enc 75.4 vs 88.9 dec 2.13 vs 3.63
+  flat-logo-10: 67,991 vs 68,736 (-745) hdr35 enc 140.2 vs 157.2 dec 8.01 vs 10.80
+  flat-logo-3: 21,617 vs 21,666 (-49) hdr35 enc 56.4 vs 63.6 dec 2.87 vs 3.98
+  flat-logo-5: 3,030 vs 3,038 (-8) hdr35 enc 25.1 vs 26.9 dec 1.40 vs 1.60
+  flat-logo-7: 7,312 vs 7,399 (-87) hdr35 enc 25.9 vs 29.6 dec 1.05 vs 1.77
+  flat-logo-8: 2,630 vs 2,664 (-34) hdr35 enc 40.7 vs 45.3 dec 0.63 vs 0.84
+  flat-logo-alpha-2: 9,682 vs 9,907 (-225) hdr35 enc 39.2 vs 43.7 dec 2.31 vs 2.76
+  flat-logo-alpha-4: 388,557 vs 391,579 (-3,022) hdr35 enc 296.8 vs 444.0 dec 18.98 vs 33.49
+  screenshot-1: 240,918 vs 243,144 (-2,226) hdr35 enc 197.9 vs 272.5 dec 9.30 vs 21.70
+archive32 merge13 vs holes3 (file_sha identity claim): n=32 new=4,352,335 old=4,352,335 delta=+0 (+0.000%) W/T/L=0/32/0 pass=32/32 file_sha_same=32/32 enc_cpu=2422.9 vs 3755.4 (-35.5%) dec_cpu=83.3 vs 161.4 (-48.4%)
+cathedral 6: merge13=344,456 merge12=345,244 fm4=384,803 (-10.49%)
+  hole flat-art-1: merge13=312,700 merge12=315,878 fm4=310,913 (+0.57%)
+  hole screenshot-1: merge13=240,918 merge12=243,144 fm4=242,698 (-0.73%)
+  hole cathedral-nave-helix: merge13=55,054 merge12=55,484 fm4=55,135 (-0.15%)
+  hole cathedral-nave-mirror: merge13=51,855 merge12=51,855
+  hole flat-shapes: merge13=204 merge12=204
+  hole flat-ui-12: merge13=74,976 merge12=74,976
+fast34 merge13 vs merge12 (size/file_sha identity claim): n=34 new=5,967,301 old=5,967,301 delta=+0 (+0.000%) W/T/L=0/34/0 pass=34/34 file_sha_same=34/34 enc_cpu=622.6 vs 659.6 (-5.6%) dec_cpu=46.1 vs 62.3 (-26.1%)
+fast34 merge13 vs fastdec lane: n=34 new=5,967,301 old=5,967,301 delta=+0 (+0.000%) W/T/L=0/34/0 pass=34/34 file_sha_same=34/34 enc_cpu=622.6 vs 643.5 (-3.3%) dec_cpu=46.1 vs 48.9 (-5.8%)
+fast hdr33 winners: [('cathedral-deco-mandala', 66971), ('cathedral-nave-coffer', 60686), ('cathedral-nave-helix', 57639), ('cathedral-nave-mirror', 54239), ('flat-art-1', 340204), ('flat-art-13', 34340), ('flat-logo-10', 69254), ('flat-logo-11', 8021), ('flat-logo-3', 22106), ('flat-logo-5', 2990), ('flat-logo-7', 8122), ('flat-logo-8', 2686), ('flat-logo-alpha-2', 9967), ('flat-logo-alpha-4', 393060), ('flat-ui-12', 80014), ('screenshot-1', 250478)]

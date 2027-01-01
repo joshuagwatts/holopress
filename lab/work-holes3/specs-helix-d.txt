@@ -1,0 +1,15 @@
+hd-base:cathedral-nave-helix:13,207,191,64,73,226,42,155,241,31,0
+hd-hashx4:cathedral-nave-helix:13,207,191,64,73,226,42,155,241,31,1
+hd-smap:cathedral-nave-helix:13,207,191,64,73,226,42,155,241,31,2
+hd-litext2:cathedral-nave-helix:13,207,191,64,73,226,42,155,241,31,4
+hd-copyext2:cathedral-nave-helix:13,207,191,64,73,226,42,155,241,31,8
+hd-idext:cathedral-nave-helix:13,207,191,64,73,226,42,155,241,31,16
+hd-pm1:cathedral-nave-helix:13,15,191,64,73,226,42,155,241,31,32
+hd-pm2:cathedral-nave-helix:13,15,191,64,73,226,42,155,241,31,64
+hd-pm3:cathedral-nave-helix:13,15,191,64,73,226,42,155,241,31,96
+hd-pm4:cathedral-nave-helix:13,15,191,64,73,226,42,155,241,31,128
+hd-pm5:cathedral-nave-helix:13,15,191,64,73,226,42,155,241,31,160
+hd-pm6:cathedral-nave-helix:13,15,191,64,73,226,42,155,241,31,192
+hd-pm7:cathedral-nave-helix:13,15,191,64,73,226,42,155,241,31,224
+hd-all28:cathedral-nave-helix:13,207,191,64,73,226,42,155,241,31,28
+hd-hashsmap:cathedral-nave-helix:13,207,191,64,73,226,42,155,241,31,3

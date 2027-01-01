@@ -1,0 +1,30 @@
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+2 2.7257 2.4827 exact
+train imgs 600 val imgs 40
+0 2.5639 2.3954 exact
+train imgs 600 val imgs 40
+1 1.8096 1.6314 exact
+train imgs 600 val imgs 40
+3 1.623 1.3993 exact
+train imgs 600 val imgs 40
+6 4.5661 4.3817 exact
+train imgs 600 val imgs 40
+4 3.391 3.2107 exact
+train imgs 600 val imgs 40
+7 3.1397 2.8366 exact
+train imgs 600 val imgs 40
+5 2.3068 2.1301 exact
+train imgs 600 val imgs 40
+8 3.4507 3.2629 exact
+train imgs 600 val imgs 40
+10 3.2638 2.9867 exact
+train imgs 600 val imgs 40
+9 3.1179 2.9613 exact
+11 2.3418 2.1685 exact
+total_none 2.8583172874042018
+total_exact 2.6539355491362384
+total_coarse 2.812837579054831
+switched 2.6539355491362384
+bits_ch [1.4385597979514968, 0.6717913617492918, 0.7479661277034134]
+exact applied/hit 0.8843879699707031 0.7992914562098946

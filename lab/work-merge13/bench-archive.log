@@ -1,0 +1,38 @@
+/home/hatch/workspace/holopress/work-merge13/bench.py:82: DeprecationWarning: This process (pid=27937) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+merge13-archive flat-shapes 204 hdr 32 PASS cpu 25.738 wall 70.574
+merge13-archive gradient 511 hdr 0 PASS cpu 1.961 wall 5.35
+merge13-archive photo-ish 116642 hdr 22 PASS cpu 43.399 wall 118.459
+merge13-archive cathedral-deco-mandala 63336 hdr 32 PASS cpu 54.495 wall 149.076
+merge13-archive cathedral-nave-coffer 57583 hdr 32 PASS cpu 50.52 wall 138.771
+merge13-archive cathedral-nave-crypt 57477 hdr 32 PASS cpu 52.037 wall 142.375
+merge13-archive cathedral-nave-curved 59151 hdr 35 PASS cpu 52.282 wall 143.466
+merge13-archive cathedral-nave-helix 55054 hdr 35 PASS cpu 65.39 wall 178.502
+merge13-archive cathedral-nave-mirror 51855 hdr 32 PASS cpu 55.902 wall 152.024
+merge13-archive alpha-logo 526385 hdr 0 PASS cpu 68.332 wall 184.737
+merge13-archive alpha-gradient 509 hdr 0 PASS cpu 2.135 wall 5.886
+merge13-archive alpha-photo 155659 hdr 18 PASS cpu 73.625 wall 199.58
+merge13-archive alpha-cathedral 71226 hdr 19 PASS cpu 35.119 wall 96.271
+merge13-archive alpha-1 228675 hdr 20 PASS cpu 47.557 wall 129.808
+merge13-archive footage-3-crop512 143764 hdr 22 PASS cpu 60.135 wall 164.276
+merge13-archive alpha-2 211954 hdr 20 PASS cpu 46.194 wall 125.186
+merge13-archive alpha-3 292222 hdr 20 PASS cpu 63.462 wall 173.372
+merge13-archive alpha-4 238006 hdr 20 PASS cpu 50.019 wall 136.991
+merge13-archive noise 589834 hdr 0 PASS cpu 43.872 wall 118.011
+merge13-archive footage-1-crop512 262224 hdr 22 PASS cpu 77.5 wall 211.698
+merge13-archive screenshot-1 240918 hdr 35 PASS cpu 197.879 wall 542.396
+merge13-archive flat-logo-3 21617 hdr 35 PASS cpu 56.365 wall 153.467
+merge13-archive flat-art-1 312700 hdr 35 PASS cpu 206.161 wall 565.294
+merge13-archive flat-art-13 32726 hdr 35 PASS cpu 75.439 wall 205.504
+merge13-archive flat-logo-10 67991 hdr 35 PASS cpu 140.191 wall 382.277
+merge13-archive flat-logo-11 7925 hdr 32 PASS cpu 38.466 wall 103.394
+merge13-archive flat-logo-5 3030 hdr 35 PASS cpu 25.126 wall 68.074
+merge13-archive flat-logo-7 7312 hdr 35 PASS cpu 25.893 wall 70.492
+merge13-archive flat-logo-8 2630 hdr 35 PASS cpu 40.712 wall 110.705
+merge13-archive flat-logo-alpha-2 9682 hdr 35 PASS cpu 39.235 wall 102.688
+/home/hatch/workspace/holopress/work-merge13/bench.py:82: DeprecationWarning: This process (pid=1706) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+merge13-archive flat-logo-alpha-4 388557 hdr 35 PASS cpu 296.757 wall 408.736
+merge13-archive flat-ui-12 74976 hdr 32 PASS cpu 310.981 wall 428.095
+rows 2 pass 2
+merge13-archive items 2 size 463533 enc_cpu 607.74 dec_cpu 26.66 pass 2
