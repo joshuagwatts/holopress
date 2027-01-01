@@ -1387,3 +1387,25 @@ re-baselined. No Kodak re-eval.
 screenshot copy-ext depth, causal learned retrain. Pushed
 github joshuagwatts/holopress lab/ for Grok (no corpus
 images/checkpoints/Kodak rows). Install/site Joshua go.
+
+## Tech Keys VidMaker lessons + test harness 2027-01-01u (lab only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts.
+VidMaker 0.7.0 (Drive VIDSHIT, fparistk5) = EffectCraft (ArtCraft,
+pure Rust AE-style editor) Inno installer; statically unpacked
+LZMA2 payload, scripts/docs/strings read, NO executable run. Own
+h264enc/hevcenc/av1enc crates, no ffmpeg. Philosophy: intent-named
+templates (High Quality / Lossless / with Alpha / Alpha Only),
+Constant Quality vs Target Bitrate, keyframe auto, alpha channels
+first-class. Numeric defaults compiled in, not recovered/guessed.
+Adopted into work-techkeys/harness.py: image/sequence/video input;
+lossless + lossless-alpha EXACT framemd5-PASS tiers; hq-x264 CRF16
+slow / x265 CRF20 / SVT-AV1 CRF24 / VP9-alpha / ProRes4444 tiers
+labeled visually lossless NOT lossless, PSNR/SSIM; HDR tonemap
+(x264) / keep bt2020 10-bit (x265/AV1). Bench: alpha 24f exact
+7,587,243 vs x264 496,109 (15.3x, SSIM 0.9947); seq alpha-1..4
+exact PASS 1,277,794 vs x264 121,073 PSNR 50.62; footage 12f
+exact 106,793,613 PASS vs x264 6,877,727 (grain binds PSNR y
+24.49), x265 5,477,883, av1 5,515,583. Metric traps fixed:
+framemd5 map video only; PSNR timestamp sync pairs wrong frames.
+Ready for Joshua's image/sequence/video; his eye judges beautiful.
+Pushed github lab/ only. Install/site Joshua go.
