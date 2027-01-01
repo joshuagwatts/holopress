@@ -1,0 +1,533 @@
+{
+ "alpha": [
+  {
+   "name": "vp9-alpha-crf6",
+   "bytes": 2069711,
+   "enc_s": 38.4,
+   "alpha_psnr": 61.160915,
+   "comp_black_psnr": 55.754102,
+   "comp_black_ssim": 0.999165,
+   "comp_white_psnr": 55.546893,
+   "comp_white_ssim": 0.999163,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "vp9-alpha-crf30",
+   "bytes": 650381,
+   "enc_s": 61.42,
+   "alpha_psnr": 50.673342,
+   "comp_black_psnr": 51.847821,
+   "comp_black_ssim": 0.998404,
+   "comp_white_psnr": 51.133391,
+   "comp_white_ssim": 0.998378,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "vp9-alpha-crf36",
+   "bytes": 473251,
+   "enc_s": 64.53,
+   "alpha_psnr": 48.172682,
+   "comp_black_psnr": 50.221747,
+   "comp_black_ssim": 0.997875,
+   "comp_white_psnr": 49.362561,
+   "comp_white_ssim": 0.997834,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "vp9-alpha-crf18-cpu2",
+   "bytes": 1114574,
+   "enc_s": 45.1,
+   "alpha_psnr": 54.377463,
+   "comp_black_psnr": 53.809442,
+   "comp_black_ssim": 0.998857,
+   "comp_white_psnr": 53.305854,
+   "comp_white_ssim": 0.998827,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "vp9-alpha-crf18-cpu4",
+   "bytes": 1233364,
+   "enc_s": 45.4,
+   "alpha_psnr": 53.991486,
+   "comp_black_psnr": 53.635326,
+   "comp_black_ssim": 0.998819,
+   "comp_white_psnr": 53.099022,
+   "comp_white_ssim": 0.998784,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "stacked-x264-crf12",
+   "bytes": 1128671,
+   "enc_s": 26.89,
+   "alpha_psnr": 52.819892,
+   "comp_black_psnr": 54.181247,
+   "comp_black_ssim": 0.998939,
+   "comp_white_psnr": 53.338956,
+   "comp_white_ssim": 0.998886,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "stacked-x264-crf20",
+   "bytes": 541002,
+   "enc_s": 20.3,
+   "alpha_psnr": 46.554218,
+   "comp_black_psnr": 50.616647,
+   "comp_black_ssim": 0.998179,
+   "comp_white_psnr": 49.256424,
+   "comp_white_ssim": 0.998059,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "stacked-x264-crf24",
+   "bytes": 374804,
+   "enc_s": 16.79,
+   "alpha_psnr": 43.536927,
+   "comp_black_psnr": 48.411109,
+   "comp_black_ssim": 0.99736,
+   "comp_white_psnr": 46.791379,
+   "comp_white_ssim": 0.99715,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "stacked-x265-crf16",
+   "bytes": 1099934,
+   "enc_s": 82.14,
+   "alpha_psnr": 51.662137,
+   "comp_black_psnr": 52.706447,
+   "comp_black_ssim": 0.99889,
+   "comp_white_psnr": 53.569707,
+   "comp_white_ssim": 0.99885,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "stacked-x265-crf24",
+   "bytes": 529437,
+   "enc_s": 86.77,
+   "alpha_psnr": 46.798723,
+   "comp_black_psnr": 49.862983,
+   "comp_black_ssim": 0.997903,
+   "comp_white_psnr": 49.409704,
+   "comp_white_ssim": 0.997775,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "stacked-av1-crf20-p8",
+   "bytes": 972625,
+   "enc_s": 38.7,
+   "alpha_psnr": 50.628947,
+   "comp_black_psnr": 52.322128,
+   "comp_black_ssim": 0.99873,
+   "comp_white_psnr": 52.801104,
+   "comp_white_ssim": 0.998653,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "stacked-av1-crf24-p8",
+   "bytes": 796679,
+   "enc_s": 37.11,
+   "alpha_psnr": 49.65928,
+   "comp_black_psnr": 51.779625,
+   "comp_black_ssim": 0.998551,
+   "comp_white_psnr": 51.86019,
+   "comp_white_ssim": 0.998328,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "stacked-av1-crf28-p8",
+   "bytes": 604873,
+   "enc_s": 41.77,
+   "alpha_psnr": 48.390727,
+   "comp_black_psnr": 50.86757,
+   "comp_black_ssim": 0.99824,
+   "comp_white_psnr": 50.686468,
+   "comp_white_ssim": 0.998052,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "stackedpremul-x264-crf16",
+   "bytes": 715905,
+   "enc_s": 18.27,
+   "alpha_psnr": 49.646207,
+   "comp_black_psnr": 52.256354,
+   "comp_black_ssim": 0.998522,
+   "comp_white_psnr": 48.998488,
+   "comp_white_ssim": 0.998275,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "stackedpremul-x264-crf20",
+   "bytes": 487643,
+   "enc_s": 10.11,
+   "alpha_psnr": 46.59165,
+   "comp_black_psnr": 49.874293,
+   "comp_black_ssim": 0.997821,
+   "comp_white_psnr": 47.079381,
+   "comp_white_ssim": 0.997529,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "sbs-x264-crf16",
+   "bytes": 786954,
+   "enc_s": 17.6,
+   "alpha_psnr": 49.673116,
+   "comp_black_psnr": 52.602268,
+   "comp_black_ssim": 0.998665,
+   "comp_white_psnr": 51.499925,
+   "comp_white_ssim": 0.998592,
+   "label": "visually lossless, NOT lossless"
+  }
+ ],
+ "alpha_split": [
+  {
+   "name": "split-x264-color16-matte28",
+   "bytes": 583859,
+   "enc_s": 13.82,
+   "color_track_bytes": 479835,
+   "matte_track_bytes": 101796,
+   "alpha_psnr": 40.709739,
+   "comp_black_psnr": 49.192208,
+   "comp_black_ssim": 0.998074,
+   "comp_white_psnr": 46.10088,
+   "comp_white_ssim": 0.99747,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "split-x264-color16-matte12",
+   "bytes": 900185,
+   "enc_s": 15.3,
+   "color_track_bytes": 479835,
+   "matte_track_bytes": 418122,
+   "alpha_psnr": 52.819868,
+   "comp_black_psnr": 52.406688,
+   "comp_black_ssim": 0.998616,
+   "comp_white_psnr": 51.835575,
+   "comp_white_ssim": 0.998595,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "split-x264-color16-matte20",
+   "bytes": 692114,
+   "enc_s": 15.11,
+   "color_track_bytes": 479835,
+   "matte_track_bytes": 210051,
+   "alpha_psnr": 46.575441,
+   "comp_black_psnr": 51.475897,
+   "comp_black_ssim": 0.998491,
+   "comp_white_psnr": 49.874387,
+   "comp_white_ssim": 0.998326,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "split-x264-color16-matte36",
+   "bytes": 534800,
+   "enc_s": 12.3,
+   "color_track_bytes": 479835,
+   "matte_track_bytes": 52737,
+   "alpha_psnr": 35.661114,
+   "comp_black_psnr": 45.766289,
+   "comp_black_ssim": 0.996943,
+   "comp_white_psnr": 41.734057,
+   "comp_white_ssim": 0.995292,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "split-x264-color20-matte16",
+   "bytes": 630842,
+   "enc_s": 16.4,
+   "color_track_bytes": 330019,
+   "matte_track_bytes": 298595,
+   "alpha_psnr": 49.699789,
+   "comp_black_psnr": 50.712603,
+   "comp_black_ssim": 0.998162,
+   "comp_white_psnr": 49.97084,
+   "comp_white_ssim": 0.998138,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "split-x264-color12-matte24",
+   "bytes": 856274,
+   "enc_s": 15.71,
+   "color_track_bytes": 707974,
+   "matte_track_bytes": 146072,
+   "alpha_psnr": 43.564542,
+   "comp_black_psnr": 51.187999,
+   "comp_black_ssim": 0.998573,
+   "comp_white_psnr": 48.520368,
+   "comp_white_ssim": 0.998206,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "split-x264-color20-matte28",
+   "bytes": 434043,
+   "enc_s": 9.79,
+   "color_track_bytes": 330019,
+   "matte_track_bytes": 101796,
+   "alpha_psnr": 40.709739,
+   "comp_black_psnr": 48.439598,
+   "comp_black_ssim": 0.997668,
+   "comp_white_psnr": 45.706863,
+   "comp_white_ssim": 0.997106,
+   "label": "visually lossless, NOT lossless"
+  }
+ ],
+ "footage": [
+  {
+   "name": "av1-crf24-p8-grain32",
+   "bytes": 5266137,
+   "enc_s": 92.5,
+   "psnr": 37.89597,
+   "psnr_y": 36.659919,
+   "ssim": 0.974484,
+   "ssim_y": 0.985478,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "av1-crf24-p8-grain50",
+   "bytes": 4994826,
+   "enc_s": 91.99,
+   "psnr": 36.208864,
+   "psnr_y": 34.895832,
+   "ssim": 0.965798,
+   "ssim_y": 0.978021,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "av1-crf24-p8-grain16-denoise0",
+   "bytes": 5787962,
+   "enc_s": 94.1,
+   "psnr": 40.551317,
+   "psnr_y": 39.316041,
+   "ssim": 0.986119,
+   "ssim_y": 0.992108,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "x264-tm-crf16-psyrd0",
+   "bytes": 6523396,
+   "enc_s": 68.52,
+   "psnr": 39.491577,
+   "psnr_y": 38.61957,
+   "ssim": 0.97932,
+   "ssim_y": 0.992065,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "x264-tm-crf16-psyrd1.5",
+   "bytes": 7226123,
+   "enc_s": 66.42,
+   "psnr": 39.629851,
+   "psnr_y": 38.448066,
+   "ssim": 0.984455,
+   "ssim_y": 0.991879,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "x264-tm-crf16-aq0",
+   "bytes": 10304542,
+   "enc_s": 77.6,
+   "psnr": 42.341669,
+   "psnr_y": 41.480381,
+   "ssim": 0.988357,
+   "ssim_y": 0.994765,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "x264-tm-crf16-aq3",
+   "bytes": 6132133,
+   "enc_s": 63.52,
+   "psnr": 38.5951,
+   "psnr_y": 37.491781,
+   "ssim": 0.979589,
+   "ssim_y": 0.990927,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "x264-tm-crf20-tunegrain",
+   "bytes": 7527487,
+   "enc_s": 75.61,
+   "psnr": 40.184537,
+   "psnr_y": 38.960049,
+   "ssim": 0.986569,
+   "ssim_y": 0.992179,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "x264-tm-crf20-plain",
+   "bytes": 4258292,
+   "enc_s": 25.94,
+   "psnr": 36.707563,
+   "psnr_y": 35.477773,
+   "ssim": 0.971544,
+   "ssim_y": 0.984316,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "x265-crf20-psyrd0",
+   "bytes": 4807038,
+   "enc_s": 251.15,
+   "psnr": 39.774353,
+   "psnr_y": 38.489215,
+   "ssim": 0.98532,
+   "ssim_y": 0.991724,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "x265-crf20-psyrd2.5",
+   "bytes": 4927797,
+   "enc_s": 169.89,
+   "psnr": 39.796683,
+   "psnr_y": 38.498433,
+   "ssim": 0.985635,
+   "ssim_y": 0.991688,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "x265-crf20-aq0",
+   "bytes": 5250623,
+   "enc_s": 94.62,
+   "psnr": 40.319849,
+   "psnr_y": 39.021461,
+   "ssim": 0.98659,
+   "ssim_y": 0.991608,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "av1-crf24-p8-grain4",
+   "bytes": 5746103,
+   "enc_s": 106.56,
+   "psnr": 40.964902,
+   "psnr_y": 39.743075,
+   "ssim": 0.987324,
+   "ssim_y": 0.993105,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "av1-crf24-p8-grain8",
+   "bytes": 5688848,
+   "enc_s": 111.29,
+   "psnr": 40.671444,
+   "psnr_y": 39.474471,
+   "ssim": 0.985982,
+   "ssim_y": 0.992608,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "x265-crf20-aq3",
+   "bytes": 4871527,
+   "enc_s": 89.9,
+   "psnr": 39.734779,
+   "psnr_y": 38.437857,
+   "ssim": 0.985528,
+   "ssim_y": 0.991777,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "x265-crf20-aq4",
+   "bytes": 3269681,
+   "enc_s": 73.98,
+   "psnr": 36.962193,
+   "psnr_y": 35.590284,
+   "ssim": 0.976195,
+   "ssim_y": 0.984895,
+   "label": "visually lossless, NOT lossless"
+  }
+ ],
+ "realframes_alpha": [
+  {
+   "name": "rf-vp9-alpha-crf18",
+   "bytes": 265019,
+   "enc_s": 6.95,
+   "alpha_psnr": 54.833374,
+   "comp_black_psnr": 54.342652,
+   "comp_black_ssim": 0.998918,
+   "comp_white_psnr": 53.810628,
+   "comp_white_ssim": 0.998909,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "rf-vp9-alpha-crf30",
+   "bytes": 171994,
+   "enc_s": 6.1,
+   "alpha_psnr": 50.756334,
+   "comp_black_psnr": 52.219339,
+   "comp_black_ssim": 0.998475,
+   "comp_white_psnr": 51.462876,
+   "comp_white_ssim": 0.998453,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "rf-stacked-x264-crf16",
+   "bytes": 188796,
+   "enc_s": 3.23,
+   "alpha_psnr": 49.512904,
+   "comp_black_psnr": 52.742999,
+   "comp_black_ssim": 0.998699,
+   "comp_white_psnr": 51.560987,
+   "comp_white_ssim": 0.99862,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "rf-stacked-av1-crf24-p8",
+   "bytes": 176651,
+   "enc_s": 11.47,
+   "alpha_psnr": 50.175478,
+   "comp_black_psnr": 52.332165,
+   "comp_black_ssim": 0.998652,
+   "comp_white_psnr": 52.528481,
+   "comp_white_ssim": 0.998555,
+   "label": "visually lossless, NOT lossless"
+  }
+ ],
+ "realframes_footage": [
+  {
+   "name": "rf-av1-crf24-p8-grain0",
+   "bytes": 2950815,
+   "enc_s": 65.59,
+   "psnr": 44.670293,
+   "psnr_y": 43.429971,
+   "ssim": 0.989973,
+   "ssim_y": 0.989593,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "rf-av1-crf24-p8-grain8",
+   "bytes": 2907969,
+   "enc_s": 70.28,
+   "psnr": 44.181959,
+   "psnr_y": 43.033399,
+   "ssim": 0.988247,
+   "ssim_y": 0.988556,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "rf-av1-crf24-p8-grain32",
+   "bytes": 2652544,
+   "enc_s": 64.19,
+   "psnr": 40.998738,
+   "psnr_y": 39.739617,
+   "ssim": 0.97915,
+   "ssim_y": 0.979216,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "rf-x264-crf16-plain",
+   "bytes": 3955866,
+   "enc_s": 39.79,
+   "psnr": 43.75063,
+   "psnr_y": 42.548088,
+   "ssim": 0.989154,
+   "ssim_y": 0.990618,
+   "label": "visually lossless, NOT lossless"
+  },
+  {
+   "name": "rf-x264-crf16-tunegrain",
+   "bytes": 5561728,
+   "enc_s": 25.1,
+   "psnr": 46.760917,
+   "psnr_y": 45.720554,
+   "ssim": 0.99297,
+   "ssim_y": 0.993923,
+   "label": "visually lossless, NOT lossless"
+  }
+ ]
+}

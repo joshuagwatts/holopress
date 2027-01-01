@@ -44,6 +44,24 @@ TIERS = {
                   "-svtav1-params", "film-grain=16:film-grain-denoise=1",
                   "-pix_fmt", "yuv420p10le", "-movflags", "+faststart",
                   "-c:a", "aac", "-b:a", "192k"], "mp4", False),
+    "hq-av1-grain-light": ("High Quality MP4 SVT-AV1 CRF24 preset6 + film-grain synthesis 8 "
+                 "— visually lossless, NOT lossless (gentler grain than hq-av1-grain; "
+                 "measured -1.7% bytes at preset8 vs no grain, RESULTS3.md; judge by eye)",
+                 ["-c:v", "libsvtav1", "-crf", "24", "-preset", "6",
+                  "-svtav1-params", "film-grain=8:film-grain-denoise=1",
+                  "-pix_fmt", "yuv420p10le", "-movflags", "+faststart",
+                  "-c:a", "aac", "-b:a", "192k"], "mp4", False),
+    "hq-alpha-stacked-av1": ("High Quality Stacked-Alpha MP4 SVT-AV1 CRF24 preset8 — visually "
+                 "lossless, NOT lossless, NOT native alpha (color top half, alpha matte "
+                 "bottom half, double height; needs unstack/shader; measured ~same bytes "
+                 "as stacked x264 CRF16 with better white-bg composite, RESULTS3.md)",
+                 ["-c:v", "libsvtav1", "-crf", "24", "-preset", "8",
+                  "-pix_fmt", "yuv420p10le", "-movflags", "+faststart",
+                  "-c:a", "aac", "-b:a", "192k"], "mp4", False),
+    "hq-alpha-vp9-small": ("High Quality+Alpha VP9 CRF30 — visually lossless, NOT lossless "
+                 "(measured -38% bytes vs CRF18, composite PSNR 51.85 vs 53.99, RESULTS3.md)",
+                 ["-c:v", "libvpx-vp9", "-crf", "30", "-b:v", "0",
+                  "-pix_fmt", "yuva420p", "-c:a", "libopus", "-b:a", "160k"], "webm", False),
     "hq-alpha-stacked": ("High Quality Stacked-Alpha MP4 x264 CRF16 — visually lossless, "
                  "NOT lossless, NOT native alpha (color top half, alpha matte bottom "
                  "half, double height; needs unstack/shader, plays anywhere)",
@@ -121,13 +139,14 @@ def main():
         args = list(args)
         if hdr and name == "hq-x264":
             args = ["-vf", TONEMAP] + args
-        if hdr and name in ("hq-x265", "hq-av1", "hq-av1-grain"):
+        if hdr and name in ("hq-x265", "hq-av1", "hq-av1-grain", "hq-av1-grain-light"):
             args += ["-color_primaries", "bt2020", "-color_trc", "arib-std-b67",
                      "-colorspace", "bt2020nc"]
         out = os.path.join(a.out, f"{name}.{ext}")
-        if name == "hq-alpha-stacked":
-            graph = ("[0:v]format=bgra,split[c][al];[c]format=yuv420p[top];"
-                     "[al]extractplanes=a,format=gray,format=yuv420p[bot];"
+        if name in ("hq-alpha-stacked", "hq-alpha-stacked-av1"):
+            pf = "yuv420p10le" if name == "hq-alpha-stacked-av1" else "yuv420p"
+            graph = (f"[0:v]format=bgra,split[c][al];[c]format={pf}[top];"
+                     f"[al]extractplanes=a,format=gray,format={pf}[bot];"
                      "[top][bot]vstack[v]")
             cmd = (["ffmpeg", "-y", "-v", "error"] + src +
                    ["-filter_complex", graph, "-map", "[v]", "-map", "0:a?",
@@ -149,10 +168,10 @@ def main():
         else:
             unstack = ("split[top][bot];[top]crop=iw:ih/2:0:0,format=bgra[c];"
                        "[bot]crop=iw:ih/2:0:ih/2,format=gray[al];[c][al]alphamerge"
-                       if name == "hq-alpha-stacked" else "")
+                       if name in ("hq-alpha-stacked", "hq-alpha-stacked-av1") else "")
             row.update(psnr_ssim(src, out, a.frames, hdr=(hdr and name == "hq-x264"),
                                  fps=a.fps,
-                                 decoder="libvpx-vp9" if name == "hq-alpha-vp9" else None,
+                                 decoder="libvpx-vp9" if name in ("hq-alpha-vp9", "hq-alpha-vp9-small") else None,
                                  dist_pre=unstack))
         results.append(row); print(json.dumps(row))
     json.dump(results, open(os.path.join(a.out, "results.json"), "w"), indent=1)

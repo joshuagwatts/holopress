@@ -1511,3 +1511,36 @@ flat-art host, fastdec2 into next merge, learned host
 fix, Joshua's eye on AV1 grain + stacked alpha. Pushed
 github joshuagwatts/holopress lab/ for Grok (no corpus
 images/checkpoints/Kodak rows). Install/site Joshua go.
+
+## Merge14 flatclose + learned QAT + beautiful grain/alpha round 2027-01-01w (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts.
+(1) Flatclose (work-flatclose, HP_FLATCLOSE=1 implies merge13,
+hdr36): flat-art-1 310,625 vs fm4 310,913 (-0.09% CLOSED,
+was +0.57%); screenshot 240,403 (-0.95% fm4), helix 54,978
+(-0.28%). Archive 32: 4,345,848 vs merge13 4,352,335
+(-0.149%, 11W/21T/0L), SHA-256 exact hostile decode 32/32,
+never-worse, compat 25/25, ASan/UBSan clean. Cathedral six
+344,380 (-10.51% fm4). Lever logit temperature 38/64 (mixer
+overconfident) + OLS shift/smap/copy-wctx bits. Enc CPU
++12.0% indicative, dec +1.4%. All three fm4 archive holes
+closed; flat margin thin (-288 B).
+(2) Learned (work-learn7, NOT merged): causal QAT/stability,
+pre-committed. G1 FAIL val28 c256 int switched 2.8436 vs
+<=2.80 (sets-off 3.0199 vs <=2.97); G2 PASS new best causal
+(-0.0352 vs learn5 2.8788); set gain 0.1763 exact 28/28;
+stability PASS no spike. Calibration flaw (EMA grids, a2
+clip 45-50%) named; fix raw calibration next. Kodak not
+evaluated.
+(3) Beautiful tier (work-techkeys RESULTS3, visually lossless
+NOT lossless, defaults unchanged): AV1 grain knee 8-16
+(grain8 -1.7%, grain16 -4.4%, >=32 cliff; saving from
+denoise=1); x264 psy-rd0 -5.1% metric-equal eye call;
+VP9 alpha CRF30 650,381 (-38% vs CRF18, compB 51.85);
+stacked AV1 CRF24 796,679 no win vs x264; premul/split
+rejected. Opt-in tiers hq-av1-grain-light,
+hq-alpha-vp9-small, hq-alpha-stacked-av1.
+5-10% all fronts NOT achieved. Next: merge14 wiring,
+learned raw-calibration, Joshua eye grain/alpha.
+Pushed github joshuagwatts/holopress lab/ for Grok
+(no corpus images/checkpoints/Kodak rows).
+Install/site Joshua go.
