@@ -1,0 +1,32 @@
+archive32 merge11 vs merge10: n=32 new=4,370,569 old=4,412,988 delta=-42,419 (-0.96%) W/T/L=19/13/0 pass=32/32 enc_cpu=2388.8 vs 3441.9 dec_cpu=123.1 vs 103.5
+  cathedral-deco-mandala: 63,939 vs 65,507 (-1,568) hdr31
+  cathedral-nave-coffer: 58,027 vs 59,322 (-1,295) hdr31
+  cathedral-nave-crypt: 57,832 vs 59,012 (-1,180) hdr31
+  cathedral-nave-curved: 59,803 vs 60,015 (-212) hdr31
+  cathedral-nave-helix: 55,781 vs 57,361 (-1,580) hdr31
+  cathedral-nave-mirror: 52,188 vs 53,469 (-1,281) hdr31
+  flat-art-1: 319,027 vs 336,330 (-17,303) hdr32
+  flat-art-13: 33,041 vs 33,145 (-104) hdr31
+  flat-logo-10: 68,964 vs 70,693 (-1,729) hdr31
+  flat-logo-11: 7,966 vs 8,459 (-493) hdr31
+  flat-logo-3: 21,909 vs 22,767 (-858) hdr31
+  flat-logo-5: 3,038 vs 3,430 (-392) hdr31
+  flat-logo-7: 7,430 vs 7,447 (-17) hdr31
+  flat-logo-8: 2,695 vs 2,880 (-185) hdr31
+  flat-logo-alpha-2: 10,041 vs 10,774 (-733) hdr31
+  flat-logo-alpha-4: 391,627 vs 401,347 (-9,720) hdr31
+  flat-shapes: 206 vs 222 (-16) hdr31
+  flat-ui-12: 76,018 vs 77,355 (-1,337) hdr31
+  screenshot-1: 243,426 vs 245,842 (-2,416) hdr31
+archive32 merge11+flathost vs merge11 4-trial: n=32 new=4,370,569 old=4,383,928 delta=-13,359 (-0.30%) W/T/L=1/31/0 pass=32/32 enc_cpu=2388.8 vs 2239.2 dec_cpu=123.1 vs 127.2
+  flat-art-1: 319,027 vs 332,386 (-13,359) hdr32
+archive size diffs vs work-bitmix3 lane: ['flat-art-1']
+cathedral 6: merge11=347,570 merge10=354,686 fm4=384,803
+  hole flat-art-1: merge11=319,027 merge10=336,330
+  hole screenshot-1: merge11=243,426 merge10=245,842
+  hole cathedral-nave-helix: merge11=55,781 merge10=57,361
+  hole cathedral-nave-mirror: merge11=52,188 merge10=53,469
+  hole flat-shapes: merge11=206 merge10=222
+  hole flat-ui-12: merge11=76,018 merge10=77,355
+fast34 merge11 vs merge10: n=34 new=6,055,263 old=6,055,263 delta=+0 (+0.00%) W/T/L=0/34/0 pass=34/34 enc_cpu=546.0 vs 557.0 dec_cpu=17.1 vs 17.1
+fast file_sha diffs vs merge10: none (per-item identical)

@@ -1,0 +1,35 @@
+PASS byte-ident flat-shapes plain-fast 325 vs 325
+PASS byte-ident flat-shapes merge10-fast 325 vs 325
+PASS byte-ident flat-shapes merge11-fast 325 vs 325
+PASS size-ident flat-shapes plain-archive (host nondet) 324 vs 324
+PASS byte-ident cathedral-nave-helix plain-fast 66933 vs 66933
+PASS byte-ident cathedral-nave-helix merge10-fast 63034 vs 63034
+PASS byte-ident cathedral-nave-helix merge11-fast 63034 vs 63034
+PASS size-ident cathedral-nave-helix plain-archive (host nondet) 64182 vs 64182
+PASS byte-ident photo-ish plain-fast 124722 vs 124722
+PASS byte-ident photo-ish merge10-fast 117033 vs 117033
+PASS byte-ident photo-ish merge11-fast 117033 vs 117033
+PASS size-ident photo-ish plain-archive (host nondet) 120391 vs 120391
+PASS hdr31 isolation helix hdr31 size 55781
+PASS hdr31 hostile decode exact 
+PASS hdr31 in merge10 decoder clean reject rc=1
+PASS hdr31 trunc 27890 no-crash rc=1
+PASS hdr31 trunc 20 no-crash rc=1
+PASS hdr31 trunc 9 no-crash rc=1
+PASS hdr31 bitflip no-crash rc=1
+PASS unknown hdr33 clean reject rc=1
+PASS hdr32 tag on hdr31 payload no-crash rc=1
+PASS hdr32 isolation flat-art-1 hdr32 size 319027
+PASS hdr32 hostile decode exact 
+PASS hdr32 in merge10 decoder clean reject rc=1
+PASS hdr32 trunc 159513 no-crash rc=1
+PASS hdr32 trunc 20 no-crash rc=1
+PASS hdr32 trunc 9 no-crash rc=1
+PASS hdr32 bitflip no-crash rc=1
+PASS merge10 hdr30 decodes merge11 hdr30 size 57361
+PASS edge 1x1 trials3 hdr31 size 36
+PASS edge 64x1 trials3 hdr31 size 38
+PASS edge 1x64 trials3 hdr31 size 36
+PASS edge 16x16 trials3 hdr31 size 36
+PASS edge 37x23 trials3 hdr31 size 313
+FAILURES 0 / 34

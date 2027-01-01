@@ -1,0 +1,113 @@
+train idx (first 8) [376, 474, 130, 348, 170, 153, 45, 200]
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train pixels 786432 collect 281s
+gradcheck analytic [-2.854, -2.177, 3.904, -0.045, -0.716] numeric [-2.854, -1.822, 3.904, -0.045, -0.716]
+base train B bits/px 2.4524
+  CTL step 1 train B bits/px 2.4929
+  CTL step 250 train B bits/px 2.4245
+  CTL step 500 train B bits/px 2.3816
+  CTL step 750 train B bits/px 2.3499
+  CTL step 1000 train B bits/px 2.4087
+  CTL step 1250 train B bits/px 2.3241
+  CTL step 1500 train B bits/px 2.3161
+ctl final train B bits/px 2.3689 hist [(1, 2.492949377876785), (250, 2.424473872085434), (500, 2.3816399062707836), (750, 2.3499257746219793), (1000, 2.4086737688672457), (1250, 2.3241140725329377), (1500, 2.3160524780537464)]
+  RG step 1 train B bits/px 2.4929
+  RG step 250 train B bits/px 2.4217
+  RG step 500 train B bits/px 2.3829
+  RG step 750 train B bits/px 2.3485
+  RG step 1000 train B bits/px 2.4057

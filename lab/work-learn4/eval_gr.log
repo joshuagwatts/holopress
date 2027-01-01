@@ -1,0 +1,153 @@
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+{
+ "total_px": 1835008,
+ "host_bpsp_ch0": 1.3417346478068726,
+ "int_bpsp_ch0_tot32768": 1.3261892304121397,
+ "int_bpsp_ch0_tot65536": 1.3248045428245858,
+ "host_bpsp_ch1": 0.7927835997197774,
+ "int_bpsp_ch1_tot32768": 0.779940945713734,
+ "int_bpsp_ch1_tot65536": 0.778329627693463,
+ "host_bpsp_ch2": 0.7874080250637576,
+ "int_bpsp_ch2_tot32768": 0.7819577548471168,
+ "int_bpsp_ch2_tot65536": 0.7803548820563119,
+ "worst33": {
+  "worst_ch0": {
+   "diff": 2,
+   "px": 20664,
+   "k": 46,
+   "rgb": [
+    107,
+    126,
+    104
+   ],
+   "rres": [
+    -65.0,
+    1.0,
+    2.0
+   ],
+   "oadj_ch": [
+    -9.87890625,
+    11.25,
+    -18.00390625,
+    5.203125,
+    -22.5,
+    -21.8125,
+    8.5,
+    6.125,
+    2.5,
+    12.875,
+    0.6875,
+    -2.8125
+   ],
+   "cand": [
+    0.0,
+    -100.0,
+    -107.0,
+    -133.0,
+    -34.0,
+    -139.0
+   ]
+  },
+  "worst_ch1": {
+   "diff": 4,
+   "px": 7960,
+   "k": 36,
+   "rgb": [
+    29,
+    36,
+    29
+   ],
+   "rres": [
+    11.0,
+    0.0,
+    0.0
+   ],
+   "oadj_ch": [
+    -0.39223000407218933,
+    -835.712890625,
+    -0.32973000407218933,
+    -1.337890625,
+    0.4375,
+    -5.6875,
+    54.6875,
+    53.9375,
+    41.0,
+    47.125,
+    -5.6875,
+    47.375
+   ],
+   "cand": [
+    -10.0,
+    -11.0,
+    -4.0,
+    -13.0,
+    -9.0,
+    -2.0
+   ]
+  },
+  "worst_ch2": {
+   "diff": 42,
+   "px": 6733,
+   "k": 3,
+   "rgb": [
+    30,
+    61,
+    0
+   ],
+   "rres": [
+    -24.0,
+    0.0,
+    22.0
+   ],
+   "oadj_ch": [
+    1.0935614109039307,
+    -127.234375,
+    1.5935614109039307,
+    0.703125,
+    -2.9375,
+    -16.5,
+    -6.5,
+    18.4375,
+    15.0625,
+    -4.5,
+    9.6875,
+    3.125
+   ],
+   "cand": [
+    24.0,
+    22.0,
+    22.0,
+    46.0,
+    33.0,
+    46.0
+   ]
+  }
+ }
+}

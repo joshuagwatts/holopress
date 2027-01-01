@@ -1,0 +1,44 @@
+{
+ "val12_tot32768": {
+  "ideal_bits": 701514.3362850625,
+  "stream_bytes": 87700,
+  "overhead_bits": 85.66371493751649,
+  "overhead_bpsp": 0.00043570818551389817,
+  "total_bpsp": 3.5685221354166665
+ },
+ "val12_tot65536": {
+  "ideal_bits": 700540.2631853775,
+  "stream_bytes": 87584,
+  "overhead_bits": 131.73681462253444,
+  "overhead_bpsp": 0.0006700480886969729,
+  "total_bpsp": 3.5638020833333335
+ },
+ "val12_tot262144": {
+  "ideal_bits": 699819.122539399,
+  "stream_bytes": 87532,
+  "overhead_bits": 436.8774606010411,
+  "overhead_bpsp": 0.0022220736724906467,
+  "total_bpsp": 3.5616861979166665
+ },
+ "val13_tot32768": {
+  "ideal_bits": 878344.7123513806,
+  "stream_bytes": 109804,
+  "overhead_bits": 87.28764861938544,
+  "overhead_bpsp": 0.0004439679393482739,
+  "total_bpsp": 4.467936197916667
+ },
+ "val13_tot65536": {
+  "ideal_bits": 877489.4968432965,
+  "stream_bytes": 109703,
+  "overhead_bits": 134.50315670354757,
+  "overhead_bpsp": 0.0006841184321266051,
+  "total_bpsp": 4.463826497395833
+ },
+ "val13_tot262144": {
+  "ideal_bits": 876858.1200939113,
+  "stream_bytes": 109662,
+  "overhead_bits": 437.87990608869586,
+  "overhead_bpsp": 0.0022271723739049065,
+  "total_bpsp": 4.462158203125
+ }
+}

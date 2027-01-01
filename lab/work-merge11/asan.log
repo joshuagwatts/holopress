@@ -1,0 +1,13 @@
+cathedral-nave-helix hdr 31 size 55781 hostile_exact True sanitizer_report False trial3 cfg13,15,255,0,201,66,42,239,241,0 size=0
+cand bitmix trial4 cfg1,11,253,0,9,64,36,255,104,255 size=0
+size 55781
+
+cathedral-nave-helix trunc-half rc 1 sanitizer_report False
+cathedral-nave-mirror hdr 31 size 52188 hostile_exact True sanitizer_report False l3 cfg13,15,255,0,201,66,42,239,241,0 size=52188
+cand bitmix trial4 cfg1,11,253,0,9,64,36,255,104,255 size=0
+size 52188
+
+cathedral-nave-mirror trunc-half rc 1 sanitizer_report False
+flat-art-1 hdr 32 size 319027 hostile_exact True sanitizer_report False size 319027
+
+flat-art-1 trunc-half rc 1 sanitizer_report False

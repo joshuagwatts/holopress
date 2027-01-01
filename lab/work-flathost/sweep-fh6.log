@@ -1,0 +1,4 @@
+/home/hatch/workspace/holopress/work-flathost/sweep.py:17: DeprecationWarning: This process (pid=4010) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+fh6-verify flat-art-1 1,15,255,0,9,64,36,255,104@204081169,16777217 319395 cpu 19.193 pass False
+fh6-verify flat-art-1 1,15,255,0,9,64,36,255,104 332386 cpu 17.099 pass True

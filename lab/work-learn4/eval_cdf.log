@@ -1,0 +1,63 @@
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+28 images in 678s
+{
+ "n_images": 28,
+ "total_px": 1835008,
+ "host_bpsp": 2.9219262725904076,
+ "float_none_bpsp": 2.9133442987059457,
+ "float_exact_bpsp": 2.743994773187697,
+ "float_switched_bpsp": 2.743994773187697,
+ "floatcdf_bpsp": 2.8880868477405803,
+ "clamp_bpsp": 2.8926528061061676,
+ "bitwise_bpsp": 2.8790632385393558,
+ "int_exact_bpsp_tot32768": 2.745433214769489,
+ "int_exact_bpsp_tot65536": 2.744718133819929,
+ "max_cdf_diff": 42,
+ "mean_abs_cdf_diff": [
+  0.040779679930826374,
+  0.0452707745486859,
+  0.04758440434369462
+ ],
+ "roundtrip": [
+  {
+   "roundtrip_B_sha_ok": true,
+   "roundtrip_stream_bytes": 24510,
+   "roundtrip_ideal_bits_B": 196021.65473035965
+  },
+  {
+   "roundtrip_B_sha_ok": true,
+   "roundtrip_stream_bytes": 27922,
+   "roundtrip_ideal_bits_B": 223314.1925407387
+  }
+ ],
+ "int_bpsp_tot32768": 2.8880879309729903,
+ "int_bpsp_tot65536": 2.883489052574361,
+ "int_bpsp_tot262144": 2.88014342477503
+}

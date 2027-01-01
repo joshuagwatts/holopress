@@ -1,0 +1,25 @@
+patched ok 514460
+.refbuild/holopress6.c: In function 'rans_encode':
+.refbuild/holopress6.c:894:18: warning: argument 1 value '18446744073709551612' exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
+  894 |     uint8_t *out=malloc(total); size_t op=0;
+      |                  ^~~~~~~~~~~~~
+In file included from .refbuild/holopress6.c:100:
+/usr/include/stdlib.h:672:14: note: in a call to allocation function 'malloc' declared here
+  672 | extern void *malloc (size_t __size) __THROW __attribute_malloc__
+      |              ^~~~~~
+patched ok 85381
+flathost patched ok 91800
+merge11 host patched ok 514993
+holopress6.c: In function 'rans_encode':
+holopress6.c:894:18: warning: argument 1 value '18446744073709551612' exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
+  894 |     uint8_t *out=malloc(total); size_t op=0;
+      |                  ^~~~~~~~~~~~~
+In file included from holopress6.c:100:
+/usr/include/stdlib.h:672:14: note: in a call to allocation function 'malloc' declared here
+  672 | extern void *malloc (size_t __size) __THROW __attribute_malloc__
+      |              ^~~~~~
+regen-built
+f2d2fa532c38491e4a3edaee705b7616  holopress6.c
+bcfd6ebb58901d0268496193efdaeb28  bitmix.inc.c
+484a65db13d41256b949b5a7ad2602a5  bitmix.merge10.inc.c
+bab7981e66f87ba2c0cc368827e3ab7c  base9.c

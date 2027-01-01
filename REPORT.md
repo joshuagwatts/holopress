@@ -1286,3 +1286,63 @@ ASan/UBSan clean.
 candidate, trunk CDF spec + learned host scale/data, flat-art
 host. Pushed github joshuagwatts/holopress lab/ for Grok (no
 corpus images/checkpoints/Kodak rows). Install/site Joshua go.
+
+## Merge11 + flathost + learned trunk round 2027-01-01s (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts.
+(1) Merge11 (work-merge11): merge10 + bitmix3 (hdr31 cfg9,
+4 trials) + flathost (hdr32 cfg10, 5th archive trial),
+HP_MERGE11=1 archive tournament; plain/merge10 and fast
+byte-identical merge10, compat 34/34, ASan/UBSan clean
+(two UB fixes output-identical: negative left-shift,
+succ-slot OOB read). Full corpus SHA-256 exact hostile
+decode, never-worse vs merge10: archive 32 items
+4,370,569 vs 4,412,988 (-0.96%, 19W/13T/0L; bitmix3-only
+4-trial 4,383,928, flathost trial -13,359), fast 34
+per-item identical 6,055,263. Enc_cpu -30.6%, dec_cpu
++18.9% vs merge10. Cathedral six archive 347,570
+(-9.68% vs fm4). Holes vs fm4: flat-art-1 319,027 hdr32
+(+2.61%, was +8.17% merge10 / +6.91% bitmix3),
+screenshot 243,426 (+0.30%), helix 55,781 (+1.17%).
+Trial-prune unseen-class risk stands.
+(2) Flathost (work-flathost): flat-art-1 host lane,
+128 configs tuned on that item alone. Main lever
+bias729: predictor bias context = full 9x9x9 quantized
+gradient (was coarse 27) + slow adapt bsh8; alone
+332,386 -> 322,978, +bsh 321,207. Full stack (hash-wide,
+lit/copy ext models 72-87, succ slots 4-7, smap+1,
+channel order 1,2,0,3, cfg tweaks) 319,026 env-form
+(-4.02% vs bitmix3, +2.61% vs fm4). Forced FH loses
+9/10 holes+controls — class-specific, tournament-trial
+only, never global; overfit risk stands, bias729 is
+the principled part. Next: bias729 on screenshot/helix
+trial cfgs as added trials.
+(3) Learned lane C (work-learn4, pre-committed, Kodak
+not re-evaluated): trunk fixed-point CDF spec
+(SPEC_TRUNK_CDF.md) — Q12 mixture params -> CDF_at(k),
+Q20 internal, pointwise boundary evaluation
+normative-equivalent to CDF[257], Python+C byte-
+identical, B exact-set roundtrip SHA-256 exact.
+Evaluator error +0.000001 bpsp; B integer switched tax
++0.0014 bpsp TOT32768 / +0.0007 TOT65536 (gate
+<=+0.002 PASS); TOT=65536 recommended (262144 next
+amendment candidate). Gate G3 max CDF deviation 42
+units vs <=4 FAILED as written (tail amplification,
+mean 0.04-0.05, bits impact ~0). Alphabet normalization
+gains 0.034 bpsp val28 vs prior float accounting
+(content-dependent; do not subtract from Kodak).
+True integer switched val28 2.7170 TOT32768 / 2.7133
+TOT65536. Pointwise decode ~0.40-0.58 us/chan-px vs
+materialize ~2.0-2.1. RG shrinkage probe (frozen
+trunk, exact-(R,G) correction MLP vs identical h2-only
+control): shrinkage NONE (set gain 0.15695 vs 0.15687;
+RG total +0.0007 worse) — smooth exact-(R,G) head
+rejected at this scale, sets remain the exact-color
+mechanism; control refit alone -0.0161 switched shows
+B head undertrained. Host scale/data plan + gates
+G0-G4 in HOST_SCALE_PLAN.md; host+sets still loses to
+merge10 archive everywhere comparable.
+5-10% all fronts NOT achieved. Next: bias729 added
+trials, decode-CPU trim, trunk upstream integer spec
++ C skeleton, data Phase A audit. Pushed github
+joshuagwatts/holopress lab/ for Grok (no corpus
+images/checkpoints/Kodak rows). Install/site Joshua go.

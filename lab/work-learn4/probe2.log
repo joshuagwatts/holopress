@@ -1,0 +1,69 @@
+train idx (first 8) [376, 474, 130, 348, 170, 153, 45, 200]
+train cache loaded
+train pixels 786432 collect 1s
+gradcheck analytic [-2.854, -2.177, 3.904, -0.045, -0.716] numeric [-2.854, -1.822, 3.904, -0.045, -0.716]
+base train B bits/px 2.4524
+  CTL step 1 train B bits/px 2.4929
+  CTL step 250 train B bits/px 2.4245
+  CTL step 500 train B bits/px 2.3816
+  CTL step 750 train B bits/px 2.3499
+  CTL step 1000 train B bits/px 2.4087
+  CTL step 1250 train B bits/px 2.3241
+  CTL step 1500 train B bits/px 2.3161
+ctl final train B bits/px 2.3689 hist [(1, 2.492949377876785), (250, 2.424473872085434), (500, 2.3816399062707836), (750, 2.3499257746219793), (1000, 2.4086737688672457), (1250, 2.3241140725329377), (1500, 2.3160524780537464)]
+  RG step 1 train B bits/px 2.4929
+  RG step 250 train B bits/px 2.4217
+  RG step 500 train B bits/px 2.3829
+  RG step 750 train B bits/px 2.3485
+  RG step 1000 train B bits/px 2.4057
+  RG step 1250 train B bits/px 2.3198
+  RG step 1500 train B bits/px 2.3130
+rg final train B bits/px 2.3652 hist [(1, 2.492949377876785), (250, 2.421666023436807), (500, 2.3829290684244055), (750, 2.3484542218342703), (1000, 2.405735536107253), (1250, 2.319819836596108), (1500, 2.3129621278300996)]
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+{
+ "n_images": 28,
+ "total_px": 1835008,
+ "host_bpsp": 2.9219262725904076,
+ "base_none_bpsp": 2.9133442987059457,
+ "base_exact_bpsp": 2.743994773187697,
+ "base_switched_bpsp": 2.743994773187697,
+ "base_set_gain_bpsp": 0.1693495255182489,
+ "ctl_none_bpsp": 2.884717028015291,
+ "ctl_exact_bpsp": 2.727845244913666,
+ "ctl_switched_bpsp": 2.727845244913666,
+ "ctl_set_gain_bpsp": 0.15687178310162508,
+ "rg_none_bpsp": 2.8855264450591824,
+ "rg_exact_bpsp": 2.7285802859588366,
+ "rg_switched_bpsp": 2.7285802859588366,
+ "rg_set_gain_bpsp": 0.15694615910034582,
+ "shrinkage_rg_vs_base": 0.0732412233216827,
+ "shrinkage_rg_vs_ctl": -0.00047411967436206126
+}
+done 1002s
