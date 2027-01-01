@@ -1172,3 +1172,46 @@ Next: basis fast form at measured CPU, basis+ctx combined
 trial, hostcost plan-rebuild, screenshot host. Pushed to github
 joshuagwatts/holopress lab/ for Grok. Install/site still
 Joshua go.
+
+## Leap bitmix2 + learned v2 round 2026-12-31p (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts. Two probability-modeling
+leaps, clean-room, no rival code.
+(1) Bitmix magnitude (work-bitmix2, hdr28 env-gated on merge8 base,
+archive tournament min-selection): binding constraint was adaptation
+rates, not model count — mixer lr shift 18->16, successor slots on
+literal, OLS shift 7->11, table-rate/profile retunes, plus kept
+mixx (+8 models, 32->40), olsx (+6 OLS taps), copyx (+6 copy
+candidates). Palette direction killed whole (cap 8192/16384/65536,
+hash-cache, ring, transpose/xor-id all lose; first-appearance id
+locality is the mechanism). Full archive corpus 32 items
+4,437,374 vs merge8 4,503,439 (-1.47%, 17W/15T/0L), 32/32 SHA-256
+exact hostile decode; also -1.24% vs merge9 archive 4,493,086
+(31o, landed during this lane; bitmix2 not yet merged into merge9).
+Holes: flat-art-1 342,283 (merge8 358,053, fm4 310,913, +10.09%
+was +13.85% bitmix1), screenshot-1 250,389 (+3.17% vs fm4, was
++9.30%), helix 58,805 (+6.66%, was +9.38%), flat-shapes 222,
+mirror 54,255, cathedral six 361,062 (-6.17% vs fm4). Fast tier
+gate-off byte-identical merge8. Cost: archive enc CPU 2.06x merge8,
+hdr28 decode 0.23-0.78 MB/s holes, decode RSS 59-175MB. Compat
+0 failures, ASan/UBSan harness clean, regen byte-identical. hdr28
+collides with pattern-ctx lane — renumber on merge, decoder ships
+with encoder. Next: copy-bit modeling (36% of flat-art-1 bits),
+trial-trim CPU, merge into merge9 base.
+(2) Learned architecture v2 (work-learn3, pre-committed gate):
+per-column gated SSM/GRU-lite recurrent state dim32 + EMA states +
+value sets (K=6, R/B renormalized by G, membership counted) +
+direct-mu, SG order, 19,126 params, 18,828 MACs/px archive-tier.
+Data reused read-only Open Images CC BY 2.0 manifest/corpus
+(work-leap-learn2, 600/40, local only, not redistributed); Kodak
+test-only, checkpoint/int-calibration on clean val only. Kodak
+float 3.055, int-sim 3.063 bpsp vs gate <=2.80 FAILED (cjxl e9
+2.885, prior lane 3.185, classical same-host 3.452); val int 2.629.
+Learned-vs-classical 11.3% Kodak. Ablations val: no-state +0.324
+(recurrent load-bearing), no-EMA +0.072, no-value-sets +0.029;
+GAP host rejected measured. Adapter oracle ~0 headroom, no path
+to <=2.70. Verdict: configuration killed, no C integration; next
+gate needs >=0.27 bpsp lever (scale/stability/data character/
+horizontal recurrence), val target <=2.36 pre-committed.
+5-10% all fronts NOT achieved. Pushed to github
+joshuagwatts/holopress lab/ for Grok (no corpus images/checkpoints/
+Kodak per-item rows). Install/site still Joshua go.

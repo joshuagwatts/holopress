@@ -1,0 +1,55 @@
+PASS plain-archive size+exact flat-shapes size=324 ref=324
+PASS byte-identical flat-shapes archive-m8 size=324
+PASS byte-identical flat-shapes fast size=325
+PASS plain-archive size+exact cathedral-nave-helix size=64182 ref=64182
+PASS byte-identical cathedral-nave-helix archive-m8 size=62542
+PASS byte-identical cathedral-nave-helix fast size=66933
+PASS plain-archive size+exact photo-ish size=120391 ref=120391
+PASS byte-identical photo-ish archive-m8 size=116642
+PASS byte-identical photo-ish fast size=124722
+PASS plain-archive size+exact alpha-photo size=213392 ref=213392
+PASS byte-identical alpha-photo archive-m8 size=155659
+PASS byte-identical alpha-photo fast size=225027
+PASS deterministic bitmix-only helix size=58805 hdr3=28
+PASS hostile decode hdr28 
+PASS trunc-half no crash rc=1
+PASS trunc-20 no crash rc=1
+PASS trunc-9 no crash rc=1
+PASS bitflip no crash rc=0
+PASS hdr28 in merge8 decoder no crash rc=0
+PASS edge 1x1 trials size=33
+PASS edge 1x1 76,13,255,0,73,1 size=33
+PASS edge 1x1 80,13,255,128,41,2 size=33
+PASS edge 1x1 1,15,255,32,9,96,42 size=34
+PASS edge 1x1 13,15,255,32,201,66,42 size=34
+PASS edge 1x64 trials size=324
+PASS edge 1x64 76,13,255,0,73,1 size=337
+PASS edge 1x64 80,13,255,128,41,2 size=337
+PASS edge 1x64 1,15,255,32,9,96,42 size=329
+PASS edge 1x64 13,15,255,32,201,66,42 size=325
+PASS edge 64x1 trials size=317
+PASS edge 64x1 76,13,255,0,73,1 size=336
+PASS edge 64x1 80,13,255,128,41,2 size=335
+PASS edge 64x1 1,15,255,32,9,96,42 size=325
+PASS edge 64x1 13,15,255,32,201,66,42 size=321
+PASS edge const trials size=33
+PASS edge const 76,13,255,0,73,1 size=33
+PASS edge const 80,13,255,128,41,2 size=36
+PASS edge const 1,15,255,32,9,96,42 size=34
+PASS edge const 13,15,255,32,201,66,42 size=34
+PASS edge alpha0-hidden trials size=1759
+PASS edge alpha0-hidden 76,13,255,0,73,1 size=1884
+PASS edge alpha0-hidden 80,13,255,128,41,2 size=1892
+PASS edge alpha0-hidden 1,15,255,32,9,96,42 size=1761
+PASS edge alpha0-hidden 13,15,255,32,201,66,42 size=1763
+PASS edge noise64 trials size=17604
+PASS edge noise64 76,13,255,0,73,1 size=18468
+PASS edge noise64 80,13,255,128,41,2 size=18478
+PASS edge noise64 1,15,255,32,9,96,42 size=17607
+PASS edge noise64 13,15,255,32,201,66,42 size=17610
+PASS edge white trials size=33
+PASS edge white 76,13,255,0,73,1 size=33
+PASS edge white 80,13,255,128,41,2 size=37
+PASS edge white 1,15,255,32,9,96,42 size=34
+PASS edge white 13,15,255,32,201,66,42 size=34
+FAILURES 0 []
