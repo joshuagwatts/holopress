@@ -1,0 +1,21 @@
+cathedral-nave-mirror (270, 480, 4)
+flat-art-13 (707, 1080, 4)
+screenshot-top (768, 768, 4)
+photo-ish (384, 512, 4)
+paeth layout planar 263576
+paeth layout interleaved 237232
+T32 q1.0 cathedral-nave-mirror uni=142110 ent=141773 tiles=135
+T32 q1.0 flat-art-13 uni=65975 ent=62859 tiles=782
+T32 q1.0 screenshot-top uni=80793 ent=79256 tiles=576
+T32 q1.0 photo-ish uni=121368 ent=120030 tiles=192
+== T32 q1.0 TRAIN-SUB total uni=410246 ent=403918 prim={'shape': 36, 'periodic': 14, 'const': 1225, 'plane': 13, 'copy': 205, 'quad': 192}
+T32 q2.0 cathedral-nave-mirror uni=141959 ent=141697 tiles=135
+T32 q2.0 flat-art-13 uni=65921 ent=62804 tiles=782
+T32 q2.0 screenshot-top uni=80756 ent=79221 tiles=576
+T32 q2.0 photo-ish uni=120982 ent=119949 tiles=192
+== T32 q2.0 TRAIN-SUB total uni=409618 ent=403671 prim={'shape': 35, 'periodic': 13, 'const': 1223, 'plane': 13, 'copy': 212, 'quad': 189}
+T16 q1.0 cathedral-nave-mirror uni=146009 ent=144454 tiles=510
+T16 q1.0 flat-art-13 uni=78992 ent=67273 tiles=3060
+T16 q1.0 screenshot-top uni=91713 ent=84647 tiles=2304
+T16 q1.0 photo-ish uni=128237 ent=123889 tiles=768
+== T16 q1.0 TRAIN-SUB total uni=444951 ent=420264 prim={'quad': 133, 'shape': 196, 'periodic': 129, 'const': 5047, 'copy': 931, 'plane': 206}

@@ -1,0 +1,93 @@
+real-frames/alpha-1.png roundtrip True {'a0': 0.8288, 'a255': 0.1505, 'amid': 0.0207, 'hidden_nonzero': 0.0, 'hidden_mean': 0.0, 'uniqA': 255, 'pixels': 2073600}
+real-frames/alpha-2.png roundtrip True {'a0': 0.8245, 'a255': 0.1465, 'amid': 0.029, 'hidden_nonzero': 0.0, 'hidden_mean': 0.0, 'uniqA': 255, 'pixels': 2073600}
+corpus/alpha-x1.png roundtrip True {'a0': 0.8245, 'a255': 0.1465, 'amid': 0.029, 'hidden_nonzero': 0.0008, 'hidden_mean': 0.0004, 'uniqA': 255, 'pixels': 2073600}
+corpus/alpha-x2.png roundtrip True {'a0': 0.8033, 'a255': 0.1267, 'amid': 0.07, 'hidden_nonzero': 0.001, 'hidden_mean': 0.0005, 'uniqA': 255, 'pixels': 2073600}
+corpus-drive/flat-logo-alpha-1.png roundtrip True {'a0': 0.9607, 'a255': 0.0383, 'amid': 0.001, 'hidden_nonzero': 0.0014, 'hidden_mean': 0.3544, 'uniqA': 256, 'pixels': 24171498}
+real-frames/alpha-3.png roundtrip True {'a0': 0.8033, 'a255': 0.1267, 'amid': 0.07, 'hidden_nonzero': 0.0, 'hidden_mean': 0.0, 'uniqA': 255, 'pixels': 2073600}
+real-frames/alpha-4.png roundtrip True {'a0': 0.825, 'a255': 0.1477, 'amid': 0.0273, 'hidden_nonzero': 0.0, 'hidden_mean': 0.0, 'uniqA': 255, 'pixels': 2073600}
+corpus/alpha-x3.png roundtrip True {'a0': 0.7926, 'a255': 0.1156, 'amid': 0.0919, 'hidden_nonzero': 0.0009, 'hidden_mean': 0.0005, 'uniqA': 255, 'pixels': 2073600}
+corpus/alpha-x4.png roundtrip True {'a0': 0.811, 'a255': 0.1341, 'amid': 0.0549, 'hidden_nonzero': 0.001, 'hidden_mean': 0.0005, 'uniqA': 255, 'pixels': 2073600}
+corpus-drive/flat-logo-alpha-2.png roundtrip True {'a0': 0.5466, 'a255': 0.4404, 'amid': 0.013, 'hidden_nonzero': 1.0, 'hidden_mean': 255.0, 'uniqA': 17, 'pixels': 1136356}
+corpus-drive/flat-logo-alpha-4.png roundtrip True {'a0': 0.8315, 'a255': 0.0747, 'amid': 0.0938, 'hidden_nonzero': 0.0, 'hidden_mean': 0.0, 'uniqA': 256, 'pixels': 5595136}
+train real-frames/alpha-1.png
+train real-frames/alpha-2.png
+train corpus/alpha-x1.png
+train corpus/alpha-x2.png
+train corpus-drive/flat-logo-alpha-1.png
+test real-frames/alpha-3.png
+test real-frames/alpha-4.png
+test corpus/alpha-x3.png
+test corpus/alpha-x4.png
+test corpus-drive/flat-logo-alpha-2.png
+test corpus-drive/flat-logo-alpha-4.png
+
+Held-out pixels 15025892 (train frames 32465898, logo1 train bands {'corpus-drive/flat-logo-alpha-1.png': [1, 4]})
+Adaptive kappa=128 data bits + table MDL:
+indep                  total=      19531296 bpsp=1.2998 vs_subgreen=+21.54% table=170527 static_data=23414263
+indep_noactx           total=      21716757 bpsp=1.4453 vs_subgreen=+35.14% table=76480 static_data=23090846
+subgreen               total=      16069896 bpsp=1.0695 vs_subgreen=+0.00% table=110160 static_data=18244741
+qf_naive               total=      31875222 bpsp=2.1214 vs_subgreen=+98.35% table=122170 static_data=58402456
+qf_ctxpred             total=      33124619 bpsp=2.2045 vs_subgreen=+106.13% table=137974 static_data=39834080
+qf_sg_ctxpred          total=      22729948 bpsp=1.5127 vs_subgreen=+41.44% table=98466 static_data=26389655
+qf_naive_shuffled      total=      85592978 bpsp=5.6964 vs_subgreen=+432.63% table=325228 static_data=110956810
+qf_ctxpred_shuffled    total=      62153981 bpsp=4.1365 vs_subgreen=+286.77% table=332282 static_data=73583585
+
+Kappa sensitivity (data bits only):
+indep                  {16.0: 19449157, 128.0: 19360768, 1024.0: 19461502}
+indep_noactx           {16.0: 21698280, 128.0: 21640276, 1024.0: 21623031}
+subgreen               {16.0: 16019530, 128.0: 15959735, 1024.0: 16011859}
+qf_naive               {16.0: 31800144, 128.0: 31753052, 1024.0: 32046339}
+qf_ctxpred             {16.0: 33064016, 128.0: 32986644, 1024.0: 33201945}
+qf_sg_ctxpred          {16.0: 22681395, 128.0: 22631481, 1024.0: 22743046}
+qf_naive_shuffled      {16.0: 85570362, 128.0: 85267750, 1024.0: 85322047}
+qf_ctxpred_shuffled    {16.0: 62137274, 128.0: 61821698, 1024.0: 61818970}
+
+Per-frame adaptive data bits:
+real-frames/alpha-3.png {'indep': 3980018, 'indep_noactx': 4530710, 'subgreen': 3098190, 'qf_naive': 4775399, 'qf_ctxpred': 4934585, 'qf_sg_ctxpred': 3873501, 'qf_naive_shuffled': 15243386, 'qf_ctxpred_shuffled': 11280891}
+real-frames/alpha-4.png {'indep': 3223545, 'indep_noactx': 3746145, 'subgreen': 2479132, 'qf_naive': 3649966, 'qf_ctxpred': 3796485, 'qf_sg_ctxpred': 2925939, 'qf_naive_shuffled': 13418487, 'qf_ctxpred_shuffled': 9579998}
+corpus/alpha-x3.png {'indep': 4131309, 'indep_noactx': 4679583, 'subgreen': 3431506, 'qf_naive': 5081386, 'qf_ctxpred': 5243559, 'qf_sg_ctxpred': 4342313, 'qf_naive_shuffled': 16069963, 'qf_ctxpred_shuffled': 11984806}
+corpus/alpha-x4.png {'indep': 3774139, 'indep_noactx': 4287080, 'subgreen': 3083817, 'qf_naive': 4481576, 'qf_ctxpred': 4643562, 'qf_sg_ctxpred': 3762646, 'qf_naive_shuffled': 14565891, 'qf_ctxpred_shuffled': 10773955}
+corpus-drive/flat-logo-alpha-2.png {'indep': 182873, 'indep_noactx': 178311, 'subgreen': 179725, 'qf_naive': 537921, 'qf_ctxpred': 530083, 'qf_sg_ctxpred': 297325, 'qf_naive_shuffled': 4092474, 'qf_ctxpred_shuffled': 4081438}
+corpus-drive/flat-logo-alpha-4.png {'indep': 4068883, 'indep_noactx': 4218445, 'subgreen': 3687363, 'qf_naive': 13226802, 'qf_ctxpred': 13838368, 'qf_sg_ctxpred': 7429755, 'qf_naive_shuffled': 21877547, 'qf_ctxpred_shuffled': 14120607}
+
+Per-stream adaptive bits (summed held-out):
+  A                                   6418159
+  indep_0                             4419564
+  indep_1                             4262161
+  indep_2                             4260884
+  indep_noactx_0                      5129863
+  indep_noactx_1                      5044761
+  indep_noactx_2                      5047493
+  qf_ctxpred_F0                       1368920
+  qf_ctxpred_F1                       1296434
+  qf_ctxpred_F2                       1321632
+  qf_ctxpred_Q0                       7789014
+  qf_ctxpred_Q1                       7397478
+  qf_ctxpred_Q2                       7395007
+  qf_ctxpred_shuffled_F0              4659740
+  qf_ctxpred_shuffled_F1              4493580
+  qf_ctxpred_shuffled_F2              4490531
+  qf_ctxpred_shuffled_Q0             14367466
+  qf_ctxpred_shuffled_Q1             13661860
+  qf_ctxpred_shuffled_Q2             13730363
+  qf_naive_F0                          941562
+  qf_naive_F1                          900642
+  qf_naive_F2                          911190
+  qf_naive_Q0                         7789014
+  qf_naive_Q1                         7397478
+  qf_naive_Q2                         7395007
+  qf_naive_shuffled_F0               12588936
+  qf_naive_shuffled_F1               12251932
+  qf_naive_shuffled_F2               12249034
+  qf_naive_shuffled_Q0               14367466
+  qf_naive_shuffled_Q1               13661860
+  qf_naive_shuffled_Q2               13730363
+  qf_sg_ctxpred_F0                    1368920
+  qf_sg_ctxpred_F1                    1296434
+  qf_sg_ctxpred_F2                    1321632
+  qf_sg_ctxpred_Qsg0                  7397478
+  qf_sg_ctxpred_Qsg1                  2766688
+  qf_sg_ctxpred_Qsg2                  2062170
+  subgreen_0                          4262161
+  subgreen_1                          2948647
+  subgreen_2                          2330768

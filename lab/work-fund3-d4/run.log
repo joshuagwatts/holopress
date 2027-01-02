@@ -1,0 +1,21 @@
+train 201 eval 99
+gamma-form check ok
+d4               ctx=  66 online=2.432290 static=2.693252 photo_online=3.418661
+unpooled441      ctx= 441 online=2.531037 static=2.677289 photo_online=3.467712
+unpooled81       ctx=  81 online=2.461616 static=2.722958 photo_online=3.420810
+unpooled49       ctx=  49 online=2.456320 static=2.760152 photo_online=3.420030
+orientation81    ctx=  79 online=2.470774 static=2.771805 photo_online=3.435902
+transpose231     ctx= 231 online=2.496338 static=2.671645 photo_online=3.447580
+octant9          ctx=   9 online=2.603822 static=3.117058 photo_online=3.605257
+global1          ctx=   1 online=2.725140 static=3.675169 photo_online=3.670063
+random0          ctx=  66 online=2.547124 static=3.012316 photo_online=3.577942
+random1          ctx=  66 online=2.549739 static=3.011251 photo_online=3.571884
+random2          ctx=  66 online=2.536100 static=2.969917 photo_online=3.563069
+random3          ctx=  66 online=2.548901 static=3.022410 photo_online=3.570600
+random4          ctx=  66 online=2.551285 static=3.017077 photo_online=3.573865
+random5          ctx=  66 online=2.545930 static=3.006321 photo_online=3.575233
+random6          ctx=  66 online=2.547900 static=3.002532 photo_online=3.574162
+random7          ctx=  66 online=2.548586 static=3.011640 photo_online=3.569362
+random online mean=2.546946 min=2.536100 max=2.551285 static_mean=3.006683
+sha orig==recon: True 6074cb0af71213f902e3d62683303e65af5282d6d4a43795e2c87acd0a676c5e
+eval by class: {'alpha': 1943100, 'flat-art': 1943100, 'gradient': 1943100, 'palette-text': 1943100, 'photo': 7578090, 'screenshot-ui': 1943100, 'texture-noise': 1943100}

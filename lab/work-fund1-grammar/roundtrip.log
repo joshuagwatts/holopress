@@ -1,0 +1,4 @@
+cathedral-nave-helix serialized bytes 99993 records 135 resid blob 98532 prim {'quad': 10, 'shape': 17, 'const': 90, 'periodic': 7, 'copy': 3, 'plane': 8}
+sha orig 541ae540bf8387ff620cd4b0355c35490b82c994d6207714df0f290f6d19c903
+sha recon 541ae540bf8387ff620cd4b0355c35490b82c994d6207714df0f290f6d19c903
+ROUNDTRIP PASS

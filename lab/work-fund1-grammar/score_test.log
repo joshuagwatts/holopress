@@ -1,0 +1,8 @@
+cathedral-nave-mirror hist 104965 {'shape': 25, 'periodic': 12, 'const': 77, 'plane': 12, 'copy': 7, 'quad': 2}
+cathedral-nave-mirror diffhist 89835 {'shape': 11, 'const': 119, 'plane': 4, 'copy': 1}
+flat-art-13 hist 70256 {'const': 621, 'copy': 158, 'shape': 3}
+flat-art-13 diffhist 70271 {'const': 624, 'copy': 158}
+screenshot-top hist 102525 {'const': 525, 'periodic': 1, 'copy': 43, 'shape': 7}
+screenshot-top diffhist 102544 {'const': 523, 'quad': 1, 'copy': 44, 'shape': 8}
+photo-ish hist 136473 {'quad': 187, 'copy': 4, 'plane': 1}
+photo-ish diffhist 154129 {'const': 189, 'copy': 2, 'quad': 1}

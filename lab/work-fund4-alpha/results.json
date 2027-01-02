@@ -1,0 +1,473 @@
+{
+ "stats": {
+  "real-frames/alpha-1.png": {
+   "sha256": "c7cf6cdbb48356a9e45e9d842bb9f1ea760b9dcd28b68dad5d9c4b075bc0d6b2",
+   "roundtrip_ok": true,
+   "a0": 0.8287842399691357,
+   "a255": 0.15054494598765433,
+   "amid": 0.020670814043209876,
+   "hidden_nonzero": 2.9675886945344582e-05,
+   "hidden_mean": 9.89196231511486e-06,
+   "uniqA": 255,
+   "pixels": 2073600
+  },
+  "real-frames/alpha-2.png": {
+   "sha256": "ef4c0d11b2ccb21c28de2608fe4013950ea9d349d0168ad30818835b6c7c5416",
+   "roundtrip_ok": true,
+   "a0": 0.8244724151234568,
+   "a255": 0.14650607638888888,
+   "amid": 0.02902150848765432,
+   "hidden_nonzero": 1.8717544071042437e-05,
+   "hidden_mean": 6.239181357014146e-06,
+   "uniqA": 255,
+   "pixels": 2073600
+  },
+  "corpus/alpha-x1.png": {
+   "sha256": "91e127d94bd5db7c8b7485d734ccd685fabe1dd123af0819695f49aea53b922e",
+   "roundtrip_ok": true,
+   "a0": 0.8244724151234568,
+   "a255": 0.14650607638888888,
+   "amid": 0.02902150848765432,
+   "hidden_nonzero": 0.0007633248441471994,
+   "hidden_mean": 0.00040964125097146,
+   "uniqA": 255,
+   "pixels": 2073600
+  },
+  "corpus/alpha-x2.png": {
+   "sha256": "e7a71e2be3846a5ff74169544f4d6e88a3dc247e449ee30d844e3eefba316cf4",
+   "roundtrip_ok": true,
+   "a0": 0.8033434606481481,
+   "a255": 0.12665895061728394,
+   "amid": 0.0699975887345679,
+   "hidden_nonzero": 0.0009748993434437118,
+   "hidden_mean": 0.0004672393199796936,
+   "uniqA": 255,
+   "pixels": 2073600
+  },
+  "corpus-drive/flat-logo-alpha-1.png": {
+   "sha256": "f8eb2545d0df136edacafa9067006fc89acefe78693238a3ba324daf270a3bee",
+   "roundtrip_ok": true,
+   "a0": 0.9606539900836928,
+   "a255": 0.03829804011319447,
+   "amid": 0.0010479698031127405,
+   "hidden_nonzero": 0.0013896373911164324,
+   "hidden_mean": 0.3543575347346903,
+   "uniqA": 256,
+   "pixels": 24171498
+  },
+  "real-frames/alpha-3.png": {
+   "sha256": "9f69dfe95529393c8bdb7e4a99a3b472296bc656a25c3ab4ed9814a33e4d8ea9",
+   "roundtrip_ok": true,
+   "a0": 0.8033434606481481,
+   "a255": 0.12665895061728394,
+   "amid": 0.0699975887345679,
+   "hidden_nonzero": 3.84196785593581e-05,
+   "hidden_mean": 1.2806559519786034e-05,
+   "uniqA": 255,
+   "pixels": 2073600
+  },
+  "real-frames/alpha-4.png": {
+   "sha256": "3e490ee335345b9b4aedff426ac6f7f7077958df603301d13f58462aae6317a6",
+   "roundtrip_ok": true,
+   "a0": 0.8250294174382716,
+   "a255": 0.1476658950617284,
+   "amid": 0.0273046875,
+   "hidden_nonzero": 3.098000270052099e-05,
+   "hidden_mean": 1.032666756684033e-05,
+   "uniqA": 255,
+   "pixels": 2073600
+  },
+  "corpus/alpha-x3.png": {
+   "sha256": "6dd9ccadff6b760003c9b1316e3c3b8f2276f0fa86d88f08e4d5c734481e6770",
+   "roundtrip_ok": true,
+   "a0": 0.792554012345679,
+   "a255": 0.11559365354938271,
+   "amid": 0.09185233410493827,
+   "hidden_nonzero": 0.0009425351701309448,
+   "hidden_mean": 0.00045007220626653037,
+   "uniqA": 255,
+   "pixels": 2073600
+  },
+  "corpus/alpha-x4.png": {
+   "sha256": "b04cb018cb8b237f4889a5c110bc2c9f1bfca361bae52d5dc0b4cd1bf04d471b",
+   "roundtrip_ok": true,
+   "a0": 0.8109649884259259,
+   "a255": 0.13410734953703704,
+   "amid": 0.054927662037037035,
+   "hidden_nonzero": 0.0010359077007427969,
+   "hidden_mean": 0.00048267035042263886,
+   "uniqA": 255,
+   "pixels": 2073600
+  },
+  "corpus-drive/flat-logo-alpha-2.png": {
+   "sha256": "d9dddca06940788d007ee040a5b01de234092ac9110876f6e33aecb3abfab17b",
+   "roundtrip_ok": true,
+   "a0": 0.5466499934879563,
+   "a255": 0.4403611192267212,
+   "amid": 0.012988887285322557,
+   "hidden_nonzero": 1.0,
+   "hidden_mean": 255.0,
+   "uniqA": 17,
+   "pixels": 1136356
+  },
+  "corpus-drive/flat-logo-alpha-4.png": {
+   "sha256": "949e7dfc6efb70a848e74944a4e05cbff070290bb315e62a84fa7b72adf0c0cc",
+   "roundtrip_ok": true,
+   "a0": 0.8315427900233345,
+   "a255": 0.07468308187683016,
+   "amid": 0.09377412809983529,
+   "hidden_nonzero": 0.0,
+   "hidden_mean": 0.0,
+   "uniqA": 256,
+   "pixels": 5595136
+  }
+ },
+ "results": {
+  "indep": {
+   "data_bits": 19360768.59518235,
+   "table_bits": 170527.04109638074,
+   "total_bits": 19531295.636278734,
+   "bpsp": 1.2998426739842621,
+   "per_frame_bits": {
+    "real-frames/alpha-3.png": 3980018.251336806,
+    "real-frames/alpha-4.png": 3223545.6985870046,
+    "corpus/alpha-x3.png": 4131309.105023942,
+    "corpus/alpha-x4.png": 3774139.19567182,
+    "corpus-drive/flat-logo-alpha-2.png": 182873.33798700498,
+    "corpus-drive/flat-logo-alpha-4.png": 4068883.006575774
+   },
+   "per_frame_static_bits": {
+    "real-frames/alpha-3.png": 4064207.708773894,
+    "real-frames/alpha-4.png": 3324256.335344553,
+    "corpus/alpha-x3.png": 4287244.195548349,
+    "corpus/alpha-x4.png": 3890487.6191821126,
+    "corpus-drive/flat-logo-alpha-2.png": 688680.903258623,
+    "corpus-drive/flat-logo-alpha-4.png": 7159386.569436473
+   },
+   "kappa_data_bits": {
+    "16.0": 19449157.17930537,
+    "128.0": 19360768.59518235,
+    "1024.0": 19461502.964621957
+   }
+  },
+  "indep_noactx": {
+   "data_bits": 21640276.65433821,
+   "table_bits": 76480.21795312107,
+   "total_bits": 21716756.87229133,
+   "bpsp": 1.445289029915251,
+   "per_frame_bits": {
+    "real-frames/alpha-3.png": 4530710.604575181,
+    "real-frames/alpha-4.png": 3746145.121647091,
+    "corpus/alpha-x3.png": 4679583.1667193305,
+    "corpus/alpha-x4.png": 4287080.661408612,
+    "corpus-drive/flat-logo-alpha-2.png": 178311.55965175023,
+    "corpus-drive/flat-logo-alpha-4.png": 4218445.540336247
+   },
+   "per_frame_static_bits": {
+    "real-frames/alpha-3.png": 4580566.00493816,
+    "real-frames/alpha-4.png": 3788698.7993241316,
+    "corpus/alpha-x3.png": 4778147.112325288,
+    "corpus/alpha-x4.png": 4338604.262868816,
+    "corpus-drive/flat-logo-alpha-2.png": 397309.2060761708,
+    "corpus-drive/flat-logo-alpha-4.png": 5207520.455338999
+   },
+   "kappa_data_bits": {
+    "16.0": 21698280.000015117,
+    "128.0": 21640276.654338215,
+    "1024.0": 21623031.92737127
+   }
+  },
+  "subgreen": {
+   "data_bits": 15959735.385853557,
+   "table_bits": 110160.22529851814,
+   "total_bits": 16069895.611152075,
+   "bpsp": 1.0694803084670166,
+   "per_frame_bits": {
+    "real-frames/alpha-3.png": 3098190.1917679403,
+    "real-frames/alpha-4.png": 2479132.164586085,
+    "corpus/alpha-x3.png": 3431506.832830944,
+    "corpus/alpha-x4.png": 3083817.403138864,
+    "corpus-drive/flat-logo-alpha-2.png": 179725.72696394988,
+    "corpus-drive/flat-logo-alpha-4.png": 3687363.0665657744
+   },
+   "per_frame_static_bits": {
+    "real-frames/alpha-3.png": 3154278.9035969162,
+    "real-frames/alpha-4.png": 2553370.1545184087,
+    "corpus/alpha-x3.png": 3560537.997459101,
+    "corpus/alpha-x4.png": 3188767.320339625,
+    "corpus-drive/flat-logo-alpha-2.png": 552979.3771581148,
+    "corpus-drive/flat-logo-alpha-4.png": 5234806.929720152
+   },
+   "kappa_data_bits": {
+    "16.0": 16019530.334213436,
+    "128.0": 15959735.385853557,
+    "1024.0": 16011859.65075466
+   }
+  },
+  "qf_naive": {
+   "data_bits": 31753052.152371604,
+   "table_bits": 122170.06039471333,
+   "total_bits": 31875222.212766316,
+   "bpsp": 2.121353075928292,
+   "per_frame_bits": {
+    "real-frames/alpha-3.png": 4775399.459559716,
+    "real-frames/alpha-4.png": 3649966.303434513,
+    "corpus/alpha-x3.png": 5081386.839600254,
+    "corpus/alpha-x4.png": 4481576.221176525,
+    "corpus-drive/flat-logo-alpha-2.png": 537921.105541424,
+    "corpus-drive/flat-logo-alpha-4.png": 13226802.223059174
+   },
+   "per_frame_static_bits": {
+    "real-frames/alpha-3.png": 4895562.45710647,
+    "real-frames/alpha-4.png": 3792169.6438900237,
+    "corpus/alpha-x3.png": 5324029.146603573,
+    "corpus/alpha-x4.png": 4659500.329289964,
+    "corpus-drive/flat-logo-alpha-2.png": 21370112.225383326,
+    "corpus-drive/flat-logo-alpha-4.png": 18361081.706041243
+   },
+   "kappa_data_bits": {
+    "16.0": 31800144.53363041,
+    "128.0": 31753052.152371604,
+    "1024.0": 32046339.45518429
+   }
+  },
+  "qf_ctxpred": {
+   "data_bits": 32986644.215441894,
+   "table_bits": 137974.4540082257,
+   "total_bits": 33124618.66945012,
+   "bpsp": 2.204502645796344,
+   "per_frame_bits": {
+    "real-frames/alpha-3.png": 4934585.318311013,
+    "real-frames/alpha-4.png": 3796485.9497053097,
+    "corpus/alpha-x3.png": 5243559.02358439,
+    "corpus/alpha-x4.png": 4643562.022836757,
+    "corpus-drive/flat-logo-alpha-2.png": 530083.3528982345,
+    "corpus-drive/flat-logo-alpha-4.png": 13838368.548106188
+   },
+   "per_frame_static_bits": {
+    "real-frames/alpha-3.png": 5044773.752870044,
+    "real-frames/alpha-4.png": 3929860.56046531,
+    "corpus/alpha-x3.png": 5479307.175750818,
+    "corpus/alpha-x4.png": 4811918.454142905,
+    "corpus-drive/flat-logo-alpha-2.png": 2203637.9876036313,
+    "corpus-drive/flat-logo-alpha-4.png": 18364582.39916699
+   },
+   "kappa_data_bits": {
+    "16.0": 33064016.59422648,
+    "128.0": 32986644.21544189,
+    "1024.0": 33201945.669929914
+   }
+  },
+  "qf_sg_ctxpred": {
+   "data_bits": 22631481.609004,
+   "table_bits": 98465.9204048844,
+   "total_bits": 22729947.529408883,
+   "bpsp": 1.5127186811544289,
+   "per_frame_bits": {
+    "real-frames/alpha-3.png": 3873501.551664521,
+    "real-frames/alpha-4.png": 2925939.2380416906,
+    "corpus/alpha-x3.png": 4342313.871822266,
+    "corpus/alpha-x4.png": 3762646.2560757906,
+    "corpus-drive/flat-logo-alpha-2.png": 297325.1409804025,
+    "corpus-drive/flat-logo-alpha-4.png": 7429755.55041933
+   },
+   "per_frame_static_bits": {
+    "real-frames/alpha-3.png": 3938713.4247167697,
+    "real-frames/alpha-4.png": 3018518.5266562663,
+    "corpus/alpha-x3.png": 4506893.556031443,
+    "corpus/alpha-x4.png": 3890451.2108915877,
+    "corpus-drive/flat-logo-alpha-2.png": 1083751.2526635055,
+    "corpus-drive/flat-logo-alpha-4.png": 9951326.880610565
+   },
+   "kappa_data_bits": {
+    "16.0": 22681395.006405048,
+    "128.0": 22631481.609004,
+    "1024.0": 22743046.401713494
+   }
+  },
+  "qf_apred": {
+   "data_bits": 21362824.197260514,
+   "table_bits": 109877.1166674817,
+   "total_bits": 21472701.313927997,
+   "bpsp": 1.4290466957920367,
+   "per_frame_bits": {
+    "real-frames/alpha-3.png": 4323708.376308733,
+    "real-frames/alpha-4.png": 3415845.3492206987,
+    "corpus/alpha-x3.png": 4512131.709421761,
+    "corpus/alpha-x4.png": 4092546.51784629,
+    "corpus-drive/flat-logo-alpha-2.png": 195684.5617799085,
+    "corpus-drive/flat-logo-alpha-4.png": 4822907.682683123
+   },
+   "per_frame_static_bits": {
+    "real-frames/alpha-3.png": 4414777.535497618,
+    "real-frames/alpha-4.png": 3519472.7926032348,
+    "corpus/alpha-x3.png": 4690398.949412131,
+    "corpus/alpha-x4.png": 4219335.258471522,
+    "corpus-drive/flat-logo-alpha-2.png": 781775.2527403497,
+    "corpus-drive/flat-logo-alpha-4.png": 9093864.647533957
+   },
+   "kappa_data_bits": {
+    "16.0": 21360556.220227174,
+    "128.0": 21362824.197260514,
+    "1024.0": 21642494.838236537
+   }
+  },
+  "qf_sg_apred": {
+   "data_bits": 18828231.445212536,
+   "table_bits": 89274.22709221949,
+   "total_bits": 18917505.672304753,
+   "bpsp": 1.2589938535632197,
+   "per_frame_bits": {
+    "real-frames/alpha-3.png": 3695900.85556107,
+    "real-frames/alpha-4.png": 2823446.661110804,
+    "corpus/alpha-x3.png": 4089663.0910975286,
+    "corpus/alpha-x4.png": 3611360.674715346,
+    "corpus-drive/flat-logo-alpha-2.png": 185903.67521184517,
+    "corpus-drive/flat-logo-alpha-4.png": 4421956.487515943
+   },
+   "per_frame_static_bits": {
+    "real-frames/alpha-3.png": 3750498.916753115,
+    "real-frames/alpha-4.png": 2896906.0139874853,
+    "corpus/alpha-x3.png": 4224047.281277262,
+    "corpus/alpha-x4.png": 3715038.587415424,
+    "corpus-drive/flat-logo-alpha-2.png": 596626.8934260715,
+    "corpus-drive/flat-logo-alpha-4.png": 6853928.767872629
+   },
+   "kappa_data_bits": {
+    "16.0": 18856052.10451786,
+    "128.0": 18828231.445212536,
+    "1024.0": 18951681.61201477
+   }
+  },
+  "qf_naive_shuffled": {
+   "data_bits": 85267750.65404518,
+   "table_bits": 325227.8295658367,
+   "total_bits": 85592978.48361102,
+   "bpsp": 5.696365878552236,
+   "per_frame_bits": {
+    "real-frames/alpha-3.png": 15243386.83045702,
+    "real-frames/alpha-4.png": 13418487.626353616,
+    "corpus/alpha-x3.png": 16069963.155907828,
+    "corpus/alpha-x4.png": 14565891.10145068,
+    "corpus-drive/flat-logo-alpha-2.png": 4092474.2264832617,
+    "corpus-drive/flat-logo-alpha-4.png": 21877547.71339277
+   },
+   "per_frame_static_bits": {
+    "real-frames/alpha-3.png": 15832250.989672696,
+    "real-frames/alpha-4.png": 13944013.697046513,
+    "corpus/alpha-x3.png": 16763056.188579695,
+    "corpus/alpha-x4.png": 15147515.68800445,
+    "corpus-drive/flat-logo-alpha-2.png": 20024272.336115364,
+    "corpus-drive/flat-logo-alpha-4.png": 29245700.996148158
+   },
+   "kappa_data_bits": {
+    "16.0": 85570362.47867444,
+    "128.0": 85267750.65404518,
+    "1024.0": 85322047.03494982
+   }
+  },
+  "qf_ctxpred_shuffled": {
+   "data_bits": 61821698.802873254,
+   "table_bits": 332281.9068570397,
+   "total_bits": 62153980.70973029,
+   "bpsp": 4.13645863485045,
+   "per_frame_bits": {
+    "real-frames/alpha-3.png": 11280891.95184449,
+    "real-frames/alpha-4.png": 9579998.644766293,
+    "corpus/alpha-x3.png": 11984806.408899365,
+    "corpus/alpha-x4.png": 10773955.96461041,
+    "corpus-drive/flat-logo-alpha-2.png": 4081438.4446329693,
+    "corpus-drive/flat-logo-alpha-4.png": 14120607.388119726
+   },
+   "per_frame_static_bits": {
+    "real-frames/alpha-3.png": 11584964.432116888,
+    "real-frames/alpha-4.png": 9816200.534402806,
+    "corpus/alpha-x3.png": 12370274.520232467,
+    "corpus/alpha-x4.png": 11059924.396800112,
+    "corpus-drive/flat-logo-alpha-2.png": 10178840.822976084,
+    "corpus-drive/flat-logo-alpha-4.png": 18573380.762923602
+   },
+   "kappa_data_bits": {
+    "16.0": 62137274.72352708,
+    "128.0": 61821698.80287326,
+    "1024.0": 61818970.44102344
+   }
+  }
+ },
+ "train": [
+  "real-frames/alpha-1.png",
+  "real-frames/alpha-2.png",
+  "corpus/alpha-x1.png",
+  "corpus/alpha-x2.png",
+  "corpus-drive/flat-logo-alpha-1.png"
+ ],
+ "test": [
+  "real-frames/alpha-3.png",
+  "real-frames/alpha-4.png",
+  "corpus/alpha-x3.png",
+  "corpus/alpha-x4.png",
+  "corpus-drive/flat-logo-alpha-2.png",
+  "corpus-drive/flat-logo-alpha-4.png"
+ ],
+ "beta": 32.0,
+ "stream_bits": {
+  "A": 6418159.445103837,
+  "indep_0": 4419564.0735439705,
+  "indep_1": 4262160.692056602,
+  "indep_2": 4260884.384477942,
+  "indep_noactx_0": 5129863.27201881,
+  "indep_noactx_1": 5044761.329560992,
+  "indep_noactx_2": 5047492.6076545715,
+  "subgreen_0": 4262160.752281858,
+  "subgreen_1": 2948646.7829973507,
+  "subgreen_2": 2330768.405470512,
+  "qf_naive_Q0": 7789014.122803798,
+  "qf_naive_F0": 941561.8905269491,
+  "qf_naive_Q1": 7397477.698094454,
+  "qf_naive_F1": 900642.3761071927,
+  "qf_naive_Q2": 7395006.628090151,
+  "qf_naive_F2": 911189.9916452273,
+  "qf_ctxpred_Q0": 7789014.122803798,
+  "qf_ctxpred_F0": 1368920.175573233,
+  "qf_ctxpred_Q1": 7397477.698094454,
+  "qf_ctxpred_F1": 1296434.0999642655,
+  "qf_ctxpred_Q2": 7395006.628090151,
+  "qf_ctxpred_F2": 1321632.0458121556,
+  "qf_sg_ctxpred_Qsg0": 7397477.875414226,
+  "qf_sg_ctxpred_Qsg1": 2766687.7596788486,
+  "qf_sg_ctxpred_Qsg2": 2062170.2074574335,
+  "qf_sg_ctxpred_F0": 1368920.175573233,
+  "qf_sg_ctxpred_F1": 1296434.0999642655,
+  "qf_sg_ctxpred_F2": 1321632.0458121556,
+  "qf_apred_Q0": 3728714.153699899,
+  "qf_apred_Q1": 3622351.24427533,
+  "qf_apred_Q2": 3606613.0328317937,
+  "qf_apred_F0": 1368920.175573233,
+  "qf_apred_F1": 1296434.0999642655,
+  "qf_apred_F2": 1321632.0458121556,
+  "qf_sg_apred_Qsg0": 3622351.313987442,
+  "qf_sg_apred_Qsg1": 2594595.48907598,
+  "qf_sg_apred_Qsg2": 2206138.8756956235,
+  "qf_sg_apred_F0": 1368920.175573233,
+  "qf_sg_apred_F1": 1296434.0999642655,
+  "qf_sg_apred_F2": 1321632.0458121556,
+  "qf_naive_shuffled_Q0": 14367466.116515828,
+  "qf_naive_shuffled_F0": 12588936.150589678,
+  "qf_naive_shuffled_Q1": 13661860.212581918,
+  "qf_naive_shuffled_F1": 12251931.914273895,
+  "qf_naive_shuffled_Q2": 13730362.666497264,
+  "qf_naive_shuffled_F2": 12249034.148482762,
+  "qf_ctxpred_shuffled_Q0": 14367466.116515828,
+  "qf_ctxpred_shuffled_F0": 4659740.109454424,
+  "qf_ctxpred_shuffled_Q1": 13661860.212581918,
+  "qf_ctxpred_shuffled_F1": 4493579.556541252,
+  "qf_ctxpred_shuffled_Q2": 13730362.666497264,
+  "qf_ctxpred_shuffled_F2": 4490530.696178735
+ },
+ "train_bands": {
+  "corpus-drive/flat-logo-alpha-1.png": [
+   1,
+   4
+  ]
+ }
+}

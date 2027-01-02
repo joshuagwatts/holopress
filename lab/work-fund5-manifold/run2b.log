@@ -1,0 +1,113 @@
+skip kodim01
+skip kodim02
+skip kodim03
+skip kodim04
+skip kodim05
+skip kodim06
+skip kodim07
+skip kodim08
+skip kodim09
+skip kodim10
+skip kodim11
+skip kodim12
+skip kodim13
+skip kodim14
+skip kodim15
+skip kodim16
+skip kodim17
+skip kodim18
+skip kodim19
+skip kodim20
+skip kodim21
+skip kodim22
+skip kodim23
+skip kodim24
+skip cathedral-deco-mandala
+skip cathedral-nave-coffer
+skip cathedral-nave-crypt
+skip cathedral-nave-curved
+skip cathedral-nave-helix
+skip cathedral-nave-mirror
+skip photo-ish
+skip footage-1-crop512
+flat-art-1                 flat      sg=3.051 yco=3.057 lin=3.220 linT64=3.389 line8=3.849 line16=4.018 pal64=4.095 pal256=4.166 randlin=3.069 randline=3.888 etax=1.81 rt={'ycocg-r': True, 'subgreen': True, 'lin-img': True, 'line-clust8': True, 'palette64': True}
+screenshot-1-crop          flat      sg=2.156 yco=2.156 lin=2.156 linT64=2.179 line8=2.758 line16=2.720 pal64=5.726 pal256=4.128 randlin=6.174 randline=6.636 etax=0.00 rt={'ycocg-r': True, 'subgreen': True, 'lin-img': True, 'line-clust8': True, 'palette64': True}
+gradient                   flat      sg=1.499 yco=3.021 lin=1.442 linT64=1.465 line8=1.601 line16=1.896 pal64=1.602 pal256=2.227 randlin=1.666 randline=1.527 etax=1.33 rt={'ycocg-r': True, 'subgreen': True, 'lin-img': True, 'line-clust8': True, 'palette64': True}
+flat-shapes                flat      sg=0.024 yco=0.024 lin=0.025 linT64=0.048 line8=0.040 line16=0.044 pal64=0.022 pal256=0.043 randlin=0.073 randline=0.040 etax=0.00 rt={}
+SHUFFLED kodim01                sg=20.013 yco=20.819 lin=19.137 line8=21.151 pal64=18.592
+SHUFFLED kodim08                sg=21.819 yco=21.710 lin=21.305 line8=23.577 pal64=20.331
+SHUFFLED kodim15                sg=23.394 yco=23.955 lin=22.556 line8=23.351 pal64=20.239
+SHUFFLED kodim23                sg=24.356 yco=24.266 lin=24.189 line8=23.889 pal64=21.524
+SHUFFLED cathedral-nave-helix   sg=19.431 yco=19.014 lin=13.513 line8=13.961 pal64=12.645
+SHUFFLED cathedral-nave-mirror  sg=20.143 yco=19.757 lin=13.842 line8=14.074 pal64=12.184
+SHUFFLED flat-art-1             sg=20.475 yco=20.445 lin=18.374 line8=19.594 pal64=17.190
+KODAK-SPLIT subgreen         10.7585 bpp
+KODAK-SPLIT ycocg-r          10.8275 bpp
+KODAK-SPLIT lin-global       11.4673 bpp
+KODAK-SPLIT line8-global     16.2894 bpp
+KODAK-SPLIT palette64-global 16.1337 bpp
+
+== photo n=9895936 items=26 ==
+  rgb              in=14.2856 ho=14.2656
+  subgreen         in=10.1940 ho=10.1861
+  ycocg-r          in=10.2489 ho=10.2415
+  lin-img          in=10.5829 ho=10.5602
+  randlin-img      in=13.9801 ho=14.0580
+  pca-naive        in=12.2847 ho=nan
+  lin-tile64       in=11.0244 ho=nan
+  randlin-tile64   in=14.5271 ho=nan
+  lin-tile128      in=11.0796 ho=nan
+  line-clust8      in=14.1275 ho=14.3021
+  randline-clust8  in=15.5123 ho=15.6836
+  line-clust16     in=14.6550 ho=14.7862
+  palette64        in=14.1836 ho=14.4081
+  palette256       in=12.9316 ho=nan
+
+== cathedral n=777600 items=6 ==
+  rgb              in=9.8521 ho=9.9390
+  subgreen         in=9.5028 ho=9.5889
+  ycocg-r          in=9.3160 ho=9.4054
+  lin-img          in=6.8079 ho=6.5410
+  randlin-img      in=10.6091 ho=11.0117
+  pca-naive        in=8.3289 ho=nan
+  lin-tile64       in=6.4378 ho=nan
+  randlin-tile64   in=10.7139 ho=nan
+  lin-tile128      in=6.5970 ho=nan
+  line-clust8      in=7.0068 ho=7.0626
+  randline-clust8  in=10.1986 ho=9.6517
+  line-clust16     in=7.1714 ho=7.2522
+  palette64        in=7.7283 ho=8.3401
+  palette256       in=5.0120 ho=nan
+
+== flat n=2957136 items=4 ==
+  rgb              in=4.1076 ho=4.1002
+  subgreen         in=2.4115 ho=2.3816
+  ycocg-r          in=2.5158 ho=2.4875
+  lin-img          in=2.4914 ho=2.4543
+  randlin-img      in=3.9379 ho=4.0295
+  pca-naive        in=3.5780 ho=nan
+  lin-tile64       in=2.5865 ho=nan
+  randlin-tile64   in=4.2983 ho=nan
+  lin-tile128      in=2.5707 ho=nan
+  line-clust8      in=3.0382 ho=2.9797
+  randline-clust8  in=4.5028 ho=4.0277
+  line-clust16     in=3.1272 ho=3.0404
+  palette64        in=4.2682 ho=4.1786
+  palette256       in=3.7489 ho=nan
+
+== ALL n=13630672 items=36 ==
+  rgb              in=11.8246 ho=11.8156
+  subgreen         in=8.4662 ho=8.4601
+  ycocg-r          in=8.5180 ho=8.5129
+  lin-img          in=8.6121 ho=8.5742
+  randlin-img      in=11.6092 ho=11.7105
+  pca-naive        in=10.1702 ho=nan
+  lin-tile64       in=8.9321 ho=nan
+  randlin-tile64   in=12.0904 ho=nan
+  lin-tile128      in=8.9779 ho=nan
+  line-clust8      in=11.3155 ho=11.4356
+  randline-clust8  in=12.8207 ho=12.8135
+  line-clust16     in=11.7272 ho=11.8112
+  palette64        in=11.6642 ho=11.8452
+  palette256       in=10.4876 ho=nan
+roundtrip 8 / 8

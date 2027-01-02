@@ -1605,3 +1605,36 @@ standalone loses to merge archive. Kill photo/alpha/flat/generalist/
 context-program.
 5-10% all fronts NOT achieved. Next gated trials O2, synth feature,
 N4/N10 vs merge14 never-worse.
+
+## Fundamentals falsify round 2027-01-01y (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts. Five cheap-kill
+lanes, controls mandatory, held-out MDL, hash-exact.
+(1) 2D program grammar (work-fund1-grammar): KILL.
+Held-out grammar 1,952,835 B vs Paeth 1,495,280 (1.306x),
+2.151x merge15 reference subset; permuted/shuffled controls
+behave; helix serialized roundtrip SHA PASS. Reopen gate:
+beat Paeth+shared coder >=10% train + <=1.20x merge15.
+(4) Quotient-fiber exact alpha (work-fund4-alpha): KILL.
+Best QF +17.7% vs subtract-green held-out 15.03M px;
+quotient saves 11.7% colour, fiber costs 2.46x saving;
+cherry-pick bound +10.2%. SHA exact incl hidden RGB.
+(5) Color-manifold oracle (work-fund5-manifold): KILL.
+Best manifold +1.35% vs subtract-green held-out aggregate,
+photo +3.7%; cathedral curve real but host palette/MTF
+already below oracle. SHA exact 8/8 x5.
+(2) Causal states (work-fund2-causal): KEEP weak.
+K=125 adaptive +1.04% vs matched standard, +0.75% vs
+best standard any-K held-out; static +4.04% mostly pooling
+adaptation fixes. Table 1,716 B offline constant. rANS
+SHA exact. Next stronger-standard control, then host trial.
+(3) D4 orbit pooling (work-fund3-d4): KEEP weak/fragile.
+Online 2.432290 vs unpooled49 2.456320, random-orbit
+2.546946 bits/sample held-out DEV; ex-gradient loses to
+unpooled49, photo margin +0.001369, static pretrained
+loses. Adaptation-speed effect. SHA exact.
+Net: 3 killed, 2 weak keeps (causal states, D4) with
+expected transfer <=~1% isolated, mixer may already
+capture part. 5-10% all fronts NOT achieved.
+Pushed github joshuagwatts/holopress lab/ for Grok
+(no corpus images/checkpoints/Kodak rows).
+Install/site Joshua go.

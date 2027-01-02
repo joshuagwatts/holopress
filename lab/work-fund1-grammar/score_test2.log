@@ -1,0 +1,13 @@
+cathedral-nave-mirror paeth minlayout 92088
+cathedral-nave-mirror hist minlayout 104965 {'shape': 25, 'periodic': 12, 'const': 77, 'plane': 12, 'copy': 7, 'quad': 2}
+cathedral-nave-mirror both minlayout 102525 {'shape': 19, 'const': 90, 'periodic': 7, 'plane': 13, 'copy': 4, 'quad': 2}
+flat-art-13 paeth minlayout 53532
+flat-art-13 hist minlayout 62804 {'const': 621, 'copy': 158, 'shape': 3}
+flat-art-13 both minlayout 62784 {'const': 624, 'copy': 158}
+screenshot-top paeth minlayout 77756
+screenshot-top hist minlayout 79221 {'const': 525, 'periodic': 1, 'copy': 43, 'shape': 7}
+screenshot-top both minlayout 79221 {'const': 525, 'periodic': 1, 'copy': 43, 'shape': 7}
+photo-ish paeth minlayout 131632
+photo-ish hist minlayout 119949 {'quad': 187, 'copy': 4, 'plane': 1}
+photo-ish both minlayout 120087 {'quad': 184, 'plane': 3, 'copy': 4, 'periodic': 1}
+photo-ish diffhist minlayout 142989 {'const': 189, 'copy': 2, 'quad': 1}

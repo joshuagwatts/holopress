@@ -1,0 +1,32 @@
+kodim01                    photo     sg=10.773 yco=10.658 lin=11.488 linT64=12.104 line8=14.871 line16=15.906 pal64=14.385 pal256=12.971 randlin=13.365 randline=16.826 etax=1.43 rt={'ycocg-r': True, 'subgreen': True, 'lin-img': True, 'line-clust8': True, 'palette64': True}
+kodim02                    photo     sg=9.746 yco=9.762 lin=10.485 linT64=11.094 line8=13.967 line16=14.088 pal64=13.454 pal256=11.569 randlin=14.668 randline=14.820 etax=1.57 rt={}
+kodim03                    photo     sg=8.900 yco=8.989 lin=10.044 linT64=9.840 line8=12.693 line16=12.847 pal64=12.790 pal256=11.662 randlin=12.862 randline=11.963 etax=1.53 rt={}
+kodim04                    photo     sg=10.099 yco=10.233 lin=10.384 linT64=11.045 line8=13.680 line16=13.689 pal64=14.292 pal256=13.128 randlin=12.608 randline=14.595 etax=1.41 rt={}
+kodim05                    photo     sg=11.966 yco=11.916 lin=12.392 linT64=12.849 line8=16.985 line16=16.904 pal64=16.108 pal256=14.705 randlin=14.485 randline=18.468 etax=1.47 rt={}
+kodim06                    photo     sg=10.436 yco=10.574 lin=11.203 linT64=11.179 line8=15.870 line16=15.329 pal64=14.255 pal256=13.033 randlin=15.324 randline=15.976 etax=1.47 rt={}
+kodim07                    photo     sg=9.310 yco=9.325 lin=9.416 linT64=9.955 line8=12.926 line16=13.165 pal64=13.219 pal256=12.235 randlin=13.490 randline=13.799 etax=1.46 rt={}
+kodim08                    photo     sg=11.523 yco=11.518 lin=11.925 linT64=12.301 line8=17.367 line16=17.553 pal64=16.031 pal256=14.425 randlin=17.498 randline=17.565 etax=1.48 rt={'ycocg-r': True, 'subgreen': True, 'lin-img': True, 'line-clust8': True, 'palette64': True}
+kodim09                    photo     sg=9.542 yco=9.437 lin=9.734 linT64=10.304 line8=12.408 line16=13.083 pal64=12.821 pal256=11.916 randlin=13.940 randline=14.997 etax=1.45 rt={}
+kodim10                    photo     sg=9.630 yco=9.586 lin=10.001 linT64=10.391 line8=13.284 line16=14.088 pal64=13.715 pal256=12.200 randlin=12.420 randline=14.184 etax=1.48 rt={}
+kodim11                    photo     sg=10.030 yco=10.047 lin=10.373 linT64=10.898 line8=14.438 line16=14.931 pal64=14.410 pal256=12.969 randlin=16.148 randline=15.072 etax=1.33 rt={}
+kodim12                    photo     sg=9.131 yco=9.106 lin=9.410 linT64=9.735 line8=13.634 line16=12.702 pal64=13.061 pal256=11.911 randlin=12.957 randline=14.361 etax=1.44 rt={}
+kodim13                    photo     sg=12.615 yco=12.604 lin=12.544 linT64=13.441 line8=18.728 line16=18.953 pal64=16.558 pal256=15.057 randlin=18.315 randline=19.698 etax=1.48 rt={}
+kodim14                    photo     sg=11.130 yco=11.246 lin=12.233 linT64=12.414 line8=15.939 line16=15.910 pal64=15.346 pal256=14.451 randlin=13.354 randline=17.753 etax=1.43 rt={}
+kodim15                    photo     sg=9.994 yco=10.086 lin=10.382 linT64=10.818 line8=13.728 line16=13.596 pal64=13.856 pal256=12.902 randlin=13.530 randline=14.786 etax=1.40 rt={}
+kodim16                    photo     sg=9.369 yco=9.369 lin=9.556 linT64=10.080 line8=12.197 line16=13.317 pal64=12.749 pal256=11.579 randlin=10.030 randline=14.598 etax=1.54 rt={}
+kodim17                    photo     sg=9.720 yco=9.714 lin=9.908 linT64=10.465 line8=12.304 line16=14.074 pal64=13.392 pal256=12.349 randlin=15.441 randline=14.092 etax=1.48 rt={}
+kodim18                    photo     sg=11.893 yco=11.810 lin=12.247 linT64=12.815 line8=17.162 line16=17.369 pal64=16.276 pal256=15.338 randlin=17.661 randline=17.723 etax=1.49 rt={}
+kodim19                    photo     sg=10.406 yco=10.350 lin=10.568 linT64=11.295 line8=14.043 line16=14.990 pal64=13.992 pal256=13.049 randlin=12.205 randline=15.077 etax=1.46 rt={}
+kodim20                    photo     sg=9.224 yco=10.228 lin=9.329 linT64=9.618 line8=10.918 line16=12.237 pal64=11.883 pal256=10.863 randlin=10.961 randline=13.643 etax=1.26 rt={}
+kodim21                    photo     sg=10.623 yco=10.694 lin=11.440 linT64=11.525 line8=14.134 line16=15.679 pal64=14.974 pal256=13.441 randlin=13.186 randline=15.994 etax=1.47 rt={}
+kodim22                    photo     sg=11.130 yco=11.079 lin=11.120 linT64=11.901 line8=14.554 line16=15.286 pal64=15.316 pal256=14.540 randlin=13.755 randline=16.150 etax=1.47 rt={}
+kodim23                    photo     sg=9.407 yco=9.366 lin=9.964 linT64=10.497 line8=11.505 line16=11.895 pal64=13.517 pal256=13.266 randlin=12.832 randline=12.304 etax=1.53 rt={'ycocg-r': True, 'subgreen': True, 'lin-img': True, 'line-clust8': True, 'palette64': True}
+kodim24                    photo     sg=11.035 yco=11.201 lin=11.206 linT64=11.762 line8=15.946 line16=16.389 pal64=14.852 pal256=13.707 randlin=14.107 randline=16.531 etax=1.46 rt={}
+cathedral-deco-mandala     cathedral sg=11.106 yco=10.895 lin=7.935 linT64=7.658 line8=8.067 line16=8.111 pal64=8.348 pal256=5.480 randlin=13.390 randline=12.513 etax=1.23 rt={}
+cathedral-nave-coffer      cathedral sg=10.450 yco=10.220 lin=6.904 linT64=6.574 line8=7.232 line16=7.356 pal64=8.004 pal256=5.276 randlin=11.060 randline=11.462 etax=1.35 rt={}
+cathedral-nave-crypt       cathedral sg=8.782 yco=8.574 lin=6.199 linT64=5.882 line8=6.721 line16=7.096 pal64=7.425 pal256=4.988 randlin=9.414 randline=9.798 etax=1.52 rt={}
+cathedral-nave-curved      cathedral sg=8.789 yco=8.694 lin=6.707 linT64=6.749 line8=7.009 line16=6.595 pal64=7.421 pal256=4.915 randlin=9.142 randline=8.493 etax=1.62 rt={}
+cathedral-nave-helix       cathedral sg=9.032 yco=8.876 lin=6.819 linT64=6.140 line8=6.868 line16=7.265 pal64=7.636 pal256=4.964 randlin=10.121 randline=9.409 etax=1.27 rt={'ycocg-r': True, 'subgreen': True, 'lin-img': True, 'line-clust8': True, 'palette64': True}
+cathedral-nave-mirror      cathedral sg=8.858 yco=8.638 lin=6.283 linT64=5.624 line8=6.143 line16=6.604 pal64=7.536 pal256=4.448 randlin=10.529 randline=9.517 etax=1.51 rt={'ycocg-r': True, 'subgreen': True, 'lin-img': True, 'line-clust8': True, 'palette64': True}
+photo-ish                  photo     sg=5.178 yco=5.178 lin=5.178 linT64=5.201 line8=6.450 line16=7.259 pal64=11.200 pal256=6.476 randlin=14.760 randline=15.330 etax=0.00 rt={}
+footage-1-crop512          photo     sg=9.498 yco=9.663 lin=9.592 linT64=9.780 line8=13.555 line16=16.814 pal64=15.156 pal256=13.412 randlin=13.969 randline=17.628 etax=1.49 rt={}

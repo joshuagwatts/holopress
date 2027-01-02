@@ -1,0 +1,48 @@
+real-frames/alpha-1.png roundtrip True {'a0': 0.8288, 'a255': 0.1505, 'amid': 0.0207, 'hidden_nonzero': 0.0, 'hidden_mean': 0.0, 'uniqA': 255, 'pixels': 2073600}
+real-frames/alpha-2.png roundtrip True {'a0': 0.8245, 'a255': 0.1465, 'amid': 0.029, 'hidden_nonzero': 0.0, 'hidden_mean': 0.0, 'uniqA': 255, 'pixels': 2073600}
+corpus/alpha-x1.png roundtrip True {'a0': 0.8245, 'a255': 0.1465, 'amid': 0.029, 'hidden_nonzero': 0.0008, 'hidden_mean': 0.0004, 'uniqA': 255, 'pixels': 2073600}
+corpus/alpha-x2.png roundtrip True {'a0': 0.8033, 'a255': 0.1267, 'amid': 0.07, 'hidden_nonzero': 0.001, 'hidden_mean': 0.0005, 'uniqA': 255, 'pixels': 2073600}
+corpus-drive/flat-logo-alpha-1.png roundtrip True {'a0': 0.9607, 'a255': 0.0383, 'amid': 0.001, 'hidden_nonzero': 0.0014, 'hidden_mean': 0.3544, 'uniqA': 256, 'pixels': 24171498}
+real-frames/alpha-3.png roundtrip True {'a0': 0.8033, 'a255': 0.1267, 'amid': 0.07, 'hidden_nonzero': 0.0, 'hidden_mean': 0.0, 'uniqA': 255, 'pixels': 2073600}
+real-frames/alpha-4.png roundtrip True {'a0': 0.825, 'a255': 0.1477, 'amid': 0.0273, 'hidden_nonzero': 0.0, 'hidden_mean': 0.0, 'uniqA': 255, 'pixels': 2073600}
+corpus/alpha-x3.png roundtrip True {'a0': 0.7926, 'a255': 0.1156, 'amid': 0.0919, 'hidden_nonzero': 0.0009, 'hidden_mean': 0.0005, 'uniqA': 255, 'pixels': 2073600}
+corpus/alpha-x4.png roundtrip True {'a0': 0.811, 'a255': 0.1341, 'amid': 0.0549, 'hidden_nonzero': 0.001, 'hidden_mean': 0.0005, 'uniqA': 255, 'pixels': 2073600}
+corpus-drive/flat-logo-alpha-2.png roundtrip True {'a0': 0.5466, 'a255': 0.4404, 'amid': 0.013, 'hidden_nonzero': 1.0, 'hidden_mean': 255.0, 'uniqA': 17, 'pixels': 1136356}
+corpus-drive/flat-logo-alpha-4.png roundtrip True {'a0': 0.8315, 'a255': 0.0747, 'amid': 0.0938, 'hidden_nonzero': 0.0, 'hidden_mean': 0.0, 'uniqA': 256, 'pixels': 5595136}
+train real-frames/alpha-1.png
+train real-frames/alpha-2.png
+train corpus/alpha-x1.png
+train corpus/alpha-x2.png
+train corpus-drive/flat-logo-alpha-1.png
+test real-frames/alpha-3.png
+test real-frames/alpha-4.png
+test corpus/alpha-x3.png
+test corpus/alpha-x4.png
+test corpus-drive/flat-logo-alpha-2.png
+test corpus-drive/flat-logo-alpha-4.png
+
+Held-out pixels 15025892 (train 32465898)
+indep                  total=      23643619 bpsp=1.5735 vs_indep=+0.00% table=229356
+indep_noactx           total=      23167326 bpsp=1.5418 vs_indep=-2.01% table=76480
+subgreen               total=      18354901 bpsp=1.2216 vs_indep=-22.37% table=110160
+qf_naive               total=      58832202 bpsp=3.9154 vs_indep=+148.83% table=429746
+qf_ctxpred             total=      40286685 bpsp=2.6812 vs_indep=+70.39% table=452605
+qf_naive_shuffled      total=     111282038 bpsp=7.4060 vs_indep=+370.66% table=325228
+qf_ctxpred_shuffled    total=      73915867 bpsp=4.9192 vs_indep=+212.63% table=332282
+
+Per-frame data bits (excl tables):
+real-frames/alpha-3.png {'indep': 4064207, 'indep_noactx': 4580566, 'subgreen': 3154278, 'qf_naive': 4895562, 'qf_ctxpred': 5044773, 'qf_naive_shuffled': 15832250, 'qf_ctxpred_shuffled': 11584964}
+real-frames/alpha-4.png {'indep': 3324256, 'indep_noactx': 3788698, 'subgreen': 2553370, 'qf_naive': 3792169, 'qf_ctxpred': 3929860, 'qf_naive_shuffled': 13944013, 'qf_ctxpred_shuffled': 9816200}
+corpus/alpha-x3.png {'indep': 4287244, 'indep_noactx': 4778147, 'subgreen': 3560537, 'qf_naive': 5324029, 'qf_ctxpred': 5479307, 'qf_naive_shuffled': 16763056, 'qf_ctxpred_shuffled': 12370274}
+corpus/alpha-x4.png {'indep': 3890487, 'indep_noactx': 4338604, 'subgreen': 3188767, 'qf_naive': 4659500, 'qf_ctxpred': 4811918, 'qf_naive_shuffled': 15147515, 'qf_ctxpred_shuffled': 11059924}
+corpus-drive/flat-logo-alpha-2.png {'indep': 688680, 'indep_noactx': 397309, 'subgreen': 552979, 'qf_naive': 21370112, 'qf_ctxpred': 2203637, 'qf_naive_shuffled': 20024272, 'qf_ctxpred_shuffled': 10178840}
+corpus-drive/flat-logo-alpha-4.png {'indep': 7159386, 'indep_noactx': 5207520, 'subgreen': 5234806, 'qf_naive': 18361081, 'qf_ctxpred': 18364582, 'qf_naive_shuffled': 29245700, 'qf_ctxpred_shuffled': 18573380}
+
+Colour bits/px by alpha class a0/amid/a255; class_px [11975435, 1045568, 2004889]
+indep                  0.0952 7.0945 3.8870 amid_bits 7417832
+indep_noactx           0.1254 5.9861 4.1228 amid_bits 6258868
+subgreen               0.0389 4.4971 2.9994 amid_bits 4701986
+qf_naive               1.7395 21.1397 4.1919 amid_bits 22103024
+qf_ctxpred             0.2665 20.2521 4.1919 amid_bits 21174947
+qf_naive_shuffled      1.3251 29.9235 28.2994 amid_bits 31287029
+qf_ctxpred_shuffled    0.7516 20.4764 18.0107 amid_bits 21409468

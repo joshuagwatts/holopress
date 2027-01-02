@@ -1,0 +1,12 @@
+{
+ "image": "photo-phone-3",
+ "model": "GRAD causal-greedy K=125",
+ "coder": "rANS TOT=2^15",
+ "n_symbols": 585990,
+ "coded_bytes": 205248,
+ "ideal_bytes": 204303.67065783544,
+ "sha256_orig": "cef9daaf159e0a9386faf08afb123d0c277aebf60496c69adc14f154f9aaa817",
+ "sha256_rec": "cef9daaf159e0a9386faf08afb123d0c277aebf60496c69adc14f154f9aaa817",
+ "exact": true,
+ "note": "border rows/cols copied raw, excluded from coded and ideal counts"
+}
