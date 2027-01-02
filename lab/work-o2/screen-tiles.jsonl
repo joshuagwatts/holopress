@@ -1,0 +1,8 @@
+{"item": "screenshot-1", "cfg13": 3, "tag": "mode3", "size": 242128, "map_bytes": 918, "predgain_b": 37575.5, "hdr3": 37, "enc_cpu": 8.69, "ref_size": 240403, "dec_cpu": 8.693, "pass": true}
+{"item": "screenshot-1", "cfg13": 4, "tag": "mode4", "size": 244878, "map_bytes": 3672, "predgain_b": 37579.6, "hdr3": 37, "enc_cpu": 9.38, "ref_size": 240403, "dec_cpu": 8.429, "pass": true}
+{"item": "screenshot-1", "cfg13": 5, "tag": "mode5", "size": 241349, "map_bytes": 61, "predgain_b": 35861.5, "hdr3": 37, "enc_cpu": 8.81, "ref_size": 240403, "dec_cpu": 8.425, "pass": true}
+{"item": "screenshot-1", "cfg13": 6, "tag": "mode6", "size": 241543, "map_bytes": 243, "predgain_b": 35881.1, "hdr3": 37, "enc_cpu": 8.68, "ref_size": 240403, "dec_cpu": 8.893, "pass": true}
+{"item": "cathedral-nave-helix", "cfg13": 3, "tag": "mode3", "size": 55034, "map_bytes": 51, "predgain_b": 14626.4, "hdr3": 37, "enc_cpu": 1.42, "ref_size": 54978, "dec_cpu": 1.551, "pass": true}
+{"item": "cathedral-nave-helix", "cfg13": 4, "tag": "mode4", "size": 55195, "map_bytes": 203, "predgain_b": 14817.4, "hdr3": 37, "enc_cpu": 1.5, "ref_size": 54978, "dec_cpu": 1.529, "pass": true}
+{"item": "cathedral-nave-helix", "cfg13": 5, "tag": "mode5", "size": 55062, "map_bytes": 5, "predgain_b": 8982.7, "hdr3": 37, "enc_cpu": 1.59, "ref_size": 54978, "dec_cpu": 1.35, "pass": true}
+{"item": "cathedral-nave-helix", "cfg13": 6, "tag": "mode6", "size": 55056, "map_bytes": 18, "predgain_b": 9202.5, "hdr3": 37, "enc_cpu": 1.43, "ref_size": 54978, "dec_cpu": 1.423, "pass": true}

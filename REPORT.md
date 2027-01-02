@@ -1667,3 +1667,43 @@ continuation, archive enc scout, Joshua eye/test.
 Pushed github joshuagwatts/holopress lab/ for Grok
 (no corpus images/checkpoints/Kodak rows).
 Install/site Joshua go.
+
+### Held-out corpus (2027-01-01/02, work-heldout/)
+Freeze pushed BEFORE download (b2eef25, manifest sha256 0366d4dd…):
+600 images 256x256 RGBA8, Tier A OI-test photo 240 CC BY author-split,
+Tier B graphics 240, Tier C gradient/texture 120 procedural seeds frozen.
+300 dev un-benched / 300 test benched hash-exact: merge15-fast
+15,575,194 (299/300) vs cjxl-e9 14,972,342, e10 14,997,718,
+WebP-m6 16,400,884, fm4 14,957,100; fast geomean/best 1.0554.
+Archive first-10/class (70): merge15 2,965,626 = merge14 −2B, 65/70
+(5 timeouts 600s counted), geomean/best 0.9378. Per-class arch/best:
+flat 0.583, screenshot 0.607, palette 0.704, texture 1.010,
+photo 1.029, alpha 1.038, gradient 2.489 WORST (smooth sine regime,
+fm4/cjxl crush us — prior linear-ramp gradient misled). Fast hash
+fail gradient-test-024 unreproduced under contention. Held-out verdict:
+graphics dominate, photo/alpha/gradient behind; 5–10% all fronts NOT
+achieved. Images local only; manifest/results pushed lab.
+
+## Gated trials O2/synthfeat/N4N10 round 2027-01-02z (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts. Base merge15 archive
+4,344,545 (merge14 4,345,848), archive 32 hash-exact hostile,
+never-worse each.
+(1) O2 per-tile64 predictor (work-o2, HP_O2=1 hdr37): KILL.
+4,344,462 (-83, -0.002%, 1W/31T/0L), enc +11.0%; oracle gain
+does not transfer, incumbent med+OLS+bias+mixer already captures
+it, switching disrupts adaptation. O10 rider not cheap in correct
+hosts, not faked. Compat 303/303 ASan 48/48.
+(2) Synth med3+prevres feature (work-synthfeat, HP_SYNTHFEAT=1):
+KEEP candidate. 4,343,741 (-804 vs merge15, 6W/26T/0L),
+cathedral six 343,681->342,877 (-0.234%), blend-final-pred
+mode9; prevres scaling carries, most discovery 18% already banked.
+Enc +14.7% cathedral (~+2% archive-equiv). Compat 48/48 ASan clean.
+(3) N4/N10 contexts (work-n4n10, HP_N4N10): N4 4,343,989 (-556),
+N10 4,343,927 (-618), combined 4,343,396 (-1,149, -0.026%,
+9W/23T/0L), enc +10.9%; realized ~2% of MI projection, most
+already banked. Flat-art-1 -745 combined. Compat 196/196 ASan clean.
+Note synthfeat/N4N10/O2 each use hdr37 independently -- merging
+needs renumber + combined re-bench, gains may overlap (helix/
+cathedral shared wins). 5-10% all fronts NOT achieved.
+Pushed github joshuagwatts/holopress lab/ for Grok
+(no corpus images/checkpoints/Kodak rows). Install/site Joshua go.
