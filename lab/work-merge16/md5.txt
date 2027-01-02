@@ -1,0 +1,9 @@
+8817b04d9d9dbc9bb5bb27539c8616e8  holopress6.c
+958450eb2a5827533200f22363306160  bitmix.inc.c
+6d337f793ac30fdd9b2d6b6b4fb74696  escmix.inc.c
+85218aa22b142fa7cbd4cba0e68b7939  mixg.inc.c
+5658e0cf95b362f59c6da67294cdae56  photo.inc.c
+f13aaa342b909fac47872ba30e417c9f  gradfix.inc.c
+41e3ed67db33a36dedb7ae0e2bfb2733  harness.c
+47a9b96c28699e6557488eaa1e41d26d  hp6merge16
+67f066f0d0b1334fd6474f52d4296a93  bmh

@@ -1,0 +1,54 @@
+tasks 34 items 34
+/home/hatch/workspace/holopress/work-merge16/bench.py:83: DeprecationWarning: This process (pid=8819) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+gradient merge16-fast 511 True hdr 0 cpu 0.351
+flat-shapes merge16-fast 325 True hdr 13 cpu 1.598
+cathedral-deco-mandala merge16-fast 66971 True hdr 33 cpu 9.629
+photo-ish merge16-fast 117033 True hdr 22 cpu 20.862
+cathedral-nave-coffer merge16-fast 60686 True hdr 33 cpu 5.629
+cathedral-nave-crypt merge16-fast 60516 True hdr 19 cpu 6.102
+cathedral-nave-curved merge16-fast 60015 True hdr 19 cpu 6.397
+cathedral-nave-mirror merge16-fast 54239 True hdr 33 cpu 5.78
+cathedral-nave-helix merge16-fast 57639 True hdr 33 cpu 8.831
+alpha-gradient merge16-fast 509 True hdr 0 cpu 0.391
+alpha-logo merge16-fast 538361 True hdr 18 cpu 8.089
+alpha-photo merge16-fast 155675 True hdr 18 cpu 10.96
+alpha-cathedral merge16-fast 71545 True hdr 19 cpu 2.654
+alpha-1 merge16-fast 228675 True hdr 20 cpu 14.331
+alpha-2 merge16-fast 211954 True hdr 20 cpu 12.934
+alpha-3 merge16-fast 292222 True hdr 20 cpu 13.805
+footage-3-crop512 merge16-fast 143967 True hdr 22 cpu 37.564
+alpha-4 merge16-fast 238006 True hdr 20 cpu 13.663
+footage-1-crop512 merge16-fast 262343 True hdr 22 cpu 50.305
+noise merge16-fast 589834 True hdr 0 cpu 55.372
+flat-logo-3 merge16-fast 21525 True hdr 40 cpu 18.309
+screenshot-1 merge16-fast 250478 True hdr 33 cpu 41.485
+flat-art-1 merge16-fast 340204 True hdr 33 cpu 55.645
+photo-phone-1 merge16-fast 1496898 True hdr 16 cpu 42.888
+flat-art-13 merge16-fast 34340 True hdr 33 cpu 22.541
+flat-logo-11 merge16-fast 8021 True hdr 33 cpu 8.501
+flat-logo-5 merge16-fast 2990 True hdr 33 cpu 7.054
+flat-logo-10 merge16-fast 69254 True hdr 33 cpu 52.403
+flat-logo-7 merge16-fast 7882 True hdr 40 cpu 7.338
+flat-logo-8 merge16-fast 2686 True hdr 33 cpu 3.402
+flat-logo-alpha-2 merge16-fast 9967 True hdr 33 cpu 12.213
+flat-logo-alpha-1 merge16-fast 38135 True hdr 13 cpu 38.254
+flat-logo-alpha-4 merge16-fast 391579 True hdr 40 cpu 97.849
+flat-ui-12 merge16-fast 80014 True hdr 33 cpu 128.854
+done
+tasks 9 items 9
+/home/hatch/workspace/holopress/work-merge16/bench.py:83: DeprecationWarning: This process (pid=13220) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+gradient merge16-archive 511 True hdr 0 cpu 1.804
+flat-shapes merge16-archive 189 True hdr 36 cpu 27.418
+alpha-cathedral merge16-archive 71226 True hdr 19 cpu 38.885
+photo-ish merge16-archive 116642 True hdr 22 cpu 47.242
+alpha-1 merge16-archive 228675 True hdr 20 cpu 72.012
+tasks 4 items 9
+/home/hatch/workspace/holopress/work-merge16/bench.py:83: DeprecationWarning: This process (pid=1726) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+cathedral-nave-mirror merge16-archive 51642 True hdr 36 cpu 60.132
+cathedral-nave-helix merge16-archive 54978 True hdr 36 cpu 65.961
+flat-art-13 merge16-archive 32284 True hdr 36 cpu 85.192
+flat-art-1 merge16-archive 310625 True hdr 36 cpu 217.123
+done

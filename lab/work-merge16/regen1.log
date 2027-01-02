@@ -1,0 +1,50 @@
+patched escmix.inc.c
+patched holopress6.c
+patched holopress6.c
+patched bitmix.inc.c
+patched mixg.inc.c
+patched holopress6.c
+patched reserve frac
+patched photo.inc.c
+patched mixg.inc.c
+patched bitmix.inc.c
+patched holopress6.c
+patched bitmix.inc.c
+patched bitmix.inc.c
+patched holopress6.c
+done
+patched
+patched holopress6.c 4
+done
+patched merge16 deltas
+holopress6.c: In function 'rans_encode':
+holopress6.c:981:18: warning: argument 1 value '18446744073709551612' exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
+  981 |     uint8_t *out=malloc(total); size_t op=0;
+      |                  ^~~~~~~~~~~~~
+In file included from holopress6.c:100:
+/usr/include/stdlib.h:672:14: note: in a call to allocation function 'malloc' declared here
+  672 | extern void *malloc (size_t __size) __THROW __attribute_malloc__
+      |              ^~~~~~
+In file included from harness.c:32:
+bitmix.inc.c: In function 'bm_walk':
+bitmix.inc.c:1147:12: warning: implicit declaration of function 'hp_proj_abort' [-Wimplicit-function-declaration]
+ 1147 |            hp_proj_abort(s->enc->out_len,(size_t)y*w,(size_t)w*h,
+      |            ^~~~~~~~~~~~~
+bitmix.inc.c: In function 'bitmix_encode3':
+bitmix.inc.c:2188:8: warning: implicit declaration of function 'hp_timeoutfix' [-Wimplicit-function-declaration]
+ 2188 |     if(hp_timeoutfix()&&use3&&merge12&&(size_t)w*h>=16384&&h>=64&&
+      |        ^~~~~~~~~~~~~
+bitmix.inc.c:2228:22: warning: implicit declaration of function 'hp_budget_exceeded' [-Wimplicit-function-declaration]
+ 2228 |             if(t>=5&&hp_budget_exceeded("bitmix-scout",0)){
+      |                      ^~~~~~~~~~~~~~~~~~
+/usr/bin/ld: /tmp/ccOQheIO.o: in function `bm_walk':
+harness.c:(.text+0x856b): undefined reference to `hp_proj_abort'
+/usr/bin/ld: /tmp/ccOQheIO.o: in function `bitmix_encode3.constprop.0':
+harness.c:(.text+0x15a81): undefined reference to `hp_timeoutfix'
+/usr/bin/ld: harness.c:(.text+0x15b41): undefined reference to `hp_budget_exceeded'
+/usr/bin/ld: harness.c:(.text+0x15de3): undefined reference to `hp_budget_exceeded'
+/usr/bin/ld: harness.c:(.text+0x15ffe): undefined reference to `hp_budget_exceeded'
+/usr/bin/ld: harness.c:(.text+0x16141): undefined reference to `hp_budget_exceeded'
+/usr/bin/ld: harness.c:(.text+0x16291): undefined reference to `hp_budget_exceeded'
+/usr/bin/ld: /tmp/ccOQheIO.o:harness.c:(.text+0x167b5): more undefined references to `hp_budget_exceeded' follow
+collect2: error: ld returned 1 exit status

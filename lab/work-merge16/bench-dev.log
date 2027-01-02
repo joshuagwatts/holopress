@@ -1,0 +1,49 @@
+tasks 45 items 13
+/home/hatch/workspace/holopress/work-merge16/bench.py:83: DeprecationWarning: This process (pid=6603) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+photo-dev-024 merge16tf-fast 30784 True hdr 33 cpu 2.038
+photo-dev-000 merge16tf-fast 54495 True hdr 28 cpu 9.1
+photo-dev-048 merge16tf-fast 43633 True hdr 28 cpu 5.163
+photo-dev-024 merge16tf-archive 27579 True hdr 35 cpu 18.252
+photo-dev-000 merge16tf-archive 53122 True hdr 36 cpu 23.936
+alpha-dev-000 merge16tf-fast 31601 True hdr 40 cpu 4.915
+photo-dev-048 merge16tf-archive 42433 True hdr 36 cpu 23.532
+alpha-dev-000 merge16tf-archive 30960 True hdr 32 cpu 22.275
+alpha-dev-002 merge16tf-fast 33406 True hdr 40 cpu 5.788
+alpha-dev-002 merge16tf-archive 32783 True hdr 32 cpu 22.716
+photo-dev-048 merge16-archive 42433 True hdr 36 cpu 39.208
+alpha-dev-000 merge16-archive 30960 True hdr 32 cpu 27.967
+alpha-dev-002 merge16-fast 33406 True hdr 40 cpu 6.029
+alpha-dev-004 merge16tf-fast 25312 True hdr 40 cpu 4.238
+alpha-dev-004 merge16-fast 25312 True hdr 40 cpu 4.946
+gradient-dev-000 merge16tf-archive 12924 True hdr 39 cpu 11.325
+gradient-dev-000 merge16tf-fast 12924 True hdr 39 cpu 1.58
+alpha-dev-004 merge16tf-archive 24863 True hdr 32 cpu 18.903
+alpha-dev-002 merge16-archive 32783 True hdr 32 cpu 32.525
+alpha-dev-004 merge16-archive 24863 True hdr 32 cpu 26.601
+gradient-dev-000 merge16-archive 12924 True hdr 39 cpu 10.231
+gradient-dev-001 merge16tf-fast 78997 True hdr 39 cpu 11.096
+gradient-dev-002 merge16tf-archive 12123 True hdr 39 cpu 13.037
+gradient-dev-001 merge16tf-archive 78997 True hdr 39 cpu 31.455
+gradient-dev-002 merge16tf-fast 12123 True hdr 39 cpu 1.549
+gradient-dev-001 merge16-fast 78997 True hdr 39 cpu 17.953
+gradient-dev-002 merge16-fast 12123 True hdr 39 cpu 1.608
+flat-art-dev-000 merge16tf-fast 227 True hdr 25 cpu 0.651
+gradient-dev-001 merge16-archive 78997 True hdr 39 cpu 24.136
+flat-art-dev-000 merge16-fast 227 True hdr 25 cpu 0.695
+flat-art-dev-000 merge16tf-archive 154 True hdr 32 cpu 6.383
+screenshot-ui-dev-000 merge16tf-fast 207 True hdr 25 cpu 0.681
+gradient-dev-002 merge16-archive 12123 True hdr 39 cpu 9.792
+screenshot-ui-dev-000 merge16-fast 207 True hdr 25 cpu 0.726
+screenshot-ui-dev-000 merge16tf-archive 180 True hdr 31 cpu 5.323
+flat-art-dev-000 merge16-archive 152 True hdr 36 cpu 11.495
+texture-noise-dev-000 merge16tf-fast 164369 True hdr 17 cpu 8.215
+texture-noise-dev-000 merge16tf-archive 163984 True hdr 17 cpu 9.839
+screenshot-ui-dev-000 merge16-archive 180 True hdr 31 cpu 9.217
+palette-text-dev-000 merge16tf-fast 571 True hdr 25 cpu 0.804
+palette-text-dev-000 merge16tf-archive 464 True hdr 32 cpu 4.215
+palette-text-dev-000 merge16-fast 571 True hdr 25 cpu 0.763
+palette-text-dev-000 merge16-archive 460 True hdr 36 cpu 9.256
+texture-noise-dev-000 merge16-fast 164369 True hdr 17 cpu 17.84
+texture-noise-dev-000 merge16-archive 163498 True hdr 17 cpu 30.725
+done

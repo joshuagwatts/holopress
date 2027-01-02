@@ -1,0 +1,79 @@
+PASS white128x128-fast-merge16 size=28 hdr=25
+PASS white-fast-merge16-hdr25-ref-decode 
+PASS white128x128-fast-merge16tf size=28 hdr=25
+PASS white-fast-merge16tf-hdr25-ref-decode 
+PASS white128x128-fast-plain16 size=31 hdr=9
+PASS white-fast-plain16-hdr9-ref-decode 
+PASS random128x128-fast-merge16 size=65545 hdr=0
+PASS random-fast-merge16-hdr0-ref-decode 
+PASS random128x128-fast-merge16tf size=65545 hdr=0
+PASS random-fast-merge16tf-hdr0-ref-decode 
+PASS random128x128-fast-plain16 size=65545 hdr=0
+PASS random-fast-plain16-hdr0-ref-decode 
+PASS smooth128x128-fast-merge16 size=3104 hdr=39
+PASS smooth-fast-merge16-hdr39-ref-reject rc=1
+PASS smooth128x128-fast-merge16tf size=3104 hdr=39
+PASS smooth-fast-merge16tf-hdr39-ref-reject rc=1
+PASS smooth128x128-fast-plain16 size=9892 hdr=9
+PASS smooth-fast-plain16-hdr9-ref-decode 
+PASS smooth128x128-archive-merge16 size=3104 hdr=39
+PASS smooth-archive-merge16-hdr39-ref-reject rc=1
+PASS alpha128x128-fast-merge16 size=18418 hdr=40
+PASS alpha-fast-merge16-hdr40-ref-reject rc=1
+PASS alpha128x128-fast-merge16tf size=18418 hdr=40
+PASS alpha-fast-merge16tf-hdr40-ref-reject rc=1
+PASS alpha128x128-fast-plain16 size=20435 hdr=3
+PASS alpha-fast-plain16-hdr3-ref-decode 
+PASS alpha128x128-archive-merge16 size=18033 hdr=32
+PASS alpha-archive-merge16-hdr32-ref-decode 
+PASS photo128x128-fast-merge16 size=34677 hdr=28
+PASS photo-fast-merge16-hdr28-ref-decode 
+PASS photo128x128-fast-merge16tf size=36012 hdr=0
+PASS photo-fast-merge16tf-hdr0-ref-decode 
+PASS photo128x128-fast-plain16 size=34614 hdr=3
+PASS photo-fast-plain16-hdr3-ref-decode 
+PASS photo128x128-archive-merge16 size=32977 hdr=32
+PASS photo-archive-merge16-hdr32-ref-decode 
+PASS smooth1x1-fast-merge16 size=13 hdr=0
+PASS smooth-fast-merge16-hdr0-ref-decode 
+PASS smooth1x1-fast-merge16tf size=13 hdr=0
+PASS smooth-fast-merge16tf-hdr0-ref-decode 
+PASS smooth1x1-fast-plain16 size=13 hdr=0
+PASS smooth-fast-plain16-hdr0-ref-decode 
+PASS smooth1x1-archive-merge16 size=13 hdr=0
+PASS smooth-archive-merge16-hdr0-ref-decode 
+PASS alpha3x2-fast-merge16 size=33 hdr=0
+PASS alpha-fast-merge16-hdr0-ref-decode 
+PASS alpha3x2-fast-merge16tf size=33 hdr=0
+PASS alpha-fast-merge16tf-hdr0-ref-decode 
+PASS alpha3x2-fast-plain16 size=33 hdr=0
+PASS alpha-fast-plain16-hdr0-ref-decode 
+PASS alpha3x2-archive-merge16 size=23 hdr=0
+PASS alpha-archive-merge16-hdr0-ref-decode 
+PASS random17x5-fast-merge16 size=349 hdr=0
+PASS random-fast-merge16-hdr0-ref-decode 
+PASS random17x5-fast-merge16tf size=349 hdr=0
+PASS random-fast-merge16tf-hdr0-ref-decode 
+PASS random17x5-fast-plain16 size=349 hdr=0
+PASS random-fast-plain16-hdr0-ref-decode 
+PASS gradient-dev-000-fast-merge16 size=12924 hdr=39
+PASS gradient-dev-000-fast-lanes-off size=33999 hdr=9
+PASS gradient-dev-000-fast-trunc10 rc=1
+PASS gradient-dev-000-fast-trunc6462 rc=1
+PASS gradient-dev-000-fast-trunc12923 rc=0
+PASS gradient-dev-000-archive-merge16 size=12924 hdr=39
+PASS gradient-dev-000-archive-lanes-off size=33999 hdr=9
+PASS gradient-dev-000-archive-trunc10 rc=1
+PASS gradient-dev-000-archive-trunc6462 rc=1
+PASS gradient-dev-000-archive-trunc12923 rc=0
+PASS alpha-dev-000-fast-merge16 size=31601 hdr=40
+PASS alpha-dev-000-fast-lanes-off size=31729 hdr=33
+PASS alpha-dev-000-fast-trunc10 rc=1
+PASS alpha-dev-000-fast-trunc15800 rc=1
+PASS alpha-dev-000-fast-trunc31600 rc=0
+PASS photo-dev-000-fast-merge16 size=54444 hdr=28
+PASS photo-dev-000-fast-lanes-off size=54626 hdr=28
+PASS photo-dev-000-fast-trunc10 rc=1
+PASS photo-dev-000-fast-trunc27222 rc=1
+PASS photo-dev-000-fast-trunc54443 rc=0
+FAILURES []

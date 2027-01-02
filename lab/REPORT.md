@@ -1737,3 +1737,41 @@ work-merge16 hdr39/40 + portfolio, trial CPU trim.
 Pushed github joshuagwatts/holopress lab/ for Grok
 (no corpus images/checkpoints/Kodak rows).
 Install/site Joshua go.
+
+## Merge16 held-out fixes round 2027-01-02 (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts. Integrates the three
+held-out lanes on merge15 (work-merge16, HP_MERGE16=1 implies
+gradfix+photoalpha+merge15; HP_TIMEOUTFIX budget/scout opt-in):
+(1) Gradfix hdr39 smooth-gradient fitted-stencil trials.
+(2) Photoalpha appended trials, alpha-route renumbered
+hdr39->hdr40. (3) Timeoutfix esc registry fix ALWAYS ON (stale
+prob-base registry cleared per esc host trial/decode + overlap
+eviction; fixes undecodable hdr22 class, no format change) +
+HP_TIMEOUTFIX budget/scout/proj-abort. Timeoutfix dev bench
+finished: 18 dev x2 tiers 36/36 hash, archive 810,719 vs
+merge15 825,077 enc_cpu 183 vs 429, fast +2,508 enc 48 vs 63.
+Dev tuning only (13 items x4 variants, 52/52 hash): merge16
+archive/fast 0 losses vs merge15 (geo 0.908/0.834); budget
+allowance archive +8.0+n*8e-5 + bitmix 25% reserve for
+appended trials (first allowance lost photoalpha archive
+wins) retains all lane wins under merge16tf at +492/+357 B
+for -29/-32% enc_cpu. Compat 78/78 (hdr39/40 merge15-ref
+clean-reject, lanes-off = merge15 sizes, trunc no-crash;
+found+fixed photoalpha fitpred tiny-image crash, n>=16384
+gate). Curated merge16: fast34 5,964,999 vs merge15
+5,967,301 (-2,302, 3W/31T/0L, wins hdr40 route), archive
+subset9 stated 866,772 ties 9/9 (flat-art-1 310,625, helix
+54,978 preserved; full archive32 not rerun, contention).
+ONE test-split run merge16tf: archive first-10/class 70/70
+PASS (merge15 65/70 timeouts, all complete), 3,109,903,
+geo/best-rival 0.8509 (merge15 0.9378), gradient class
+2.489->1.193, photo 1.025, alpha 1.037, graphics dominate;
+fast gradient/photo/alpha 180/180 PASS (merge15 179/180,
+gradient-test-024 hdr39 13,535 exact), 10,173,846 vs
+cjxl-e9 10,131,727 / fm4 10,247,395, vs merge15-fast
+-651,240 geo 0.882. Enc_cpu archive mean 14.3/max 32.0,
+fast mean 6.8/max 12.4 -- timeouts/hash fail eliminated.
+5-10% all fronts NOT achieved (gradient/photo/alpha still
+behind best rival). Pushed github joshuagwatts/holopress
+lab/ (work-merge16 + timeoutfix RESULTS, no corpus images).
+Install/site Joshua go.

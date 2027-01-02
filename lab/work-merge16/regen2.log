@@ -1,0 +1,37 @@
+patched escmix.inc.c
+patched holopress6.c
+patched holopress6.c
+patched bitmix.inc.c
+patched mixg.inc.c
+patched holopress6.c
+patched reserve frac
+patched photo.inc.c
+patched mixg.inc.c
+patched bitmix.inc.c
+patched holopress6.c
+patched bitmix.inc.c
+patched bitmix.inc.c
+patched holopress6.c
+done
+patched
+patched holopress6.c 4
+done
+patched merge16 deltas
+holopress6.c: In function 'rans_encode':
+holopress6.c:981:18: warning: argument 1 value '18446744073709551612' exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
+  981 |     uint8_t *out=malloc(total); size_t op=0;
+      |                  ^~~~~~~~~~~~~
+In file included from holopress6.c:100:
+/usr/include/stdlib.h:672:14: note: in a call to allocation function 'malloc' declared here
+  672 | extern void *malloc (size_t __size) __THROW __attribute_malloc__
+      |              ^~~~~~
+regen-built
+889fa6a70769161d299754dd651b4d2d  holopress6.c
+958450eb2a5827533200f22363306160  bitmix.inc.c
+6d337f793ac30fdd9b2d6b6b4fb74696  escmix.inc.c
+85218aa22b142fa7cbd4cba0e68b7939  mixg.inc.c
+5658e0cf95b362f59c6da67294cdae56  photo.inc.c
+f13aaa342b909fac47872ba30e417c9f  gradfix.inc.c
+41e3ed67db33a36dedb7ae0e2bfb2733  harness.c
+9565b53e8c4cad752e1429007e90c729  hp6merge16
+67f066f0d0b1334fd6474f52d4296a93  bmh
