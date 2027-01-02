@@ -1,0 +1,32 @@
+0 cathedral-nave-helix flatclose 0.776
+0 cathedral-nave-helix merge14 0.609
+0 screenshot-1 flatclose 3.879
+0 screenshot-1 merge14 3.486
+0 flat-logo-5 flatclose 0.607
+0 flat-logo-5 merge14 0.575
+0 flat-art-13 flatclose 0.862
+0 flat-art-13 merge14 0.802
+0 flat-ui-12 flatclose 4.082
+0 flat-ui-12 merge14 3.759
+0 flat-art-1 flatclose 3.437
+0 flat-art-1 merge14 3.008
+1 cathedral-nave-helix flatclose 0.711
+1 cathedral-nave-helix merge14 0.584
+1 screenshot-1 flatclose 3.899
+1 screenshot-1 merge14 3.535
+1 flat-logo-5 flatclose 0.619
+1 flat-logo-5 merge14 0.592
+1 flat-art-13 flatclose 0.88
+1 flat-art-13 merge14 0.761
+1 flat-ui-12 flatclose 4.18
+1 flat-ui-12 merge14 3.76
+1 flat-art-1 flatclose 3.354
+1 flat-art-1 merge14 3.003
+item                       trial        px  flatclose    merge14
+cathedral-nave-helix       id       129600      0.744      0.596  ratio 0.802
+screenshot-1               lit     2462400      3.889      3.511  ratio 0.903
+flat-logo-5                id       718620      0.613      0.583  ratio 0.951
+flat-art-13                lit      763560      0.871      0.782  ratio 0.897
+flat-ui-12                 id      4000000      4.131      3.759  ratio 0.910
+flat-art-1                 lit     1458000      3.395      3.005  ratio 0.885
+TOTAL median-sum                   9532180     13.643     12.237  ratio 0.897

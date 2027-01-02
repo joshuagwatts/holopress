@@ -1544,3 +1544,42 @@ learned raw-calibration, Joshua eye grain/alpha.
 Pushed github joshuagwatts/holopress lab/ for Grok
 (no corpus images/checkpoints/Kodak rows).
 Install/site Joshua go.
+
+## Merge14 wiring + learned raw-calibration + tempgen round 2027-01-01x (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts.
+(1) Merge14 (work-merge14, HP_MERGE14=1 implies flatclose
+implies merge13, hdr36): flatclose + fastdec round-2 exact
+trim adapted. Archive 32: 4,345,848 file_sha identical 32/32
+vs flatclose, 11W/21T/0L vs merge13 (-0.149%), SHA-256
+hostile PASS 32/32; enc_cpu 2,406.2 (-11.3% vs flatclose,
+-0.7% vs merge13), dec_cpu 67.2 (-20.4%/-19.3%). Fast 34:
+5,967,301 file_sha identical 34/34 vs merge13, dec_cpu 39.1
+(-15.1%). Holes flat 310,625 (-0.09% fm4), screenshot
+240,403 (-0.95%), helix 54,978 (-0.28%); cathedral six
+344,380 (-10.51% fm4). Interleaved dec A/B hdr36 0.768x,
+hdr33 0.897x vs flatclose harness. Compat 123/123,
+ASan/UBSan clean, regen md5-stable, plain/merge13
+byte-identical.
+(2) Learned raw calibration (work-learn8, NOT merged):
+pre-committed, Kodak not evaluated. G1 FAIL val28 c256 int
+switched 2.8184 vs <=2.80, sets-off 2.9933 vs <=2.97 --
+miss halved vs learn7 (2.8436/3.0199, -0.025/-0.027), new
+best causal baseline. Raw-calibrated grids: quant tax
++0.0054 bpsp (was +0.50), solved; selected = A-final raw,
+phase-B QAT net harmful as configured. Set gain 0.1749
+exact 28/28. Remaining gap is float-host quality; next
+longer phase-A + post-hoc raw calibration, QAT dropped/
+low-lr, EMA dropped/redesigned.
+(3) Tempgen study (work-tempgen, candidate, no format
+change): temperature bit alone 0 wins/143 screens, hurts
+48/49 pairs; temp+APM-off+clamp (+OLS cathedral/ui) wins.
+HP_TEMPGEN=1 3 gated trials: archive 4,344,545 (-1,303,
+-0.030%, 7W/25T/0L vs flatclose), gated-8 hostile SHA
+8/8, rest gate-unchanged (full-32 not run, VM contention,
+stated); cathedral six 343,681. Enc +62.9 CPU-s gated-8.
+Compat 21/21. Candidate for merge15.
+5-10% all fronts NOT achieved. Next: merge15 tempgen,
+learned longer phase-A, Joshua eye grain/alpha + test.
+Pushed github joshuagwatts/holopress lab/ for Grok
+(no corpus images/checkpoints/Kodak rows).
+Install/site Joshua go.

@@ -1,0 +1,38 @@
+/home/hatch/workspace/holopress/work-merge14/bench.py:88: DeprecationWarning: This process (pid=6629) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+merge14-fast flat-shapes 325 hdr 13 PASS cpu 1.507 wall 7.102
+merge14-fast gradient 511 hdr 0 PASS cpu 0.356 wall 2.4
+merge14-fast photo-ish 117033 hdr 22 PASS cpu 7.766 wall 36.401
+merge14-fast cathedral-deco-mandala 66971 hdr 33 PASS cpu 5.796 wall 28.888
+merge14-fast cathedral-nave-coffer 60686 hdr 33 PASS cpu 5.559 wall 32.83
+merge14-fast cathedral-nave-crypt 60516 hdr 19 PASS cpu 5.209 wall 22.024
+merge14-fast cathedral-nave-curved 60015 hdr 19 PASS cpu 6.187 wall 22.613
+merge14-fast cathedral-nave-helix 57639 hdr 33 PASS cpu 8.372 wall 41.105
+merge14-fast cathedral-nave-mirror 54239 hdr 33 PASS cpu 5.237 wall 21.802
+merge14-fast alpha-logo 538361 hdr 18 PASS cpu 7.669 wall 45.51
+merge14-fast alpha-gradient 509 hdr 0 PASS cpu 0.438 wall 1.21
+merge14-fast alpha-photo 155675 hdr 18 PASS cpu 10.054 wall 54.121
+merge14-fast alpha-cathedral 71545 hdr 19 PASS cpu 2.311 wall 13.623
+merge14-fast alpha-1 228675 hdr 20 PASS cpu 11.262 wall 49.084
+merge14-fast footage-3-crop512 143967 hdr 22 PASS cpu 15.654 wall 70.78
+merge14-fast alpha-2 211954 hdr 20 PASS cpu 10.494 wall 63.977
+merge14-fast alpha-3 292222 hdr 20 PASS cpu 11.847 wall 75.476
+merge14-fast alpha-4 238006 hdr 20 PASS cpu 11.39 wall 55.983
+merge14-fast noise 589834 hdr 0 PASS cpu 6.33 wall 24.79
+merge14-fast footage-1-crop512 262343 hdr 22 PASS cpu 14.978 wall 85.979
+merge14-fast screenshot-1 250478 hdr 33 PASS cpu 38.774 wall 178.691
+merge14-fast flat-logo-3 22106 hdr 33 PASS cpu 13.494 wall 78.178
+merge14-fast flat-art-1 340204 hdr 33 PASS cpu 50.333 wall 258.785
+merge14-fast photo-phone-1 1496898 hdr 16 PASS cpu 40.459 wall 173.5
+merge14-fast flat-art-13 34340 hdr 33 PASS cpu 22.157 wall 117.325
+merge14-fast flat-logo-10 69254 hdr 33 PASS cpu 44.939 wall 206.191
+merge14-fast flat-logo-11 8021 hdr 33 PASS cpu 8.167 wall 29.984
+merge14-fast flat-logo-5 2990 hdr 33 PASS cpu 5.457 wall 24.591
+merge14-fast flat-logo-7 8122 hdr 33 PASS cpu 6.475 wall 33.225
+merge14-fast flat-logo-8 2686 hdr 33 PASS cpu 2.493 wall 17.803
+merge14-fast flat-logo-alpha-1 38135 hdr 13 PASS cpu 35.542 wall 118.372
+merge14-fast flat-logo-alpha-2 9967 hdr 33 PASS cpu 9.076 wall 53.973
+merge14-fast flat-logo-alpha-4 393060 hdr 33 PASS cpu 70.989 wall 279.388
+merge14-fast flat-ui-12 80014 hdr 33 PASS cpu 129.308 wall 445.895
+rows 34 pass 34
+merge14-fast items 34 size 5967301 enc_cpu 626.08 dec_cpu 39.11 pass 34

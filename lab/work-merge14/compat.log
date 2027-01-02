@@ -1,0 +1,125 @@
+PASS byte-ident flat-shapes merge14-archive size=189 hdr=36
+PASS byte-ident flat-shapes merge14-fast size=325 hdr=13
+PASS byte-ident flat-shapes flatclose-archive size=189 hdr=36
+PASS byte-ident flat-shapes merge13-archive size=204 hdr=32
+PASS byte-ident flat-shapes merge13-fast size=325 hdr=13
+PASS byte-ident flat-shapes plain-archive size=324 hdr=13
+PASS byte-ident cathedral-nave-helix merge14-archive size=54978 hdr=36
+PASS byte-ident cathedral-nave-helix merge14-fast size=57639 hdr=33
+PASS byte-ident cathedral-nave-helix flatclose-archive size=54978 hdr=36
+PASS byte-ident cathedral-nave-helix merge13-archive size=55054 hdr=35
+PASS byte-ident cathedral-nave-helix merge13-fast size=57639 hdr=33
+PASS byte-ident cathedral-nave-helix plain-archive size-eq+decode-exact 64182/64182
+PASS merge14=0+merge13 = merge13 ref
+PASS merge14=1 explicit flatclose=0 = merge13 ref
+PASS hdr36 flat-art-1 size=310625 hdr=36
+PASS hdr36 flat-art-1 byte-ident flatclose harness
+PASS hdr36 flat-art-1 hostile exact
+PASS hdr36 flat-art-1 merge13 clean-reject rc=1
+PASS hdr36 flat-art-1 merge13 host clean-reject rc=1
+PASS hdr36 flat-art-1 trunc/bitflip no-crash
+PASS hdr36 screenshot-1 size=240403 hdr=36
+PASS hdr36 screenshot-1 byte-ident flatclose harness
+PASS hdr36 screenshot-1 hostile exact
+PASS hdr36 screenshot-1 merge13 clean-reject rc=1
+PASS hdr36 screenshot-1 merge13 host clean-reject rc=1
+PASS hdr36 screenshot-1 trunc/bitflip no-crash
+PASS hdr36 cathedral-nave-helix size=54978 hdr=36
+PASS hdr36 cathedral-nave-helix byte-ident flatclose harness
+PASS hdr36 cathedral-nave-helix hostile exact
+PASS hdr36 cathedral-nave-helix merge13 clean-reject rc=1
+PASS hdr36 cathedral-nave-helix merge13 host clean-reject rc=1
+PASS hdr36 cathedral-nave-helix trunc/bitflip no-crash
+PASS hdr35+fcbits reject
+PASS hdr37 reject
+PASS hdr36 no-fcbits reject
+PASS cfg-sweep flat-shapes 0,207,255,0,9,160,42,143,40,18,1,10 size=261
+PASS cfg-sweep flat-shapes 13,15,191,64,73,226,42,155,241,31,61,11 size=209
+PASS cfg-sweep flat-shapes 2,15,253,0,9,64,36,159,248,191,29,7 size=214
+PASS cfg-sweep flat-shapes 0,207,255,0,9,160,42,143,40,18,1,26 size=238
+PASS cfg-sweep flat-shapes 2,15,253,0,9,64,36,159,248,191,29,255 size=201
+PASS cfg-sweep flat-shapes 2,15,253,0,9,64,36,159,248,191,29,23 size=204
+PASS cfg-sweep flat-shapes 2,15,253,0,9,64,36,159,248,191,29,39 size=214
+PASS cfg-sweep flat-shapes 2,15,253,0,9,64,36,159,248,191,29,71 size=214
+PASS cfg-sweep flat-shapes 2,15,253,0,9,64,36,159,248,191,29,135 size=216
+PASS cfg-sweep flat-shapes 0,15,255,0,9,64,36,159,248,191,28,15 size=211
+PASS cfg-sweep flat-shapes 0,15,255,0,9,64,36,159,248,130,31,0 size=213
+PASS cfg-sweep flat-shapes 0,15,255,0,9,64,36,159,248,255,31,15 size=211
+PASS cfg-sweep flat-shapes 13,15,191,64,73,226,42,155,241,31,61,27 size=189
+PASS lite flat-shapes size=252 hdr=33
+PASS cfg-sweep cathedral-nave-helix 0,207,255,0,9,160,42,143,40,18,1,10 size=76441
+PASS cfg-sweep cathedral-nave-helix 13,15,191,64,73,226,42,155,241,31,61,11 size=55054
+PASS cfg-sweep cathedral-nave-helix 2,15,253,0,9,64,36,159,248,191,29,7 size=73303
+PASS cfg-sweep cathedral-nave-helix 0,207,255,0,9,160,42,143,40,18,1,26 size=76639
+PASS cfg-sweep cathedral-nave-helix 2,15,253,0,9,64,36,159,248,191,29,255 size=71716
+PASS cfg-sweep cathedral-nave-helix 2,15,253,0,9,64,36,159,248,191,29,23 size=74726
+PASS cfg-sweep cathedral-nave-helix 2,15,253,0,9,64,36,159,248,191,29,39 size=72017
+PASS cfg-sweep cathedral-nave-helix 2,15,253,0,9,64,36,159,248,191,29,71 size=73328
+PASS cfg-sweep cathedral-nave-helix 2,15,253,0,9,64,36,159,248,191,29,135 size=73268
+PASS cfg-sweep cathedral-nave-helix 0,15,255,0,9,64,36,159,248,191,28,15 size=66902
+PASS cfg-sweep cathedral-nave-helix 0,15,255,0,9,64,36,159,248,130,31,0 size=74964
+PASS cfg-sweep cathedral-nave-helix 0,15,255,0,9,64,36,159,248,255,31,15 size=66885
+PASS cfg-sweep cathedral-nave-helix 13,15,191,64,73,226,42,155,241,31,61,27 size=54978
+PASS lite cathedral-nave-helix size=77657 hdr=33
+PASS synth white 1x1 cfg12=255 size=39
+PASS synth white 1x1 cfg12=15 size=39
+PASS synth whiteblack 1x1 cfg12=255 size=39
+PASS synth whiteblack 1x1 cfg12=15 size=39
+PASS synth alpha 1x1 cfg12=255 size=39
+PASS synth alpha 1x1 cfg12=15 size=39
+PASS synth random 1x1 cfg12=255 size=39
+PASS synth random 1x1 cfg12=15 size=39
+PASS synth blocks 1x1 cfg12=255 size=39
+PASS synth blocks 1x1 cfg12=15 size=39
+PASS synth grad 1x1 cfg12=255 size=39
+PASS synth grad 1x1 cfg12=15 size=39
+PASS synth white 64x1 cfg12=255 size=39
+PASS synth white 64x1 cfg12=15 size=39
+PASS synth whiteblack 64x1 cfg12=255 size=46
+PASS synth whiteblack 64x1 cfg12=15 size=42
+PASS synth alpha 64x1 cfg12=255 size=64
+PASS synth alpha 64x1 cfg12=15 size=61
+PASS synth random 64x1 cfg12=255 size=332
+PASS synth random 64x1 cfg12=15 size=333
+PASS synth blocks 64x1 cfg12=255 size=59
+PASS synth blocks 64x1 cfg12=15 size=58
+PASS synth grad 64x1 cfg12=255 size=42
+PASS synth grad 64x1 cfg12=15 size=39
+PASS synth white 1x64 cfg12=255 size=39
+PASS synth white 1x64 cfg12=15 size=39
+PASS synth whiteblack 1x64 cfg12=255 size=41
+PASS synth whiteblack 1x64 cfg12=15 size=40
+PASS synth alpha 1x64 cfg12=255 size=81
+PASS synth alpha 1x64 cfg12=15 size=95
+PASS synth random 1x64 cfg12=255 size=334
+PASS synth random 1x64 cfg12=15 size=333
+PASS synth blocks 1x64 cfg12=255 size=61
+PASS synth blocks 1x64 cfg12=15 size=71
+PASS synth grad 1x64 cfg12=255 size=42
+PASS synth grad 1x64 cfg12=15 size=40
+PASS synth white 37x23 cfg12=255 size=39
+PASS synth white 37x23 cfg12=15 size=39
+PASS synth whiteblack 37x23 cfg12=255 size=49
+PASS synth whiteblack 37x23 cfg12=15 size=43
+PASS synth alpha 37x23 cfg12=255 size=229
+PASS synth alpha 37x23 cfg12=15 size=245
+PASS synth random 37x23 cfg12=255 size=3707
+PASS synth random 37x23 cfg12=15 size=3814
+PASS synth blocks 37x23 cfg12=255 size=73
+PASS synth blocks 37x23 cfg12=15 size=74
+PASS synth grad 37x23 cfg12=255 size=49
+PASS synth grad 37x23 cfg12=15 size=47
+PASS synth white 128x96 cfg12=255 size=40
+PASS synth white 128x96 cfg12=15 size=39
+PASS synth whiteblack 128x96 cfg12=255 size=50
+PASS synth whiteblack 128x96 cfg12=15 size=44
+PASS synth alpha 128x96 cfg12=255 size=1154
+PASS synth alpha 128x96 cfg12=15 size=1125
+PASS synth random 128x96 cfg12=255 size=51995
+PASS synth random 128x96 cfg12=15 size=54001
+PASS synth blocks 128x96 cfg12=255 size=251
+PASS synth blocks 128x96 cfg12=15 size=337
+PASS synth grad 128x96 cfg12=255 size=58
+PASS synth grad 128x96 cfg12=15 size=52
+compat 123/123
+compat_rc=0

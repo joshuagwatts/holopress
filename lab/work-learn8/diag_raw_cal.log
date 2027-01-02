@@ -1,0 +1,12 @@
+train imgs 600 val imgs 40
+ema-cal(old file) sa1 0.04123135283589363 sa2 min/med/max 0.003698316402733326 0.0582699328660965 0.12608937919139862 sa2 ratio vs ema med 1.0
+ema-cal(recomputed) sa1 0.04123135283589363 sa2 min/med/max 0.003698316402733326 0.0582699328660965 0.12608937919139862 sa2 ratio vs ema med 1.0
+raw-cal sa1 0.05277306213974953 sa2 min/med/max 0.007564868312329054 0.10746927559375763 0.353261798620224 sa2 ratio vs ema med 2.1545238494873047
+sa1 raw/ema ratio 1.2799255847930908
+float raw 2.705481105380588 float ema 2.849734412299262
+QAT raw weights, ema-cal scales: 3.2064 clip1 0.0083 clip2 0.5373
+QAT raw weights, raw-cal scales: 2.7103 clip1 0.0010 clip2 0.0008
+QAT ema weights, ema-cal scales: 2.8492 clip1 0.0010 clip2 0.0008
+QAT ema weights, raw-cal scales: 2.8472 clip1 0.0001 clip2 0.0004
+QAT B600-raw weights, ema-cal scales: 2.7450 clip1 0.0093 clip2 0.5236
+QAT B600-raw weights, raw-cal scales: 4.5720 clip1 0.0012 clip2 0.0057

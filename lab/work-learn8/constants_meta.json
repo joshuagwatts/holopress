@@ -1,0 +1,42 @@
+{
+ "selected": {
+  "file": "ckpt_Afinal_raw.npz",
+  "step": 400,
+  "kind": "Araw",
+  "val12_qat": 2.7102935579088,
+  "clip1": 0.000995031992594401,
+  "clip2": 0.0008245944976806641
+ },
+ "sa1_scalar": 0.05277306213974953,
+ "sa1_min_med_max": [
+  0.05277306213974953,
+  0.05277306213974953,
+  0.05277306213974953
+ ],
+ "sa2_min_med_max": [
+  0.007564868312329054,
+  0.10746927559375763,
+  0.353261798620224
+ ],
+ "mult_rel_err_max": {
+  "W1": 0.0,
+  "Wrec": 0.0,
+  "W2": 0.0,
+  "W3": 0.0,
+  "Wz": 0.0,
+  "Wu": 0.0,
+  "a1": 7.368727850121104e-11,
+  "a2": 4.3822234729873344e-10
+ },
+ "side_info_bytes": {
+  "weights_int8": 18816,
+  "biases_q12_int32": 1040,
+  "multipliers": 2105,
+  "decay_extra_lin": 50,
+  "sig_lut_uint32": 8196,
+  "trunk_total_excl_sig": 22011,
+  "trunk_total_incl_sig": 30207
+ },
+ "sig_lut_sha256_u32le": "2c94db4de22daecdca640b7816948e2f80cccd488c6324a39a316a3e3b1817a3",
+ "cdf_tables_sha256": "2a2f405d87054d7e2d47de5719dec1b191d76ec91e7cb900c6319e6a7a65f34f"
+}

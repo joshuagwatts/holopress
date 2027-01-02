@@ -1,0 +1,6 @@
+/home/hatch/workspace/holopress/work-tempgen/bench.py:86: DeprecationWarning: This process (pid=4097) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+tempgen-archive flat-shapes 189 hdr 36 PASS cpu 25.028 wall 145.205
+tempgen-archive gradient 511 hdr 0 PASS cpu 2.413 wall 13.498
+tempgen-archive photo-ish 116642 hdr 22 PASS cpu 43.878 wall 284.402
+tempgen-archive cathedral-deco-mandala 63170 hdr 36 PASS cpu 69.846 wall 499.367

@@ -1,0 +1,41 @@
+selected {'file': 'ckpt_Afinal_raw.npz', 'step': 400, 'kind': 'Araw', 'val12_qat': 2.7102935579088, 'clip1': 0.000995031992594401, 'clip2': 0.0008245944976806641}
+candidates:
+  {'file': 'ckpt_Afinal_raw.npz', 'step': 400, 'kind': 'Araw', 'val12_qat': 2.7102935579088, 'clip1': 0.000995031992594401, 'clip2': 0.0008245944976806641}
+  {'file': 'ckpt_Afinal_ema.npz', 'step': 400, 'kind': 'Aema', 'val12_qat': 2.958429124620226, 'clip1': 0.0002512772878011068, 'clip2': 0.0002234617869059245}
+  {'file': 'ckpt_B450_raw.npz', 'step': 450, 'kind': 'raw', 'val12_qat': 2.7617987526787653}
+  {'file': 'ckpt_B450_ema.npz', 'step': 450, 'kind': 'ema', 'val12_qat': 2.9024569193522134}
+  {'file': 'ckpt_B500_raw.npz', 'step': 500, 'kind': 'raw', 'val12_qat': 2.7399248547024198}
+  {'file': 'ckpt_B500_ema.npz', 'step': 500, 'kind': 'ema', 'val12_qat': 2.820360395643446}
+  {'file': 'ckpt_B550_raw.npz', 'step': 550, 'kind': 'raw', 'val12_qat': 2.7270707024468317}
+  {'file': 'ckpt_B550_ema.npz', 'step': 550, 'kind': 'ema', 'val12_qat': 2.7545348273383246}
+  {'file': 'ckpt_B600_raw.npz', 'step': 600, 'kind': 'raw', 'val12_qat': 2.7257828182644315}
+  {'file': 'ckpt_B600_ema.npz', 'step': 600, 'kind': 'ema', 'val12_qat': 2.725085152520074}
+hist:
+  {'step': 50, 'phase': 'A', 'elapsed_s': 132.1, 'val12_float_raw': 3.0453904469807944, 'val12_float_ema': 3.3601439793904624}
+  {'step': 100, 'phase': 'A', 'elapsed_s': 571.4, 'val12_float_raw': 2.7700752682156033, 'val12_float_ema': 3.1426530414157443}
+  {'step': 150, 'phase': 'A', 'elapsed_s': 912.8, 'val12_float_raw': 2.740852885776096, 'val12_float_ema': 2.8901245329115124}
+  {'step': 200, 'phase': 'A', 'elapsed_s': 1211.6, 'val12_float_raw': 2.728153864542643, 'val12_float_ema': 2.7632307476467557}
+  {'step': 250, 'phase': 'A', 'elapsed_s': 1578.1, 'val12_float_raw': 2.7130025227864585, 'val12_float_ema': 2.7349641587999134}
+  {'step': 300, 'phase': 'A', 'elapsed_s': 511.6, 'val12_float_raw': 2.699153264363607, 'val12_float_ema': 2.8179199430677624}
+  {'step': 350, 'phase': 'A', 'elapsed_s': 979.2, 'val12_float_raw': 2.7351358201768665, 'val12_float_ema': 2.937741279602051}
+  {'step': 400, 'phase': 'A', 'elapsed_s': 1461.8, 'val12_float_raw': 2.705481105380588, 'val12_float_ema': 2.955339537726508}
+  {'step': 450, 'phase': 'B', 'elapsed_s': 2255.0, 'val12_qat_raw': 2.7617987526787653, 'clip1_raw': 0.0017130374908447266, 'clip2_raw': 0.1332088311513265, 'val12_qat_ema': 2.9024569193522134, 'clip1_ema': 0.0004320621490478516, 'clip2_ema': 0.00022516250610351562, 'val12_float_raw': 2.7359176211886935, 'val12_float_ema': 2.905890782674154}
+  {'step': 500, 'phase': 'B', 'elapsed_s': 2890.9, 'val12_qat_raw': 2.7399248547024198, 'clip1_raw': 0.001929457982381185, 'clip2_raw': 0.18443058331807452, 'val12_qat_ema': 2.820360395643446, 'clip1_ema': 0.0007451375325520834, 'clip2_ema': 0.0003318150838216146, 'val12_float_raw': 2.7073770099216037, 'val12_float_ema': 2.8242003122965493}
+  {'step': 550, 'phase': 'B', 'elapsed_s': 3522.0, 'val12_qat_raw': 2.7270707024468317, 'clip1_raw': 0.0019163131713867186, 'clip2_raw': 0.19407572746276858, 'val12_qat_ema': 2.7545348273383246, 'clip1_ema': 0.0010590235392252604, 'clip2_ema': 0.002559693654378255, 'val12_float_raw': 2.7063591215345593, 'val12_float_ema': 2.7563603719075522}
+  {'step': 600, 'phase': 'B', 'elapsed_s': 4151.7, 'val12_qat_raw': 2.7257828182644315, 'clip1_raw': 0.001934067408243815, 'clip2_raw': 0.20150588353474932, 'val12_qat_ema': 2.725085152520074, 'clip1_ema': 0.0013576189676920572, 'clip2_ema': 0.03293859163920084, 'val12_float_raw': 2.7061335245768228, 'val12_float_ema': 2.7212227715386286}
+gn median 8.894 p95 17.076 max 26.245 clip_frac 1.000
+val28 c256 none 2.9933 exact 2.8184 coarse 2.9538 switched 2.8184
+gain 0.1749 modes {'none': 0, 'exact': 28, 'coarse': 0} applied 0.8350 hit 0.7485 keys 9392
+bits_ch [1.4116, 0.7849, 0.7968]
+bridge float 3.0189 qatsim 3.0243 tax_vs_float -0.0256 int_vs_qatsim -0.0310
+G1 switched<=2.80 False sets-off<=2.97 False
+G2 switched<2.8436 (learn7) True sets-off<3.0199 (learn7) True delta_switched -0.0253 delta_sets_off -0.0266
+G3(i) A-final raw QAT-sim 2.7103 - float raw 2.7055 = +0.0048 <=+0.020 True clip1 0.001 clip2 0.0008
+G3(ii) int-qatsim<=+0.020 True -0.031
+G4 gain>=0.12 True exact>=24/28 True
+G5 A val12_float_raw: n=8 worst excursion +0.0360 at step 350 (PASS)
+G5 A val12_float_ema: n=8 worst excursion +0.2204 at step 400 (FAIL)
+G5 B val12_qat_raw: n=4 worst excursion +0.0000 at step None (PASS)
+G5 B val12_qat_ema: n=4 worst excursion +0.0000 at step None (PASS)
+side info {'weights_int8': 18816, 'biases_q12_int32': 1040, 'multipliers': 2105, 'decay_extra_lin': 50, 'sig_lut_uint32': 8196, 'trunk_total_excl_sig': 22011, 'trunk_total_incl_sig': 30207}
+sa1 scalar 0.05277306213974953 sa2 min/med/max [0.007564868312329054, 0.10746927559375763, 0.353261798620224]

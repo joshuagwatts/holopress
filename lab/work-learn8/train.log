@@ -1,0 +1,87 @@
+train imgs 600 val imgs 40
+val12 px 786432
+init val12 causal float 4.066033045450847 params 19126 macs/px 18828
+step 1/600 A train_ema 4.0138 gn 1.272 lr 4.37e-05 clip1 0.0000 clip2 0.0000 14s
+step 10/600 A train_ema 4.1639 gn 2.641 lr 4.38e-04 clip1 0.0000 clip2 0.0000 36s
+step 20/600 A train_ema 4.0373 gn 0.931 lr 8.75e-04 clip1 0.0000 clip2 0.0000 59s
+step 30/600 A train_ema 3.8949 gn 1.005 lr 1.31e-03 clip1 0.0000 clip2 0.0000 81s
+step 40/600 A train_ema 3.8883 gn 0.518 lr 1.40e-03 clip1 0.0000 clip2 0.0000 105s
+step 50/600 A train_ema 3.7143 gn 1.463 lr 1.39e-03 clip1 0.0000 clip2 0.0000 132s
+CKPT {"step": 50, "phase": "A", "elapsed_s": 132.1, "val12_float_raw": 3.0453904469807944, "val12_float_ema": 3.3601439793904624}
+step 60/600 A train_ema 3.5753 gn 0.532 lr 1.38e-03 clip1 0.0000 clip2 0.0000 263s
+step 70/600 A train_ema 3.5792 gn 0.689 lr 1.37e-03 clip1 0.0000 clip2 0.0000 339s
+step 80/600 A train_ema 3.4991 gn 0.893 lr 1.35e-03 clip1 0.0000 clip2 0.0000 413s
+step 90/600 A train_ema 3.4117 gn 0.975 lr 1.33e-03 clip1 0.0000 clip2 0.0000 488s
+step 100/600 A train_ema 3.4587 gn 0.633 lr 1.31e-03 clip1 0.0000 clip2 0.0000 571s
+CKPT {"step": 100, "phase": "A", "elapsed_s": 571.4, "val12_float_raw": 2.7700752682156033, "val12_float_ema": 3.1426530414157443}
+step 110/600 A train_ema 3.4808 gn 0.294 lr 1.28e-03 clip1 0.0000 clip2 0.0000 707s
+step 120/600 A train_ema 3.4307 gn 0.316 lr 1.25e-03 clip1 0.0000 clip2 0.0000 759s
+step 130/600 A train_ema 3.4915 gn 0.455 lr 1.21e-03 clip1 0.0000 clip2 0.0000 822s
+step 140/600 A train_ema 3.4800 gn 0.641 lr 1.17e-03 clip1 0.0000 clip2 0.0000 873s
+step 150/600 A train_ema 3.4488 gn 0.402 lr 1.13e-03 clip1 0.0000 clip2 0.0000 913s
+CKPT {"step": 150, "phase": "A", "elapsed_s": 912.8, "val12_float_raw": 2.740852885776096, "val12_float_ema": 2.8901245329115124}
+step 160/600 A train_ema 3.2903 gn 1.161 lr 1.09e-03 clip1 0.0000 clip2 0.0000 977s
+step 170/600 A train_ema 3.3064 gn 0.417 lr 1.05e-03 clip1 0.0000 clip2 0.0000 1053s
+step 180/600 A train_ema 3.2600 gn 0.860 lr 9.99e-04 clip1 0.0000 clip2 0.0000 1119s
+step 190/600 A train_ema 3.3567 gn 0.867 lr 9.52e-04 clip1 0.0000 clip2 0.0000 1155s
+step 200/600 A train_ema 3.3574 gn 1.967 lr 9.03e-04 clip1 0.0000 clip2 0.0000 1212s
+CKPT {"step": 200, "phase": "A", "elapsed_s": 1211.6, "val12_float_raw": 2.728153864542643, "val12_float_ema": 2.7632307476467557}
+step 210/600 A train_ema 3.3251 gn 0.902 lr 8.54e-04 clip1 0.0000 clip2 0.0000 1333s
+step 220/600 A train_ema 3.1787 gn 4.414 lr 8.05e-04 clip1 0.0000 clip2 0.0000 1354s
+step 230/600 A train_ema 3.2242 gn 2.978 lr 7.56e-04 clip1 0.0000 clip2 0.0000 1412s
+step 240/600 A train_ema 3.3047 gn 2.064 lr 7.08e-04 clip1 0.0000 clip2 0.0000 1487s
+step 250/600 A train_ema 3.3513 gn 1.679 lr 6.60e-04 clip1 0.0000 clip2 0.0000 1578s
+CKPT {"step": 250, "phase": "A", "elapsed_s": 1578.1, "val12_float_raw": 2.7130025227864585, "val12_float_ema": 2.7349641587999134}
+step 260/600 A train_ema 3.2297 gn 5.566 lr 6.14e-04 clip1 0.0000 clip2 0.0000 1791s
+step 270/600 A train_ema 3.2877 gn 6.521 lr 5.69e-04 clip1 0.0000 clip2 0.0000 1894s
+step 280/600 A train_ema 3.3025 gn 5.987 lr 5.26e-04 clip1 0.0000 clip2 0.0000 2006s
+=== VM restart, resuming from step 250 ===
+train imgs 600 val imgs 40
+val12 px 786432
+resumed at 250
+step 251/600 A train_ema 3.3464 gn 2.781 lr 6.56e-04 clip1 0.0000 clip2 0.0000 13s
+step 260/600 A train_ema 3.2280 gn 5.566 lr 6.14e-04 clip1 0.0000 clip2 0.0000 107s
+step 270/600 A train_ema 3.2871 gn 6.521 lr 5.69e-04 clip1 0.0000 clip2 0.0000 195s
+step 280/600 A train_ema 3.3023 gn 5.987 lr 5.26e-04 clip1 0.0000 clip2 0.0000 275s
+step 290/600 A train_ema 3.3678 gn 2.646 lr 4.85e-04 clip1 0.0000 clip2 0.0000 394s
+step 300/600 A train_ema 3.3347 gn 3.312 lr 4.47e-04 clip1 0.0000 clip2 0.0000 512s
+CKPT {"step": 300, "phase": "A", "elapsed_s": 511.6, "val12_float_raw": 2.699153264363607, "val12_float_ema": 2.8179199430677624}
+step 310/600 A train_ema 3.3456 gn 6.736 lr 4.12e-04 clip1 0.0000 clip2 0.0000 672s
+step 320/600 A train_ema 3.4379 gn 2.262 lr 3.79e-04 clip1 0.0000 clip2 0.0000 753s
+step 330/600 A train_ema 3.3309 gn 6.814 lr 3.50e-04 clip1 0.0000 clip2 0.0000 825s
+step 340/600 A train_ema 3.3119 gn 8.839 lr 3.24e-04 clip1 0.0000 clip2 0.0000 898s
+step 350/600 A train_ema 3.3175 gn 9.165 lr 3.02e-04 clip1 0.0000 clip2 0.0000 979s
+CKPT {"step": 350, "phase": "A", "elapsed_s": 979.2, "val12_float_raw": 2.7351358201768665, "val12_float_ema": 2.937741279602051}
+step 360/600 A train_ema 3.2888 gn 11.754 lr 2.83e-04 clip1 0.0000 clip2 0.0000 1147s
+step 370/600 A train_ema 3.3468 gn 7.024 lr 2.69e-04 clip1 0.0000 clip2 0.0000 1218s
+step 380/600 A train_ema 3.4367 gn 7.597 lr 2.58e-04 clip1 0.0000 clip2 0.0000 1297s
+step 390/600 A train_ema 3.3363 gn 8.441 lr 2.52e-04 clip1 0.0000 clip2 0.0000 1376s
+step 400/600 A train_ema 3.3496 gn 6.050 lr 2.50e-04 clip1 0.0000 clip2 0.0000 1462s
+CKPT {"step": 400, "phase": "A", "elapsed_s": 1461.8, "val12_float_raw": 2.705481105380588, "val12_float_ema": 2.955339537726508}
+scales sa1 scalar 0.05277306213974953 sa2 min/med/max 0.007564868312329054 0.10746927559375763 0.353261798620224
+A-final candidates [{'file': 'ckpt_Afinal_raw.npz', 'step': 400, 'kind': 'Araw', 'val12_qat': 2.7102935579088, 'clip1': 0.000995031992594401, 'clip2': 0.0008245944976806641}, {'file': 'ckpt_Afinal_ema.npz', 'step': 400, 'kind': 'Aema', 'val12_qat': 2.958429124620226, 'clip1': 0.0002512772878011068, 'clip2': 0.0002234617869059245}]
+step 410/600 B train_ema 3.3389 gn 13.777 lr 3.48e-04 clip1 0.0004 clip2 0.0006 1851s
+step 420/600 B train_ema 3.3846 gn 10.318 lr 3.42e-04 clip1 0.0003 clip2 0.0045 1959s
+step 430/600 B train_ema 3.2673 gn 8.761 lr 3.32e-04 clip1 0.0005 clip2 0.0082 2052s
+step 440/600 B train_ema 3.3070 gn 10.734 lr 3.18e-04 clip1 0.0004 clip2 0.0243 2153s
+step 450/600 B train_ema 3.4455 gn 19.614 lr 3.02e-04 clip1 0.0006 clip2 0.0254 2255s
+CKPT {"step": 450, "phase": "B", "elapsed_s": 2255.0, "val12_qat_raw": 2.7617987526787653, "clip1_raw": 0.0017130374908447266, "clip2_raw": 0.1332088311513265, "val12_qat_ema": 2.9024569193522134, "clip1_ema": 0.0004320621490478516, "clip2_ema": 0.00022516250610351562, "val12_float_raw": 2.7359176211886935, "val12_float_ema": 2.905890782674154}
+step 460/600 B train_ema 3.3377 gn 17.399 lr 2.82e-04 clip1 0.0006 clip2 0.0756 2518s
+step 470/600 B train_ema 3.2565 gn 13.919 lr 2.60e-04 clip1 0.0006 clip2 0.0750 2622s
+step 480/600 B train_ema 3.3379 gn 7.103 lr 2.36e-04 clip1 0.0001 clip2 0.0444 2737s
+step 490/600 B train_ema 3.3700 gn 10.096 lr 2.11e-04 clip1 0.0005 clip2 0.0764 2811s
+step 500/600 B train_ema 3.4011 gn 10.209 lr 1.85e-04 clip1 0.0010 clip2 0.0700 2891s
+CKPT {"step": 500, "phase": "B", "elapsed_s": 2890.9, "val12_qat_raw": 2.7399248547024198, "clip1_raw": 0.001929457982381185, "clip2_raw": 0.18443058331807452, "val12_qat_ema": 2.820360395643446, "clip1_ema": 0.0007451375325520834, "clip2_ema": 0.0003318150838216146, "val12_float_raw": 2.7073770099216037, "val12_float_ema": 2.8242003122965493}
+step 510/600 B train_ema 3.3230 gn 6.302 lr 1.59e-04 clip1 0.0005 clip2 0.0598 3186s
+step 520/600 B train_ema 3.3208 gn 7.104 lr 1.34e-04 clip1 0.0004 clip2 0.0756 3269s
+step 530/600 B train_ema 3.2706 gn 9.392 lr 1.10e-04 clip1 0.0010 clip2 0.0303 3351s
+step 540/600 B train_ema 3.3008 gn 4.931 lr 8.80e-05 clip1 0.0009 clip2 0.0484 3438s
+step 550/600 B train_ema 3.3257 gn 7.090 lr 6.83e-05 clip1 0.0001 clip2 0.0211 3522s
+CKPT {"step": 550, "phase": "B", "elapsed_s": 3522.0, "val12_qat_raw": 2.7270707024468317, "clip1_raw": 0.0019163131713867186, "clip2_raw": 0.19407572746276858, "val12_qat_ema": 2.7545348273383246, "clip1_ema": 0.0010590235392252604, "clip2_ema": 0.002559693654378255, "val12_float_raw": 2.7063591215345593, "val12_float_ema": 2.7563603719075522}
+step 560/600 B train_ema 3.3440 gn 5.192 lr 5.15e-05 clip1 0.0005 clip2 0.0026 3822s
+step 570/600 B train_ema 3.2832 gn 17.015 lr 3.80e-05 clip1 0.0004 clip2 0.1226 3911s
+step 580/600 B train_ema 3.2813 gn 11.772 lr 2.81e-05 clip1 0.0002 clip2 0.0916 3989s
+step 590/600 B train_ema 3.3133 gn 8.716 lr 2.20e-05 clip1 0.0011 clip2 0.0462 4069s
+step 600/600 B train_ema 3.2718 gn 9.570 lr 2.00e-05 clip1 0.0006 clip2 0.0605 4152s
+CKPT {"step": 600, "phase": "B", "elapsed_s": 4151.7, "val12_qat_raw": 2.7257828182644315, "clip1_raw": 0.001934067408243815, "clip2_raw": 0.20150588353474932, "val12_qat_ema": 2.725085152520074, "clip1_ema": 0.0013576189676920572, "clip2_ema": 0.03293859163920084, "val12_float_raw": 2.7061335245768228, "val12_float_ema": 2.7212227715386286}
+done 4217 best candidate {'file': 'ckpt_Afinal_raw.npz', 'step': 400, 'kind': 'Araw', 'val12_qat': 2.7102935579088, 'clip1': 0.000995031992594401, 'clip2': 0.0008245944976806641}

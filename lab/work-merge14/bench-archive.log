@@ -1,0 +1,38 @@
+/home/hatch/workspace/holopress/work-merge14/bench.py:88: DeprecationWarning: This process (pid=10164) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+merge14-archive flat-shapes 189 hdr 36 PASS cpu 26.13 wall 156.372
+merge14-archive gradient 511 hdr 0 PASS cpu 1.697 wall 9.288
+merge14-archive photo-ish 116642 hdr 22 PASS cpu 38.902 wall 227.519
+merge14-archive cathedral-deco-mandala 63336 hdr 32 PASS cpu 53.647 wall 262.916
+merge14-archive cathedral-nave-coffer 57583 hdr 32 PASS cpu 50.994 wall 285.224
+/home/hatch/workspace/holopress/work-merge14/bench.py:88: DeprecationWarning: This process (pid=1732) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+merge14-archive cathedral-nave-crypt 57477 hdr 32 PASS cpu 49.778 wall 265.157
+merge14-archive cathedral-nave-curved 59151 hdr 35 PASS cpu 50.102 wall 295.608
+merge14-archive cathedral-nave-helix 54978 hdr 36 PASS cpu 62.906 wall 283.635
+merge14-archive cathedral-nave-mirror 51855 hdr 32 PASS cpu 53.282 wall 269.547
+merge14-archive alpha-logo 526385 hdr 0 PASS cpu 65.649 wall 371.906
+merge14-archive alpha-gradient 509 hdr 0 PASS cpu 1.567 wall 10.6
+merge14-archive alpha-photo 155659 hdr 18 PASS cpu 67.882 wall 343.199
+merge14-archive alpha-cathedral 71226 hdr 19 PASS cpu 32.743 wall 213.995
+merge14-archive alpha-1 228675 hdr 20 PASS cpu 41.328 wall 268.878
+merge14-archive footage-3-crop512 143764 hdr 22 PASS cpu 55.814 wall 303.987
+merge14-archive alpha-2 211954 hdr 20 PASS cpu 38.948 wall 158.183
+merge14-archive alpha-3 292222 hdr 20 PASS cpu 49.72 wall 218.067
+merge14-archive alpha-4 238006 hdr 20 PASS cpu 41.097 wall 181.47
+merge14-archive noise 589834 hdr 0 PASS cpu 42.902 wall 165.118
+merge14-archive footage-1-crop512 262224 hdr 22 PASS cpu 65.515 wall 241.001
+merge14-archive screenshot-1 240403 hdr 36 PASS cpu 184.723 wall 752.368
+merge14-archive flat-logo-3 21424 hdr 36 PASS cpu 58.613 wall 302.367
+merge14-archive flat-art-1 310625 hdr 36 PASS cpu 196.738 wall 887.613
+merge14-archive flat-art-13 32726 hdr 35 PASS cpu 77.719 wall 301.215
+merge14-archive flat-logo-10 67281 hdr 36 PASS cpu 142.315 wall 692.489
+merge14-archive flat-logo-11 7925 hdr 32 PASS cpu 42.842 wall 276.681
+merge14-archive flat-logo-5 2947 hdr 36 PASS cpu 28.2 wall 158.79
+merge14-archive flat-logo-7 7302 hdr 36 PASS cpu 30.482 wall 154.913
+merge14-archive flat-logo-8 2600 hdr 36 PASS cpu 43.362 wall 234.609
+merge14-archive flat-logo-alpha-2 9480 hdr 36 PASS cpu 42.88 wall 239.426
+merge14-archive flat-logo-alpha-4 385979 hdr 36 PASS cpu 310.824 wall 1199.914
+merge14-archive flat-ui-12 74976 hdr 32 PASS cpu 356.913 wall 1318.997
+rows 27 pass 27
+merge14-archive items 27 size 4107587 enc_cpu 2234.84 dec_cpu 63.59 pass 27

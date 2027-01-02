@@ -1,0 +1,3 @@
+PASS byte-ident flat-shapes merge14-archive size=189 hdr=36
+PASS byte-ident flat-shapes merge14-fast size=325 hdr=13
+PASS byte-ident flat-shapes flatclose-archive size=189 hdr=36

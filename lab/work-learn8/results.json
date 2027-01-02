@@ -1,0 +1,35 @@
+{
+ "val28_c256": {
+  "n_images": 28,
+  "total_px": 1835008,
+  "none_bpsp": 2.99330569609356,
+  "exact_bpsp": 2.818359101805062,
+  "coarse_bpsp": 2.9538449960465636,
+  "switched_bpsp": 2.818359101805062,
+  "bits_ch_bpsp": [
+   1.4116051217041081,
+   0.784900176983178,
+   0.7968003974062738
+  ],
+  "exact_gain_bpsp": 0.1749465942884978,
+  "mode_counts": {
+   "none": 0,
+   "exact": 28,
+   "coarse": 0
+  },
+  "exact_applied_frac": 0.8350306919642857,
+  "exact_hit_rate": 0.7485440073928661,
+  "exact_keys_mean": 9391.785714285714,
+  "coarse_applied_frac": 0.7881927490234375,
+  "coarse_hit_rate": 0.6880892459587649,
+  "coarse_keys_mean": 3651.4285714285716
+ },
+ "elapsed_s": 0.0,
+ "bridge": {
+  "val28_c256_float_host_bpsp": 3.018899463471912,
+  "val28_c256_qatsim_host_bpsp": 3.024258954184396,
+  "val28_px": 1835008,
+  "integer_tax_vs_float": -0.025593767378352172,
+  "integer_vs_qatsim": -0.030953258090836044
+ }
+}

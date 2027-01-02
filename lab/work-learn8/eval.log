@@ -1,0 +1,112 @@
+val28 c256 items 28 done 0 todo 28
+12 none 3.6499 exact 3.5758 exact 13.1 s
+13 none 4.5965 exact 4.4467 exact 13.2 s
+14 none 2.5863 exact 2.4107 exact 9.0 s
+15 none 5.1153 exact 4.8762 exact 11.3 s
+16 none 2.7191 exact 2.4905 exact 13.0 s
+17 none 1.984 exact 1.8355 exact 13.6 s
+18 none 2.4134 exact 2.2492 exact 20.3 s
+19 none 1.3624 exact 1.1456 exact 21.1 s
+20 none 2.6266 exact 2.3845 exact 14.2 s
+21 none 3.0865 exact 2.9335 exact 16.6 s
+22 none 4.2331 exact 4.1462 exact 15.1 s
+23 none 2.5408 exact 2.4198 exact 13.4 s
+24 none 3.0297 exact 2.8817 exact 13.1 s
+25 none 2.5847 exact 2.4395 exact 13.9 s
+27 none 2.115 exact 1.8821 exact 9.1 s
+26 none 2.8677 exact 2.7373 exact 14.8 s
+28 none 2.6283 exact 2.5072 exact 7.8 s
+29 none 3.4627 exact 3.1129 exact 14.3 s
+30 none 2.8949 exact 2.7539 exact 9.4 s
+31 none 3.2041 exact 2.8766 exact 13.7 s
+32 none 1.8037 exact 1.6122 exact 12.4 s
+34 none 2.53 exact 2.3665 exact 11.2 s
+33 none 2.4357 exact 2.3448 exact 13.5 s
+36 none 3.5563 exact 3.1528 exact 7.4 s
+35 none 3.5811 exact 3.5338 exact 17.1 s
+37 none 4.1126 exact 4.0174 exact 14.1 s
+38 none 3.5968 exact 3.5214 exact 12.4 s
+39 none 2.4954 exact 2.2597 exact 7.5 s
+bridge 12
+bridge 13
+bridge 14
+bridge 15
+bridge 16
+bridge 17
+bridge 18
+bridge 19
+bridge 20
+bridge 21
+bridge 22
+bridge 23
+bridge 24
+bridge 25
+bridge 26
+bridge 27
+bridge 28
+=== VM restart during bridge; integer rows checkpointed, resuming agg+bridge ===
+val28 c256 items 28 done 28 todo 0
+bridge 12
+bridge 13
+bridge 14
+bridge 15
+bridge 16
+bridge 17
+bridge 18
+bridge 19
+bridge 20
+bridge 21
+bridge 22
+bridge 23
+bridge 24
+bridge 25
+bridge 26
+bridge 27
+bridge 28
+bridge 29
+bridge 30
+bridge 31
+bridge 32
+bridge 33
+bridge 34
+bridge 35
+bridge 36
+bridge 37
+bridge 38
+bridge 39
+{
+ "val28_c256": {
+  "n_images": 28,
+  "total_px": 1835008,
+  "none_bpsp": 2.99330569609356,
+  "exact_bpsp": 2.818359101805062,
+  "coarse_bpsp": 2.9538449960465636,
+  "switched_bpsp": 2.818359101805062,
+  "bits_ch_bpsp": [
+   1.4116051217041081,
+   0.784900176983178,
+   0.7968003974062738
+  ],
+  "exact_gain_bpsp": 0.1749465942884978,
+  "mode_counts": {
+   "none": 0,
+   "exact": 28,
+   "coarse": 0
+  },
+  "exact_applied_frac": 0.8350306919642857,
+  "exact_hit_rate": 0.7485440073928661,
+  "exact_keys_mean": 9391.785714285714,
+  "coarse_applied_frac": 0.7881927490234375,
+  "coarse_hit_rate": 0.6880892459587649,
+  "coarse_keys_mean": 3651.4285714285716
+ },
+ "elapsed_s": 0.0,
+ "bridge": {
+  "val28_c256_float_host_bpsp": 3.018899463471912,
+  "val28_c256_qatsim_host_bpsp": 3.024258954184396,
+  "val28_px": 1835008,
+  "integer_tax_vs_float": -0.025593767378352172,
+  "integer_vs_qatsim": -0.030953258090836044
+ }
+}
+ALL DONE 394 s

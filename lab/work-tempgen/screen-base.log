@@ -1,0 +1,56 @@
+T3-base cathedral-deco-mandala 63939 hdr 31 NODEC enc_cpu 1.959
+T6-base cathedral-deco-mandala 65183 hdr 32 NODEC enc_cpu 2.257
+T2-base cathedral-deco-mandala 65750 hdr 31 NODEC enc_cpu 2.167
+T2-base cathedral-nave-coffer 59948 hdr 31 NODEC enc_cpu 2.094
+T8-base cathedral-deco-mandala 63336 hdr 32 NODEC enc_cpu 2.699
+T6-base cathedral-nave-coffer 59485 hdr 32 NODEC enc_cpu 1.934
+T3-base cathedral-nave-coffer 58027 hdr 31 NODEC enc_cpu 2.002
+T8-base cathedral-nave-coffer 57583 hdr 32 NODEC enc_cpu 2.339
+T2-base cathedral-nave-crypt 59590 hdr 31 NODEC enc_cpu 1.835
+T3-base cathedral-nave-crypt 57832 hdr 31 NODEC enc_cpu 1.816
+T6-base cathedral-nave-crypt 59192 hdr 32 NODEC enc_cpu 1.993
+T2-base cathedral-nave-curved 59803 hdr 31 NODEC enc_cpu 1.934
+T3-base cathedral-nave-curved 60210 hdr 31 NODEC enc_cpu 1.727
+T6-base cathedral-nave-curved 59509 hdr 32 NODEC enc_cpu 1.699
+T8-base cathedral-nave-crypt 57477 hdr 32 NODEC enc_cpu 2.384
+T8-base cathedral-nave-curved 59961 hdr 32 NODEC enc_cpu 1.922
+T2-base cathedral-nave-helix 55781 hdr 31 NODEC enc_cpu 1.542
+T6-base cathedral-nave-helix 55484 hdr 32 NODEC enc_cpu 1.672
+T3-base cathedral-nave-helix 56566 hdr 31 NODEC enc_cpu 1.989
+T2-base cathedral-nave-mirror 53622 hdr 31 NODEC enc_cpu 1.558
+T8-base cathedral-nave-helix 56284 hdr 32 NODEC enc_cpu 2.379
+T6-base cathedral-nave-mirror 53274 hdr 32 NODEC enc_cpu 2.076
+T8-base cathedral-nave-mirror 51855 hdr 32 NODEC enc_cpu 2.126
+T3-base cathedral-nave-mirror 52188 hdr 31 NODEC enc_cpu 1.944
+T2-base flat-art-13 35398 hdr 31 NODEC enc_cpu 2.248
+T3-base flat-art-13 35689 hdr 31 NODEC enc_cpu 2.418
+T2-base flat-logo-11 7966 hdr 31 NODEC enc_cpu 1.63
+T8-base flat-art-13 35516 hdr 32 NODEC enc_cpu 2.366
+T3-base flat-logo-11 8001 hdr 31 NODEC enc_cpu 1.558
+T6-base flat-art-13 35230 hdr 32 NODEC enc_cpu 3.147
+T6-base flat-logo-11 7925 hdr 32 NODEC enc_cpu 1.817
+T8-base flat-logo-11 7965 hdr 32 NODEC enc_cpu 1.775
+T3-base flat-ui-12 76018 hdr 31 NODEC enc_cpu 7.144
+T2-base flat-ui-12 77697 hdr 31 NODEC enc_cpu 7.231
+T6-base flat-ui-12 76679 hdr 32 NODEC enc_cpu 8.675
+T8-base flat-ui-12 74976 hdr 32 NODEC enc_cpu 8.419
+rows 36 enc_cpu 96.5
+T1-base cathedral-nave-mirror 74711 hdr 31 NODEC enc_cpu 2.031
+T0-base cathedral-nave-mirror 73615 hdr 31 NODEC enc_cpu 2.225
+T5-base cathedral-nave-mirror 74613 hdr 32 NODEC enc_cpu 2.064
+T4-base cathedral-nave-mirror 71574 hdr 32 NODEC enc_cpu 2.774
+T7-base cathedral-nave-mirror 69091 hdr 32 NODEC enc_cpu 2.148
+T9-base cathedral-nave-mirror 75756 hdr 32 NODEC enc_cpu 2.695
+H2-base cathedral-nave-mirror 76042 hdr 35 NODEC enc_cpu 2.98
+rows 7 enc_cpu 16.9
+T7-base flat-art-13 32731 hdr 32 NODEC enc_cpu 2.216
+T5-base flat-art-13 32958 hdr 32 NODEC enc_cpu 2.327
+rows 2 enc_cpu 4.5
+T7-base photo-ish 131816 hdr 32 NODEC enc_cpu 4.433
+rows 1 enc_cpu 4.4
+T6-base alpha-photo 191014 hdr 32 NODEC enc_cpu 6.689
+rows 1 enc_cpu 6.7
+T8-base alpha-cathedral 80981 hdr 32 NODEC enc_cpu 2.866
+rows 1 enc_cpu 2.9
+T4-base footage-3-crop512 156588 hdr 32 NODEC enc_cpu 5.566
+rows 1 enc_cpu 5.6

@@ -1,0 +1,22 @@
+PASS byte-ident flat-shapes archive size=189
+PASS byte-ident cathedral-nave-mirror archive size=51855
+PASS tempgen0=flatclose mirror
+PASS fast byte-ident flat-shapes size=325
+PASS tempgen cathedral-nave-mirror size=51642 hdr=36
+PASS tempgen cathedral-nave-mirror hostile exact
+PASS tempgen cathedral-nave-mirror flatclose-decoder exact
+PASS tempgen flat-logo-11 size=7905 hdr=36
+PASS tempgen flat-logo-11 hostile exact
+PASS tempgen flat-logo-11 flatclose-decoder exact
+PASS forced cathedral-nave-mirror 59 size=51642
+PASS forced cathedral-nave-mirror flatclose-harness exact
+PASS hdr36 trunc/bitflip no-crash
+PASS forced cathedral-deco-mandala 59 size=63170
+PASS forced cathedral-deco-mandala flatclose-harness exact
+PASS forced flat-ui-12 59 size=74834
+PASS forced flat-ui-12 flatclose-harness exact
+PASS forced flat-art-13 27 size=32284
+PASS forced flat-art-13 flatclose-harness exact
+PASS forced flat-logo-11 59 size=7905
+PASS forced flat-logo-11 flatclose-harness exact
+compat 21/21

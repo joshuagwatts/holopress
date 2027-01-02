@@ -1,0 +1,92 @@
+{
+ "flat-logo-alpha-4": {
+  "w": 2732,
+  "h": 2048,
+  "size": 393060,
+  "hdr3": 33,
+  "trial": "id",
+  "sha": "949e7dfc6efb70a848e74944a4e05cbff070290bb315e62a84fa7b72adf0c0cc",
+  "file_sha": "51cd7acc2f98e0f0",
+  "ref_dec_cpu": 13.109
+ },
+ "screenshot-1": {
+  "w": 1080,
+  "h": 2280,
+  "size": 250478,
+  "hdr3": 33,
+  "trial": "lit",
+  "sha": "c17aa828dba746f00c8417edaa3c795b84389e11eede32cf30683f6610ebc9e5",
+  "file_sha": "b6eda09e545098d5",
+  "ref_dec_cpu": 7.89
+ },
+ "flat-logo-10": {
+  "w": 3000,
+  "h": 1200,
+  "size": 69254,
+  "hdr3": 33,
+  "trial": "id",
+  "sha": "b5c6eb1624fe3ff1a7b991434ed675bf40662e06dd3b47dbf113baf50604a5bc",
+  "file_sha": "0ad2b24f8c85c451",
+  "ref_dec_cpu": 6.804
+ },
+ "flat-art-1": {
+  "w": 1350,
+  "h": 1080,
+  "size": 340204,
+  "hdr3": 33,
+  "trial": "lit",
+  "sha": "5fb934752c1dcc0a467c5a4b02c217ccd4ac9735804f3824fd201364d21b058b",
+  "file_sha": "67c16ab5cbb50761",
+  "ref_dec_cpu": 6.618
+ },
+ "flat-ui-12": {
+  "w": 2000,
+  "h": 2000,
+  "size": 80014,
+  "hdr3": 33,
+  "trial": "id",
+  "sha": "6ab22a64c63d405c59ef854baf963053a5e89b7bd78bf9e39651a270577fa6d5",
+  "file_sha": "be44fa4117aae27c",
+  "ref_dec_cpu": 6.137
+ },
+ "flat-logo-3": {
+  "w": 1080,
+  "h": 1080,
+  "size": 22106,
+  "hdr3": 33,
+  "trial": "id",
+  "sha": "c9aacfa9ef1967e86165c9d6d251c8f922963b186468034858f7514b76381d94",
+  "file_sha": "1c92f24113ba7370",
+  "ref_dec_cpu": 2.024
+ },
+ "flat-art-13": {
+  "w": 1080,
+  "h": 707,
+  "size": 34340,
+  "hdr3": 33,
+  "trial": "lit",
+  "sha": "d9b136ab95fce72edb79925acfb8104acf06105d74da1da47c156f6ed95fa951",
+  "file_sha": "16b624b470807866",
+  "ref_dec_cpu": 1.525
+ },
+ "cathedral-nave-helix": {
+  "w": 480,
+  "h": 270,
+  "size": 57639,
+  "hdr3": 33,
+  "trial": "id",
+  "sha": "541ae540bf8387ff620cd4b0355c35490b82c994d6207714df0f290f6d19c903",
+  "file_sha": "cea71e5636aab302",
+  "ref_dec_cpu": 1.418
+ },
+ "flat-logo-5": {
+  "w": 2478,
+  "h": 290,
+  "size": 2990,
+  "hdr3": 33,
+  "trial": "id",
+  "sha": "3cce28185f18b38fb73c431ba7ff4a61bedfadf3c3f1aff24f302e40d57924f6",
+  "file_sha": "fda2eadaee434371",
+  "ref_dec_cpu": 1.144
+ }
+}

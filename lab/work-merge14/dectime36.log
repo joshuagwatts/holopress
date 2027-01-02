@@ -1,0 +1,19 @@
+encoded flat-art-1 310625
+encoded screenshot-1 240403
+encoded cathedral-nave-helix 54978
+0 flat-art-1 flatclose 9.129
+0 flat-art-1 merge14 6.995
+0 screenshot-1 flatclose 8.917
+0 screenshot-1 merge14 7.028
+0 cathedral-nave-helix flatclose 1.809
+0 cathedral-nave-helix merge14 1.363
+1 flat-art-1 flatclose 9.289
+1 flat-art-1 merge14 6.94
+1 screenshot-1 flatclose 8.707
+1 screenshot-1 merge14 6.811
+1 cathedral-nave-helix flatclose 1.841
+1 cathedral-nave-helix merge14 1.349
+flat-art-1 310625 9.209 6.968 ratio 0.757
+screenshot-1 240403 8.812 6.919 ratio 0.785
+cathedral-nave-helix 54978 1.825 1.356 ratio 0.743
+TOTAL median-sum 19.846 15.242 ratio 0.768

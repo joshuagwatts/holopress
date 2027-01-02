@@ -1,0 +1,66 @@
+[
+ {
+  "file": "ckpt_Afinal_raw.npz",
+  "step": 400,
+  "kind": "Araw",
+  "val12_qat": 2.7102935579088,
+  "clip1": 0.000995031992594401,
+  "clip2": 0.0008245944976806641
+ },
+ {
+  "file": "ckpt_Afinal_ema.npz",
+  "step": 400,
+  "kind": "Aema",
+  "val12_qat": 2.958429124620226,
+  "clip1": 0.0002512772878011068,
+  "clip2": 0.0002234617869059245
+ },
+ {
+  "file": "ckpt_B450_raw.npz",
+  "step": 450,
+  "kind": "raw",
+  "val12_qat": 2.7617987526787653
+ },
+ {
+  "file": "ckpt_B450_ema.npz",
+  "step": 450,
+  "kind": "ema",
+  "val12_qat": 2.9024569193522134
+ },
+ {
+  "file": "ckpt_B500_raw.npz",
+  "step": 500,
+  "kind": "raw",
+  "val12_qat": 2.7399248547024198
+ },
+ {
+  "file": "ckpt_B500_ema.npz",
+  "step": 500,
+  "kind": "ema",
+  "val12_qat": 2.820360395643446
+ },
+ {
+  "file": "ckpt_B550_raw.npz",
+  "step": 550,
+  "kind": "raw",
+  "val12_qat": 2.7270707024468317
+ },
+ {
+  "file": "ckpt_B550_ema.npz",
+  "step": 550,
+  "kind": "ema",
+  "val12_qat": 2.7545348273383246
+ },
+ {
+  "file": "ckpt_B600_raw.npz",
+  "step": 600,
+  "kind": "raw",
+  "val12_qat": 2.7257828182644315
+ },
+ {
+  "file": "ckpt_B600_ema.npz",
+  "step": 600,
+  "kind": "ema",
+  "val12_qat": 2.725085152520074
+ }
+]
