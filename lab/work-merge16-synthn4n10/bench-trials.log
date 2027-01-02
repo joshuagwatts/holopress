@@ -1,0 +1,35 @@
+flat-shapes inc 189 -> 189 None hdr 36 trial_cpu 1.574 PASS
+cathedral-deco-mandala inc 63170 -> 62977 synth-A9 hdr 37 trial_cpu 14.939 PASS
+cathedral-nave-coffer inc 57397 -> 57270 synth-A9 hdr 37 trial_cpu 14.041 PASS
+cathedral-nave-crypt inc 57343 -> 57247 synthn4-A7 hdr 38 trial_cpu 14.291 PASS
+cathedral-nave-curved inc 59151 -> 58988 synthn4-C9 hdr 38 trial_cpu 14.159 PASS
+cathedral-nave-helix inc 54978 -> 54797 synthn4-C9 hdr 38 trial_cpu 13.772 PASS
+cathedral-nave-mirror inc 51642 -> 51513 synth-A9 hdr 37 trial_cpu 14.0 PASS
+flat-logo-3 inc 21424 -> 21424 None hdr 36 trial_cpu 8.553 PASS
+screenshot-1 inc 240403 -> 240403 None hdr 36 trial_cpu 33.236 PASS
+flat-art-13 inc 32284 -> 32284 None hdr 36 trial_cpu 7.177 PASS
+flat-art-1 inc 310625 -> 309881 n4n10-F-fc-flat hdr 38 trial_cpu 31.166 PASS
+flat-logo-11 inc 7905 -> 7905 None hdr 36 trial_cpu 5.975 PASS
+flat-logo-10 inc 67281 -> 67243 n4n10-E-fc-helix hdr 38 trial_cpu 25.277 PASS
+flat-logo-5 inc 2947 -> 2947 None hdr 36 trial_cpu 4.153 PASS
+flat-logo-8 inc 2600 -> 2600 None hdr 36 trial_cpu 1.791 PASS
+flat-logo-7 inc 7302 -> 7299 n4n10-D-fc-scr hdr 38 trial_cpu 3.13 PASS
+flat-logo-alpha-2 inc 9480 -> 9480 None hdr 36 trial_cpu 6.284 PASS
+flat-ui-12 inc 74834 -> 74765 n4n10-A-tempgenT8 hdr 38 trial_cpu 30.765 PASS
+flat-logo-alpha-4 inc 385979 -> 385766 n4n10-E-fc-helix hdr 38 trial_cpu 65.871 PASS
+gated 19 measured 19 archive 32
+merge15 4344545 merge16sn 4342589 delta -1956 W/T/L 11 21 0 enc_cpu 2760.18 trial_cpu 310.15 dec_cpu 71.68 pass 19 / 19
+synth cumulative 4343741
+n4n10 cumulative 4342674
+synthn4 cumulative 4342589
+  win cathedral-deco-mandala 63170 -> 62977 synth-A9 hdr 37 dec 1.478 old_reject 1
+  win cathedral-nave-coffer 57397 -> 57270 synth-A9 hdr 37 dec 1.444 old_reject 1
+  win cathedral-nave-crypt 57343 -> 57247 synthn4-A7 hdr 38 dec 1.484 old_reject 1
+  win cathedral-nave-curved 59151 -> 58988 synthn4-C9 hdr 38 dec 1.488 old_reject 1
+  win cathedral-nave-helix 54978 -> 54797 synthn4-C9 hdr 38 dec 1.77 old_reject 1
+  win cathedral-nave-mirror 51642 -> 51513 synth-A9 hdr 37 dec 1.525 old_reject 1
+  win flat-art-1 310625 -> 309881 n4n10-F-fc-flat hdr 38 dec 8.223 old_reject 1
+  win flat-logo-10 67281 -> 67243 n4n10-E-fc-helix hdr 38 dec 7.423 old_reject 1
+  win flat-logo-7 7302 -> 7299 n4n10-D-fc-scr hdr 38 dec 0.877 old_reject 1
+  win flat-logo-alpha-4 385979 -> 385766 n4n10-E-fc-helix hdr 38 dec 17.378 old_reject 1
+  win flat-ui-12 74834 -> 74765 n4n10-A-tempgenT8 hdr 38 dec 7.06 old_reject 1

@@ -1,0 +1,46 @@
+PASS synth-A9 encode hdr
+PASS synth-A9 hostile SHA
+PASS synth-A9 merge15 clean-reject
+  synth-A9 55974
+PASS synth-C9 encode hdr
+PASS synth-C9 hostile SHA
+PASS synth-C9 merge15 clean-reject
+  synth-C9 54864
+PASS synth-A7 encode hdr
+PASS synth-A7 hostile SHA
+PASS synth-A7 merge15 clean-reject
+  synth-A7 56019
+PASS n4 encode hdr
+PASS n4 hostile SHA
+PASS n4 merge15 clean-reject
+  n4 56027
+PASS n10 encode hdr
+PASS n10 hostile SHA
+PASS n10 merge15 clean-reject
+  n10 56094
+PASS n4n10 encode hdr
+PASS n4n10 hostile SHA
+PASS n4n10 merge15 clean-reject
+  n4n10 56025
+PASS combined-A9n4n10 encode hdr
+PASS combined-A9n4n10 hostile SHA
+PASS combined-A9n4n10 merge15 clean-reject
+  combined-A9n4n10 55904
+PASS combined-C9n4n10 encode hdr
+PASS combined-C9n4n10 hostile SHA
+PASS combined-C9n4n10 merge15 clean-reject
+  combined-C9n4n10 54797
+PASS combined-A7n4n10 encode hdr
+PASS combined-A7n4n10 hostile SHA
+PASS combined-A7n4n10 merge15 clean-reject
+  combined-A7n4n10 55948
+PASS cfg13/14=0 byte-identical merge15
+PASS cfg14=4 decode reject
+PASS cfg13=12+cfg14=3 decode reject
+PASS 60 mutations no crash
+PASS synth flat 1x1 exact
+PASS synth rand 17x9 exact
+PASS synth grad 64x64 exact
+PASS synth alpha 33x65 exact
+PASS host merge15 byte-identical flat-shapes
+compat 36/36 PASS fails []

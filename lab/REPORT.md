@@ -1683,3 +1683,57 @@ fm4/cjxl crush us — prior linear-ramp gradient misled). Fast hash
 fail gradient-test-024 unreproduced under contention. Held-out verdict:
 graphics dominate, photo/alpha/gradient behind; 5–10% all fronts NOT
 achieved. Images local only; manifest/results pushed lab.
+
+## Gated trials O2/synthfeat/N4N10 round 2027-01-02z (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts. Base merge15 archive
+4,344,545 (merge14 4,345,848), archive 32 hash-exact hostile,
+never-worse each.
+(1) O2 per-tile64 predictor (work-o2, HP_O2=1 hdr37): KILL.
+4,344,462 (-83, -0.002%, 1W/31T/0L), enc +11.0%; oracle gain
+does not transfer, incumbent med+OLS+bias+mixer already captures
+it, switching disrupts adaptation. O10 rider not cheap in correct
+hosts, not faked. Compat 303/303 ASan 48/48.
+(2) Synth med3+prevres feature (work-synthfeat, HP_SYNTHFEAT=1):
+KEEP candidate. 4,343,741 (-804 vs merge15, 6W/26T/0L),
+cathedral six 343,681->342,877 (-0.234%), blend-final-pred
+mode9; prevres scaling carries, most discovery 18% already banked.
+Enc +14.7% cathedral (~+2% archive-equiv). Compat 48/48 ASan clean.
+(3) N4/N10 contexts (work-n4n10, HP_N4N10): N4 4,343,989 (-556),
+N10 4,343,927 (-618), combined 4,343,396 (-1,149, -0.026%,
+9W/23T/0L), enc +10.9%; realized ~2% of MI projection, most
+already banked. Flat-art-1 -745 combined. Compat 196/196 ASan clean.
+Note synthfeat/N4N10/O2 each use hdr37 independently -- merging
+needs renumber + combined re-bench, gains may overlap (helix/
+cathedral shared wins). 5-10% all fronts NOT achieved.
+Pushed github joshuagwatts/holopress lab/ for Grok
+(no corpus images/checkpoints/Kodak rows). Install/site Joshua go.
+
+## Merge16 synth+N4N10 combined round 2027-01-02aa (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts.
+(work-merge16-synthn4n10, HP_MERGE16SN=1; naming: concurrent
+work-merge16 held-out lane owns gradfix hdr39/photoalpha
+hdr40, this lane separate, no hdr collision.)
+Renumber: synthfeat keeps hdr37/ext7/cfg13; N4/N10
+hdr37->hdr38/ext8/cfg14 (bit0=N4 models 100/101, bit1=N10
+102/103, +1 header byte vs lane). Combined synth+N4 trials
+A9/C9/A7 cfg13+cfg14=3 hdr38 band-gated. Order synth ->
+N4N10 -> combined, exact abort, min-selection.
+Archive 32: 4,342,589 vs merge15 4,344,545 (-1,956,
+-0.045%, 11W/21T/0L never-worse), exact decomposition
+19 gated measured hostile SHA PASS + 13 gate-closed banked.
+Stages: synth 4,343,741 (-804, lane-exact), +N4N10
+4,342,674, +combined 4,342,589 (-85 cathedral extra;
+overlap ~zero vs lane sum -1,953). Cathedral six
+342,792 (-889 vs merge15); flat-art-1 309,881 (-0.33%
+fm4), helix 54,797 combined, screenshot unchanged.
+Trial CPU 310.15 (+12.7% archive enc, cross-session);
+fast untouched. Host smoke helix 54,797 + flat-logo-7
+7,299 hdr38 hostile PASS = decomposition sizes.
+Compat 36/36 (hdr37/38/combined exact, merge15
+clean-reject, cfg13/14=0 + host merge15 byte-identical,
+invalid rejects, 60 mutations), ASan/UBSan clean.
+5-10% all fronts NOT achieved. Next: combine with
+work-merge16 hdr39/40 + portfolio, trial CPU trim.
+Pushed github joshuagwatts/holopress lab/ for Grok
+(no corpus images/checkpoints/Kodak rows).
+Install/site Joshua go.

@@ -1,0 +1,5 @@
+72343525e5a832113172bbc394b8bdc6  holopress6.c
+41eafa5177e17be84be61a13ddb5bee1  bitmix.inc.c
+db462ebcdc52c304c2ceb2ccd9cca55e  harness.c
+8bd46b697bcbbcd9faf882d9430a293f  holopress6.merge15.c
+5175609facbd80accee222d6e4498905  bitmix.merge15.inc.c

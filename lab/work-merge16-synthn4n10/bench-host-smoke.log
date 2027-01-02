@@ -1,0 +1,6 @@
+/home/hatch/workspace/holopress/work-merge16-synthn4n10/bench.py:97: DeprecationWarning: This process (pid=1708) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+merge16sn-archive cathedral-nave-helix 54797 hdr 38 PASS cpu 77.051 wall 379.292
+merge16sn-archive flat-logo-7 7299 hdr 38 PASS cpu 31.178 wall 170.418
+rows 2 pass 2
+merge16sn-archive items 2 size 62096 enc_cpu 108.23 dec_cpu 2.03 pass 2
