@@ -1,0 +1,23 @@
+train imgs 600 val imgs 40
+causality audit synthetic: PASS (7 positions + current-G)
+causality audit val0: PASS (7 positions + current-G)
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+blockwise==trunk_image flat: PASS
+blockwise==trunk_image noise: PASS
+blockwise==trunk_image tiny1x1: PASS
+blockwise==trunk_image tiny1x7: PASS
+blockwise==trunk_image tiny7x1: PASS
+blockwise==trunk_image val0_c256: PASS
+blockwise==trunk_image val1_c256: PASS
+train imgs 600 val imgs 40
+train imgs 600 val imgs 40
+C eval==Python eval palette64: PASS none 4.1749 exact 3.1513 bpsp
+C eval==Python eval noise48: PASS none 9.7726 exact 9.7728 bpsp
+C eval==Python eval val0_64: PASS none 3.4685 exact 3.4169 bpsp
+C eval==Python eval val1_64: PASS none 1.1347 exact 0.9673 bpsp
+roundtrip 16x16: sha_exact=True G/R 226+107B B 31B stats {'applied': 252, 'hits': 252, 'applied_frac': 0.984375, 'hit_rate': 1.0, 'mean_nv_applied': 1.0, 'distinct_keys': 4, 'overflow_keys': 0}
+train imgs 600 val imgs 40
+roundtrip 12x12: sha_exact=True G/R 111+68B B 80B stats {'applied': 13, 'hits': 5, 'applied_frac': 0.09027777777777778, 'hit_rate': 0.38461538461538464, 'mean_nv_applied': 1.1538461538461537, 'distinct_keys': 131, 'overflow_keys': 0}
+roundtrip 11x9: sha_exact=True G/R 119+128B B 142B stats {'applied': 0, 'hits': 0, 'applied_frac': 0.0, 'hit_rate': None, 'mean_nv_applied': None, 'distinct_keys': 99, 'overflow_keys': 0}
+ALL TESTS PASS

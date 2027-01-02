@@ -1638,3 +1638,32 @@ capture part. 5-10% all fronts NOT achieved.
 Pushed github joshuagwatts/holopress lab/ for Grok
 (no corpus images/checkpoints/Kodak rows).
 Install/site Joshua go.
+
+## Merge15 tempgen full-32 + learned longer phase-A round 2027-01-01y (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts.
+(1) Merge15 (work-merge15, HP_MERGE15=1 implies tempgen
+implies merge14, no format change): FULL archive 32
+4,344,545 vs merge14 4,345,848 (-1,303, -0.030%,
+7W/25T/0L never-worse), SHA-256 hostile PASS 32/32;
+fast 34 5,967,301 byte-identical 34/34, PASS 34/34.
+Cathedral six 343,681 (was 344,380); holes unchanged
+flat 310,625 (-0.09% fm4), screenshot 240,403 (-0.95%),
+helix 54,978 (-0.28%). Enc_cpu archive +1.82%
+indicative cross-session, dec +0.16%. Compat 155/155,
+ASan/UBSan clean 420 mutations, regen md5-stable,
+plain/merge14 byte-identical.
+(2) Learned longer phase-A (work-learn9, NOT merged):
+pre-committed, Kodak not evaluated, causal only.
+1000-step phase-A + post-hoc raw cal, QAT/EMA dropped:
+G1 FAIL val28 c256 int switched 2.8895 vs <=2.80
+(sets-off 3.0639 vs <=2.97), +0.071 worse than learn8
+best causal 2.8184 -- longer as configured is a
+regression, killed. Set gain 0.1744 exact 28/28 PASS.
+Mechanism: stretched cosine held lr high, blowout
+@450, stability binds not step count. Next: learn8
+400-step schedule + low-lr float continuation.
+5-10% all fronts NOT achieved. Next: low-lr learned
+continuation, archive enc scout, Joshua eye/test.
+Pushed github joshuagwatts/holopress lab/ for Grok
+(no corpus images/checkpoints/Kodak rows).
+Install/site Joshua go.

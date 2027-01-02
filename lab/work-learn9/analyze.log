@@ -1,0 +1,50 @@
+selected {'file': 'ckpt_A700_raw.npz', 'step': 700, 'kind': 'Araw', 'val12_float': 2.7941034105088978, 'val12_qat': 2.7831219567192926, 'clip1': 0.0009888966878255209, 'clip2': 0.0007174968719482422, 'sa1': 0.0851188376545906, 'sa2_min': 0.019090205430984497, 'sa2_med': 0.2633354663848877, 'sa2_max': 1.08933687210083}
+candidates:
+  {'file': 'ckpt_A500_raw.npz', 'step': 500, 'kind': 'Araw', 'val12_float': 2.7639199362860785, 'val12_qat': 2.7894870969984265, 'clip1': 0.000986655553181966, 'clip2': 0.0007120609283447265, 'sa1': 0.07846647500991821, 'sa2_min': 0.016045300289988518, 'sa2_med': 0.21461337804794312, 'sa2_max': 0.9112167358398438}
+  {'file': 'ckpt_A550_raw.npz', 'step': 550, 'kind': 'Araw', 'val12_float': 2.8302686479356556, 'val12_qat': 2.8697485393948026, 'clip1': 0.0009731610616048178, 'clip2': 0.0007265249888102213, 'sa1': 0.08141129463911057, 'sa2_min': 0.017299065366387367, 'sa2_med': 0.23594045639038086, 'sa2_max': 0.988872766494751}
+  {'file': 'ckpt_A600_raw.npz', 'step': 600, 'kind': 'Araw', 'val12_float': 2.821730719672309, 'val12_qat': 2.876983642578125, 'clip1': 0.0009634017944335936, 'clip2': 0.0007244269053141277, 'sa1': 0.08201497793197632, 'sa2_min': 0.017692837864160538, 'sa2_med': 0.24306777119636536, 'sa2_max': 1.018842339515686}
+  {'file': 'ckpt_A650_raw.npz', 'step': 650, 'kind': 'Araw', 'val12_float': 2.8173851437038846, 'val12_qat': 2.845460361904568, 'clip1': 0.0009929815928141276, 'clip2': 0.0007065296173095703, 'sa1': 0.08408653736114502, 'sa2_min': 0.018600407987833023, 'sa2_med': 0.25611788034439087, 'sa2_max': 1.0646307468414307}
+  {'file': 'ckpt_A700_raw.npz', 'step': 700, 'kind': 'Araw', 'val12_float': 2.7941034105088978, 'val12_qat': 2.7831219567192926, 'clip1': 0.0009888966878255209, 'clip2': 0.0007174968719482422, 'sa1': 0.0851188376545906, 'sa2_min': 0.019090205430984497, 'sa2_med': 0.2633354663848877, 'sa2_max': 1.08933687210083}
+  {'file': 'ckpt_A750_raw.npz', 'step': 750, 'kind': 'Araw', 'val12_float': 2.7906980514526367, 'val12_qat': 2.796263270907932, 'clip1': 0.0009775956471761067, 'clip2': 0.0007124582926432291, 'sa1': 0.08769896626472473, 'sa2_min': 0.020252348855137825, 'sa2_med': 0.28034505248069763, 'sa2_max': 1.1453174352645874}
+  {'file': 'ckpt_A800_raw.npz', 'step': 800, 'kind': 'Araw', 'val12_float': 2.796825726826986, 'val12_qat': 2.814922650655111, 'clip1': 0.000983095169067383, 'clip2': 0.0006972312927246094, 'sa1': 0.09019068628549576, 'sa2_min': 0.02132866159081459, 'sa2_med': 0.29581353068351746, 'sa2_max': 1.1917153596878052}
+  {'file': 'ckpt_A850_raw.npz', 'step': 850, 'kind': 'Araw', 'val12_float': 2.8165837393866644, 'val12_qat': 2.8583705690171985, 'clip1': 0.0009813308715820312, 'clip2': 0.0007094860076904296, 'sa1': 0.09159120172262192, 'sa2_min': 0.021946050226688385, 'sa2_med': 0.3048863410949707, 'sa2_max': 1.2189486026763916}
+  {'file': 'ckpt_A900_raw.npz', 'step': 900, 'kind': 'Araw', 'val12_float': 2.7806949615478516, 'val12_qat': 2.7931638293796115, 'clip1': 0.0009882926940917968, 'clip2': 0.0007117907206217448, 'sa1': 0.09270771592855453, 'sa2_min': 0.022428002208471298, 'sa2_med': 0.3118746280670166, 'sa2_max': 1.23866605758667}
+  {'file': 'ckpt_A950_raw.npz', 'step': 950, 'kind': 'Araw', 'val12_float': 2.808421982659234, 'val12_qat': 2.8102826012505426, 'clip1': 0.0009994029998779295, 'clip2': 0.0006880601247151692, 'sa1': 0.09380526095628738, 'sa2_min': 0.022920172661542892, 'sa2_med': 0.31917858123779297, 'sa2_max': 1.2595189809799194}
+  {'file': 'ckpt_A1000_raw.npz', 'step': 1000, 'kind': 'Araw', 'val12_float': 2.7771530151367188, 'val12_qat': 2.812954796685113, 'clip1': 0.0010027090708414714, 'clip2': 0.0006789366404215494, 'sa1': 0.09462595731019974, 'sa2_min': 0.02327766828238964, 'sa2_med': 0.32434219121932983, 'sa2_max': 1.2739028930664062}
+hist:
+  {'step': 50, 'phase': 'A', 'elapsed_s': 94.9, 'val12_float_raw': 3.045068105061849, 'lr': 0.0013988485520628783}
+  {'step': 100, 'phase': 'A', 'elapsed_s': 184.8, 'val12_float_raw': 2.7705842124091253, 'lr': 0.001383628922975821}
+  {'step': 150, 'phase': 'A', 'elapsed_s': 274.8, 'val12_float_raw': 2.7408772574530706, 'lr': 0.001351104093591862}
+  {'step': 200, 'phase': 'A', 'elapsed_s': 370.1, 'val12_float_raw': 2.7184440824720593, 'lr': 0.0013021286402399137}
+  {'step': 250, 'phase': 'A', 'elapsed_s': 457.9, 'val12_float_raw': 2.7214889526367188, 'lr': 0.0012379893725335857}
+  {'step': 300, 'phase': 'A', 'elapsed_s': 545.1, 'val12_float_raw': 2.7831076516045465, 'lr': 0.0011603715229852006}
+  {'step': 350, 'phase': 'A', 'elapsed_s': 630.6, 'val12_float_raw': 2.7595026228162975, 'lr': 0.0010713144682242886}
+  {'step': 400, 'phase': 'A', 'elapsed_s': 718.0, 'val12_float_raw': 2.814917246500651, 'lr': 0.0009731581452270861}
+  {'step': 450, 'phase': 'A', 'elapsed_s': 806.2, 'val12_float_raw': 2.8943681716918945, 'lr': 0.0008684815704482593}
+  {'step': 500, 'phase': 'A', 'elapsed_s': 1029.5, 'val12_float_raw': 2.7639199362860785, 'lr': 0.0007600350772390324, 'candidate_file': 'ckpt_A500_raw.npz'}
+  {'step': 550, 'phase': 'A', 'elapsed_s': 1449.3, 'val12_float_raw': 2.8302686479356556, 'lr': 0.0006506680519852977, 'candidate_file': 'ckpt_A550_raw.npz'}
+  {'step': 600, 'phase': 'A', 'elapsed_s': 1848.5, 'val12_float_raw': 2.821730719672309, 'lr': 0.0005432540676685467, 'candidate_file': 'ckpt_A600_raw.npz'}
+  {'step': 650, 'phase': 'A', 'elapsed_s': 2280.8, 'val12_float_raw': 2.8173851437038846, 'lr': 0.0004406153819340877, 'candidate_file': 'ckpt_A650_raw.npz'}
+  {'step': 700, 'phase': 'A', 'elapsed_s': 2542.2, 'val12_float_raw': 2.7941034105088978, 'lr': 0.0003454487834483226, 'candidate_file': 'ckpt_A700_raw.npz'}
+  {'step': 750, 'phase': 'A', 'elapsed_s': 2679.7, 'val12_float_raw': 2.7906980514526367, 'lr': 0.00026025473490112175, 'candidate_file': 'ckpt_A750_raw.npz'}
+  {'step': 800, 'phase': 'A', 'elapsed_s': 2803.0, 'val12_float_raw': 2.796825726826986, 'lr': 0.0001872716743913657, 'candidate_file': 'ckpt_A800_raw.npz'}
+  {'step': 850, 'phase': 'A', 'elapsed_s': 119.1, 'val12_float_raw': 2.8165837393866644, 'lr': 0.0001284172013993437, 'candidate_file': 'ckpt_A850_raw.npz'}
+  {'step': 900, 'phase': 'A', 'elapsed_s': 251.1, 'val12_float_raw': 2.7806949615478516, 'lr': 8.523769266006769e-05, 'candidate_file': 'ckpt_A900_raw.npz'}
+  {'step': 950, 'phase': 'A', 'elapsed_s': 377.0, 'val12_float_raw': 2.808421982659234, 'lr': 5.886767175941149e-05, 'candidate_file': 'ckpt_A950_raw.npz'}
+  {'step': 1000, 'phase': 'A', 'elapsed_s': 508.1, 'val12_float_raw': 2.7771530151367188, 'lr': 5e-05, 'candidate_file': 'ckpt_A1000_raw.npz'}
+gn window [801, 1000] median 49.052 p95 98.149 max 157.172 clip_frac 1.000
+val28 c256 px 1835008 none 3.063916 exact 2.889532 coarse 3.023689 switched 2.889532
+  gain 0.174384 modes {'none': 0, 'exact': 28, 'coarse': 0} applied 0.8350 hit 0.7485 keys 9391.8 coarse_applied 0.7882 coarse_hit 0.6881 coarse_keys 3651.4
+  bits_ch [1.421765, 0.848656, 0.793494]
+val28 c512 px 7310336 none 2.892024 exact 2.672072 coarse 2.857021 switched 2.672072
+  gain 0.219951 modes {'none': 0, 'exact': 28, 'coarse': 0} applied 0.9023 hit 0.8098 keys 15850.1 coarse_applied 0.5886 coarse_hit 0.7564 coarse_keys 5259.1
+  bits_ch [1.357704, 0.787697, 0.746623]
+bridge float 3.098933 qatsim 3.099977 tax_vs_float -0.035017 int_vs_qatsim -0.036061 qatsim-float +0.001044
+G1 switched<=2.80 False 0.089532 sets-off<=2.97 False 0.093916
+G2 switched<learn8 False sets-off<learn8 False delta_switched 0.071172 delta_sets_off 0.07061
+G3(i) selected val12 QAT-sim 2.783122 - float 2.794103 = -0.010981 <=+0.020 True clip1 0.000989 clip2 0.000717
+G3(ii) int-qatsim<=+0.020 True -0.036061
+G4 gain>=0.12 True exact>=24/28 True
+G5 raw float: n=20 worst excursion +0.175924 at step 450 (FAIL) min 2.718444 at 200
+side info {'weights_int8': 18816, 'biases_q12_int32': 1040, 'multipliers': 2105, 'decay_extra_lin': 50, 'sig_lut_uint32': 8196, 'trunk_total_excl_sig': 22011, 'trunk_total_incl_sig': 30207}
+sa1 scalar 0.0851188376545906 sa2 min/med/max [0.019090205430984497, 0.2633354663848877, 1.08933687210083]

@@ -1,0 +1,5 @@
+8bd46b697bcbbcd9faf882d9430a293f  holopress6.c
+5175609facbd80accee222d6e4498905  bitmix.inc.c
+80c6954064934ce4a6e10cc95cf71b71  harness.c
+17343fe8072e5474d6ac976100a07f70  hp6merge15
+3993d02a5cdef7daaa775ae254e6d211  bmh

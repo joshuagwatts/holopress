@@ -1,0 +1,11 @@
+cathedral-nave-helix 13,15,191,64,73,226,42,155,241,31,61,27 54978 PASS
+flat-shapes 2,15,253,0,9,64,36,159,248,191,29,255 201 PASS
+flat-shapes 0,207,255,0,9,160,42,143,40,18,1,26 238 PASS
+flat-shapes 0,15,255,0,9,64,36,159,248,255,31,15 211 PASS
+cathedral-nave-helix 0,15,255,0,9,64,36,159,248,130,31,0 74964 PASS
+asan_resume case 4 bad 0
+flat-shapes 13,15,255,0,201,66,42,239,241,27,0,59 191 PASS
+asan_resume case 5 bad 0
+flat-shapes 1,15,255,0,9,224,42,239,40,19,0,27 184 PASS
+asan_resume case 6 bad 0
+asan bad_total 0 (cases 1-4 sequential run, case 4 mutations + case 5 encode/decode in asan-partial-pre-restart.log, cases 5-7 via asan_resume.py after VM restarts)

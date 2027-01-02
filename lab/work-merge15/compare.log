@@ -1,0 +1,33 @@
+merge15-archive 32 size 4344545 enc_cpu 2450.03 dec_cpu 67.33 pass 32 maxrss_kb 836704
+merge14-archive 32 size 4345848 enc_cpu 2406.21 dec_cpu 67.23 pass 32 maxrss_kb 838216
+ vs merge14: W/T/L 7 25 0 size+file_sha identical 25 / 32
+flatclose-archive 32 size 4345848 enc_cpu 2713.86 dec_cpu 84.47 pass 32 maxrss_kb 836644
+ vs flatclose: W/T/L 7 25 0 size+file_sha identical 25 / 32
+merge13-archive 32 size 4352335 enc_cpu 2422.88 dec_cpu 83.29 pass 32 maxrss_kb 837880
+ vs merge13: W/T/L 18 14 0 size+file_sha identical 14 / 32
+merge15-fast 34 size 5967301 enc_cpu 624.58 dec_cpu 38.63 pass 34 maxrss_kb 1307500
+merge14-fast 34 size 5967301 enc_cpu 626.08 dec_cpu 39.11 pass 34 maxrss_kb 1263444
+ vs merge14: W/T/L 0 34 0 size+file_sha identical 34 / 34
+merge13-fast 34 size 5967301 enc_cpu 622.6 dec_cpu 46.06 pass 34 maxrss_kb 1195604
+ vs merge13: W/T/L 0 34 0 size+file_sha identical 34 / 34
+
+deltas archive vs merge14 (nonzero):
+  cathedral-deco-mandala 63336 -> 63170 (-166) hdr36
+  cathedral-nave-coffer 57583 -> 57397 (-186) hdr36
+  cathedral-nave-crypt 57477 -> 57343 (-134) hdr36
+  cathedral-nave-mirror 51855 -> 51642 (-213) hdr36
+  flat-art-13 32726 -> 32284 (-442) hdr36
+  flat-logo-11 7925 -> 7905 (-20) hdr36
+  flat-ui-12 74976 -> 74834 (-142) hdr36
+cathedral items 6 ['cathedral-deco-mandala', 'cathedral-nave-coffer', 'cathedral-nave-crypt', 'cathedral-nave-curved', 'cathedral-nave-helix', 'cathedral-nave-mirror']
+cathedral six merge15 343681 merge14 344380
+hole flat-art-1 merge15 310625 hdr36 merge14 310625
+hole screenshot-1 merge15 240403 hdr36 merge14 240403
+hole cathedral-nave-helix merge15 54978 hdr36 merge14 54978
+
+deltas fast vs merge14 (nonzero):
+cathedral items 6 ['cathedral-deco-mandala', 'cathedral-nave-coffer', 'cathedral-nave-crypt', 'cathedral-nave-curved', 'cathedral-nave-helix', 'cathedral-nave-mirror']
+cathedral six merge15 360066 merge14 360066
+hole flat-art-1 merge15 340204 hdr33 merge14 340204
+hole screenshot-1 merge15 250478 hdr33 merge14 250478
+hole cathedral-nave-helix merge15 57639 hdr33 merge14 57639

@@ -1,0 +1,141 @@
+train imgs 600 val imgs 40
+val12 px 786432
+init val12 causal float 4.066033045450847 params 19126 macs/px 18828
+step 1/1000 A train_ema 4.0138 gn 1.272 lr 4.37e-05 15s
+step 10/1000 A train_ema 4.1639 gn 2.641 lr 4.38e-04 30s
+step 20/1000 A train_ema 4.0373 gn 0.931 lr 8.75e-04 46s
+step 30/1000 A train_ema 3.8949 gn 1.005 lr 1.31e-03 62s
+step 40/1000 A train_ema 3.8883 gn 0.518 lr 1.40e-03 78s
+step 50/1000 A train_ema 3.7142 gn 1.465 lr 1.40e-03 95s
+CKPT {"step": 50, "phase": "A", "elapsed_s": 94.9, "val12_float_raw": 3.045068105061849, "lr": 0.0013988485520628783}
+step 60/1000 A train_ema 3.5752 gn 0.541 lr 1.40e-03 119s
+step 70/1000 A train_ema 3.5789 gn 0.686 lr 1.39e-03 135s
+step 80/1000 A train_ema 3.4985 gn 0.912 lr 1.39e-03 152s
+step 90/1000 A train_ema 3.4113 gn 0.994 lr 1.39e-03 168s
+step 100/1000 A train_ema 3.4573 gn 0.536 lr 1.38e-03 185s
+CKPT {"step": 100, "phase": "A", "elapsed_s": 184.8, "val12_float_raw": 2.7705842124091253, "lr": 0.001383628922975821}
+step 110/1000 A train_ema 3.4795 gn 0.286 lr 1.38e-03 209s
+step 120/1000 A train_ema 3.4294 gn 0.290 lr 1.37e-03 226s
+step 130/1000 A train_ema 3.4898 gn 0.523 lr 1.37e-03 242s
+step 140/1000 A train_ema 3.4784 gn 0.652 lr 1.36e-03 258s
+step 150/1000 A train_ema 3.4467 gn 0.405 lr 1.35e-03 275s
+CKPT {"step": 150, "phase": "A", "elapsed_s": 274.8, "val12_float_raw": 2.7408772574530706, "lr": 0.001351104093591862}
+step 160/1000 A train_ema 3.2878 gn 1.276 lr 1.34e-03 300s
+step 170/1000 A train_ema 3.3033 gn 0.664 lr 1.33e-03 320s
+step 180/1000 A train_ema 3.2599 gn 1.027 lr 1.32e-03 337s
+step 190/1000 A train_ema 3.3543 gn 1.190 lr 1.31e-03 354s
+step 200/1000 A train_ema 3.3525 gn 1.822 lr 1.30e-03 370s
+CKPT {"step": 200, "phase": "A", "elapsed_s": 370.1, "val12_float_raw": 2.7184440824720593, "lr": 0.0013021286402399137}
+step 210/1000 A train_ema 3.3245 gn 3.357 lr 1.29e-03 394s
+step 220/1000 A train_ema 3.1797 gn 2.991 lr 1.28e-03 410s
+step 230/1000 A train_ema 3.2343 gn 10.328 lr 1.27e-03 426s
+step 240/1000 A train_ema 3.3077 gn 3.621 lr 1.25e-03 442s
+step 250/1000 A train_ema 3.3543 gn 5.046 lr 1.24e-03 458s
+CKPT {"step": 250, "phase": "A", "elapsed_s": 457.9, "val12_float_raw": 2.7214889526367188, "lr": 0.0012379893725335857}
+step 260/1000 A train_ema 3.2392 gn 7.661 lr 1.22e-03 481s
+step 270/1000 A train_ema 3.2981 gn 13.297 lr 1.21e-03 496s
+step 280/1000 A train_ema 3.3229 gn 13.272 lr 1.19e-03 512s
+step 290/1000 A train_ema 3.4083 gn 41.386 lr 1.18e-03 530s
+step 300/1000 A train_ema 3.3971 gn 19.538 lr 1.16e-03 545s
+CKPT {"step": 300, "phase": "A", "elapsed_s": 545.1, "val12_float_raw": 2.7831076516045465, "lr": 0.0011603715229852006}
+step 310/1000 A train_ema 3.4004 gn 19.073 lr 1.14e-03 568s
+step 320/1000 A train_ema 3.4832 gn 10.206 lr 1.13e-03 584s
+step 330/1000 A train_ema 3.3793 gn 11.847 lr 1.11e-03 599s
+step 340/1000 A train_ema 3.3511 gn 28.856 lr 1.09e-03 615s
+step 350/1000 A train_ema 3.3575 gn 40.126 lr 1.07e-03 631s
+CKPT {"step": 350, "phase": "A", "elapsed_s": 630.6, "val12_float_raw": 2.7595026228162975, "lr": 0.0010713144682242886}
+step 360/1000 A train_ema 3.3317 gn 34.324 lr 1.05e-03 655s
+step 370/1000 A train_ema 3.3842 gn 17.632 lr 1.03e-03 670s
+step 380/1000 A train_ema 3.4700 gn 39.514 lr 1.01e-03 687s
+step 390/1000 A train_ema 3.3879 gn 28.302 lr 9.93e-04 703s
+step 400/1000 A train_ema 3.4097 gn 70.601 lr 9.73e-04 718s
+CKPT {"step": 400, "phase": "A", "elapsed_s": 718.0, "val12_float_raw": 2.814917246500651, "lr": 0.0009731581452270861}
+step 410/1000 A train_ema 3.4000 gn 24.234 lr 9.53e-04 742s
+step 420/1000 A train_ema 3.4309 gn 20.655 lr 9.32e-04 758s
+step 430/1000 A train_ema 3.3064 gn 32.013 lr 9.11e-04 774s
+step 440/1000 A train_ema 3.3288 gn 17.940 lr 8.90e-04 790s
+step 450/1000 A train_ema 3.4662 gn 60.763 lr 8.68e-04 806s
+CKPT {"step": 450, "phase": "A", "elapsed_s": 806.2, "val12_float_raw": 2.8943681716918945, "lr": 0.0008684815704482593}
+step 460/1000 A train_ema 3.3842 gn 53.136 lr 8.47e-04 831s
+step 470/1000 A train_ema 3.3049 gn 31.104 lr 8.25e-04 847s
+step 480/1000 A train_ema 3.4070 gn 49.862 lr 8.04e-04 887s
+step 490/1000 A train_ema 3.4189 gn 46.277 lr 7.82e-04 975s
+step 500/1000 A train_ema 3.4527 gn 74.357 lr 7.60e-04 1029s
+CKPT {"step": 500, "phase": "A", "elapsed_s": 1029.5, "val12_float_raw": 2.7639199362860785, "lr": 0.0007600350772390324, "candidate_file": "ckpt_A500_raw.npz"}
+step 510/1000 A train_ema 3.3857 gn 91.599 lr 7.38e-04 1137s
+step 520/1000 A train_ema 3.4175 gn 71.295 lr 7.16e-04 1215s
+step 530/1000 A train_ema 3.3653 gn 80.714 lr 6.94e-04 1289s
+step 540/1000 A train_ema 3.3887 gn 58.651 lr 6.72e-04 1370s
+step 550/1000 A train_ema 3.3854 gn 29.152 lr 6.51e-04 1449s
+CKPT {"step": 550, "phase": "A", "elapsed_s": 1449.3, "val12_float_raw": 2.8302686479356556, "lr": 0.0006506680519852977, "candidate_file": "ckpt_A550_raw.npz"}
+step 560/1000 A train_ema 3.4409 gn 70.756 lr 6.29e-04 1557s
+step 570/1000 A train_ema 3.4025 gn 96.420 lr 6.07e-04 1618s
+step 580/1000 A train_ema 3.3710 gn 33.798 lr 5.86e-04 1680s
+step 590/1000 A train_ema 3.3889 gn 25.648 lr 5.64e-04 1758s
+step 600/1000 A train_ema 3.3556 gn 60.348 lr 5.43e-04 1849s
+CKPT {"step": 600, "phase": "A", "elapsed_s": 1848.5, "val12_float_raw": 2.821730719672309, "lr": 0.0005432540676685467, "candidate_file": "ckpt_A600_raw.npz"}
+step 610/1000 A train_ema 3.2845 gn 51.902 lr 5.22e-04 1958s
+step 620/1000 A train_ema 3.3626 gn 57.031 lr 5.01e-04 2026s
+step 630/1000 A train_ema 3.3545 gn 65.338 lr 4.81e-04 2106s
+step 640/1000 A train_ema 3.3655 gn 32.822 lr 4.61e-04 2197s
+step 650/1000 A train_ema 3.4144 gn 80.982 lr 4.41e-04 2281s
+CKPT {"step": 650, "phase": "A", "elapsed_s": 2280.8, "val12_float_raw": 2.8173851437038846, "lr": 0.0004406153819340877, "candidate_file": "ckpt_A650_raw.npz"}
+step 660/1000 A train_ema 3.4450 gn 78.559 lr 4.21e-04 2368s
+step 670/1000 A train_ema 3.5853 gn 64.455 lr 4.02e-04 2431s
+step 680/1000 A train_ema 3.5661 gn 74.390 lr 3.82e-04 2497s
+step 690/1000 A train_ema 3.4413 gn 56.264 lr 3.64e-04 2520s
+step 700/1000 A train_ema 3.4661 gn 30.374 lr 3.45e-04 2542s
+CKPT {"step": 700, "phase": "A", "elapsed_s": 2542.2, "val12_float_raw": 2.7941034105088978, "lr": 0.0003454487834483226, "candidate_file": "ckpt_A700_raw.npz"}
+step 710/1000 A train_ema 3.4712 gn 39.576 lr 3.28e-04 2589s
+step 720/1000 A train_ema 3.3376 gn 57.813 lr 3.10e-04 2611s
+step 730/1000 A train_ema 3.2629 gn 41.779 lr 2.93e-04 2634s
+step 740/1000 A train_ema 3.2873 gn 42.930 lr 2.76e-04 2656s
+step 750/1000 A train_ema 3.2646 gn 123.390 lr 2.60e-04 2680s
+CKPT {"step": 750, "phase": "A", "elapsed_s": 2679.7, "val12_float_raw": 2.7906980514526367, "lr": 0.00026025473490112175, "candidate_file": "ckpt_A750_raw.npz"}
+step 760/1000 A train_ema 3.2889 gn 51.826 lr 2.45e-04 2714s
+step 770/1000 A train_ema 3.3844 gn 31.382 lr 2.29e-04 2738s
+step 780/1000 A train_ema 3.4462 gn 35.417 lr 2.15e-04 2760s
+step 790/1000 A train_ema 3.4494 gn 47.612 lr 2.01e-04 2781s
+step 800/1000 A train_ema 3.4245 gn 37.906 lr 1.87e-04 2803s
+CKPT {"step": 800, "phase": "A", "elapsed_s": 2803.0, "val12_float_raw": 2.796825726826986, "lr": 0.0001872716743913657, "candidate_file": "ckpt_A800_raw.npz"}
+train imgs 600 val imgs 40
+val12 px 786432
+resumed at 800
+step 801/1000 A train_ema 3.5189 gn 36.624 lr 1.86e-04 2s
+step 810/1000 A train_ema 3.2628 gn 23.991 lr 1.74e-04 24s
+step 820/1000 A train_ema 3.4177 gn 22.678 lr 1.62e-04 48s
+step 830/1000 A train_ema 3.3405 gn 90.560 lr 1.50e-04 72s
+step 840/1000 A train_ema 3.4054 gn 20.506 lr 1.39e-04 96s
+step 850/1000 A train_ema 3.2773 gn 92.877 lr 1.28e-04 119s
+CKPT {"step": 850, "phase": "A", "elapsed_s": 119.1, "val12_float_raw": 2.8165837393866644, "lr": 0.0001284172013993437, "candidate_file": "ckpt_A850_raw.npz"}
+step 860/1000 A train_ema 3.5207 gn 28.413 lr 1.18e-04 160s
+step 870/1000 A train_ema 3.5407 gn 97.150 lr 1.09e-04 183s
+step 880/1000 A train_ema 3.4037 gn 39.449 lr 1.01e-04 206s
+step 890/1000 A train_ema 3.3616 gn 24.998 lr 9.26e-05 228s
+step 900/1000 A train_ema 3.4453 gn 18.194 lr 8.52e-05 251s
+CKPT {"step": 900, "phase": "A", "elapsed_s": 251.1, "val12_float_raw": 2.7806949615478516, "lr": 8.523769266006769e-05, "candidate_file": "ckpt_A900_raw.npz"}
+step 910/1000 A train_ema 3.4131 gn 51.724 lr 7.86e-05 285s
+step 920/1000 A train_ema 3.3857 gn 26.928 lr 7.26e-05 308s
+step 930/1000 A train_ema 3.2915 gn 79.935 lr 6.73e-05 331s
+step 940/1000 A train_ema 3.2178 gn 29.178 lr 6.28e-05 354s
+step 950/1000 A train_ema 3.4320 gn 23.311 lr 5.89e-05 377s
+CKPT {"step": 950, "phase": "A", "elapsed_s": 377.0, "val12_float_raw": 2.808421982659234, "lr": 5.886767175941149e-05, "candidate_file": "ckpt_A950_raw.npz"}
+step 960/1000 A train_ema 3.4482 gn 26.696 lr 5.57e-05 414s
+step 970/1000 A train_ema 3.4369 gn 63.585 lr 5.32e-05 437s
+step 980/1000 A train_ema 3.4468 gn 26.900 lr 5.14e-05 461s
+step 990/1000 A train_ema 3.3414 gn 46.439 lr 5.04e-05 485s
+step 1000/1000 A train_ema 3.3433 gn 47.515 lr 5.00e-05 508s
+CKPT {"step": 1000, "phase": "A", "elapsed_s": 508.1, "val12_float_raw": 2.7771530151367188, "lr": 5e-05, "candidate_file": "ckpt_A1000_raw.npz"}
+CAND {"file": "ckpt_A500_raw.npz", "step": 500, "kind": "Araw", "val12_float": 2.7639199362860785, "val12_qat": 2.7894870969984265, "clip1": 0.000986655553181966, "clip2": 0.0007120609283447265, "sa1": 0.07846647500991821, "sa2_min": 0.016045300289988518, "sa2_med": 0.21461337804794312, "sa2_max": 0.9112167358398438}
+CAND {"file": "ckpt_A550_raw.npz", "step": 550, "kind": "Araw", "val12_float": 2.8302686479356556, "val12_qat": 2.8697485393948026, "clip1": 0.0009731610616048178, "clip2": 0.0007265249888102213, "sa1": 0.08141129463911057, "sa2_min": 0.017299065366387367, "sa2_med": 0.23594045639038086, "sa2_max": 0.988872766494751}
+CAND {"file": "ckpt_A600_raw.npz", "step": 600, "kind": "Araw", "val12_float": 2.821730719672309, "val12_qat": 2.876983642578125, "clip1": 0.0009634017944335936, "clip2": 0.0007244269053141277, "sa1": 0.08201497793197632, "sa2_min": 0.017692837864160538, "sa2_med": 0.24306777119636536, "sa2_max": 1.018842339515686}
+CAND {"file": "ckpt_A650_raw.npz", "step": 650, "kind": "Araw", "val12_float": 2.8173851437038846, "val12_qat": 2.845460361904568, "clip1": 0.0009929815928141276, "clip2": 0.0007065296173095703, "sa1": 0.08408653736114502, "sa2_min": 0.018600407987833023, "sa2_med": 0.25611788034439087, "sa2_max": 1.0646307468414307}
+CAND {"file": "ckpt_A700_raw.npz", "step": 700, "kind": "Araw", "val12_float": 2.7941034105088978, "val12_qat": 2.7831219567192926, "clip1": 0.0009888966878255209, "clip2": 0.0007174968719482422, "sa1": 0.0851188376545906, "sa2_min": 0.019090205430984497, "sa2_med": 0.2633354663848877, "sa2_max": 1.08933687210083}
+CAND {"file": "ckpt_A750_raw.npz", "step": 750, "kind": "Araw", "val12_float": 2.7906980514526367, "val12_qat": 2.796263270907932, "clip1": 0.0009775956471761067, "clip2": 0.0007124582926432291, "sa1": 0.08769896626472473, "sa2_min": 0.020252348855137825, "sa2_med": 0.28034505248069763, "sa2_max": 1.1453174352645874}
+CAND {"file": "ckpt_A800_raw.npz", "step": 800, "kind": "Araw", "val12_float": 2.796825726826986, "val12_qat": 2.814922650655111, "clip1": 0.000983095169067383, "clip2": 0.0006972312927246094, "sa1": 0.09019068628549576, "sa2_min": 0.02132866159081459, "sa2_med": 0.29581353068351746, "sa2_max": 1.1917153596878052}
+CAND {"file": "ckpt_A850_raw.npz", "step": 850, "kind": "Araw", "val12_float": 2.8165837393866644, "val12_qat": 2.8583705690171985, "clip1": 0.0009813308715820312, "clip2": 0.0007094860076904296, "sa1": 0.09159120172262192, "sa2_min": 0.021946050226688385, "sa2_med": 0.3048863410949707, "sa2_max": 1.2189486026763916}
+CAND {"file": "ckpt_A900_raw.npz", "step": 900, "kind": "Araw", "val12_float": 2.7806949615478516, "val12_qat": 2.7931638293796115, "clip1": 0.0009882926940917968, "clip2": 0.0007117907206217448, "sa1": 0.09270771592855453, "sa2_min": 0.022428002208471298, "sa2_med": 0.3118746280670166, "sa2_max": 1.23866605758667}
+CAND {"file": "ckpt_A950_raw.npz", "step": 950, "kind": "Araw", "val12_float": 2.808421982659234, "val12_qat": 2.8102826012505426, "clip1": 0.0009994029998779295, "clip2": 0.0006880601247151692, "sa1": 0.09380526095628738, "sa2_min": 0.022920172661542892, "sa2_med": 0.31917858123779297, "sa2_max": 1.2595189809799194}
+CAND {"file": "ckpt_A1000_raw.npz", "step": 1000, "kind": "Araw", "val12_float": 2.7771530151367188, "val12_qat": 2.812954796685113, "clip1": 0.0010027090708414714, "clip2": 0.0006789366404215494, "sa1": 0.09462595731019974, "sa2_min": 0.02327766828238964, "sa2_med": 0.32434219121932983, "sa2_max": 1.2739028930664062}
+selected {'file': 'ckpt_A700_raw.npz', 'step': 700, 'kind': 'Araw', 'val12_float': 2.7941034105088978, 'val12_qat': 2.7831219567192926, 'clip1': 0.0009888966878255209, 'clip2': 0.0007174968719482422, 'sa1': 0.0851188376545906, 'sa2_min': 0.019090205430984497, 'sa2_med': 0.2633354663848877, 'sa2_max': 1.08933687210083}
+done 847 best candidate {'file': 'ckpt_A700_raw.npz', 'step': 700, 'kind': 'Araw', 'val12_float': 2.7941034105088978, 'val12_qat': 2.7831219567192926, 'clip1': 0.0009888966878255209, 'clip2': 0.0007174968719482422, 'sa1': 0.0851188376545906, 'sa2_min': 0.019090205430984497, 'sa2_med': 0.2633354663848877, 'sa2_max': 1.08933687210083}

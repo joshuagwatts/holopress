@@ -1,0 +1,184 @@
+val28 c256 items 28 done 0 todo 28
+c256 13 none 4.622 exact 4.4724 exact 13.0 s
+c256 12 none 3.6861 exact 3.6101 exact 13.2 s
+c256 15 none 5.1915 exact 4.9493 exact 10.1 s
+c256 14 none 2.6486 exact 2.4715 exact 12.7 s
+c256 16 none 2.7868 exact 2.5576 exact 14.2 s
+c256 17 none 2.0844 exact 1.9374 exact 13.3 s
+c256 19 none 1.4714 exact 1.2549 exact 8.5 s
+c256 18 none 2.511 exact 2.3481 exact 13.6 s
+c256 20 none 2.6961 exact 2.455 exact 13.7 s
+c256 21 none 3.107 exact 2.9541 exact 10.2 s
+c256 23 none 2.6379 exact 2.5187 exact 5.9 s
+c256 22 none 4.2492 exact 4.1618 exact 11.6 s
+c256 24 none 3.1108 exact 2.9616 exact 6.7 s
+c256 25 none 2.6886 exact 2.5384 exact 13.3 s
+c256 26 none 2.9619 exact 2.8319 exact 13.0 s
+c256 27 none 2.2085 exact 1.9799 exact 6.8 s
+c256 28 none 2.7154 exact 2.5955 exact 13.0 s
+c256 29 none 3.461 exact 3.1166 exact 11.0 s
+c256 30 none 2.9675 exact 2.8263 exact 7.5 s
+c256 31 none 3.2507 exact 2.9278 exact 7.9 s
+c256 32 none 1.9508 exact 1.7632 exact 11.3 s
+c256 33 none 2.5058 exact 2.4143 exact 7.0 s
+c256 35 none 3.647 exact 3.5994 exact 11.5 s
+c256 34 none 2.5983 exact 2.435 exact 14.6 s
+c256 36 none 3.6316 exact 3.2306 exact 20.1 s
+c256 37 none 4.1874 exact 4.0916 exact 22.3 s
+c256 38 none 3.623 exact 3.5502 exact 8.9 s
+c256 39 none 2.5893 exact 2.3535 exact 13.1 s
+bridge 12
+bridge 13
+bridge 14
+bridge 15
+bridge 16
+bridge 17
+bridge 18
+bridge 19
+bridge 20
+bridge 21
+bridge 22
+bridge 23
+bridge 24
+bridge 25
+bridge 26
+bridge 27
+bridge 28
+bridge 29
+bridge 30
+bridge 31
+bridge 32
+bridge 33
+bridge 34
+bridge 35
+bridge 36
+bridge 37
+bridge 38
+bridge 39
+{
+ "val28_c256": {
+  "n_images": 28,
+  "total_px": 1835008,
+  "none_bpsp": 3.0639158168762526,
+  "exact_bpsp": 2.8895315902564387,
+  "coarse_bpsp": 3.023689462993682,
+  "switched_bpsp": 2.8895315902564387,
+  "bits_ch_bpsp": [
+   1.4217653052894539,
+   0.8486560989202371,
+   0.7934944126665611
+  ],
+  "exact_gain_bpsp": 0.1743842266198139,
+  "mode_counts": {
+   "none": 0,
+   "exact": 28,
+   "coarse": 0
+  },
+  "exact_applied_frac": 0.8350306919642857,
+  "exact_hit_rate": 0.7485440073928661,
+  "exact_keys_mean": 9391.785714285714,
+  "coarse_applied_frac": 0.7881927490234375,
+  "coarse_hit_rate": 0.6880892459587649,
+  "coarse_keys_mean": 3651.4285714285716
+ },
+ "elapsed_s": 168.8,
+ "bridge": {
+  "val28_c256_float_host_bpsp": 3.098933299382528,
+  "val28_c256_qatsim_host_bpsp": 3.099977283250718,
+  "val28_px": 1835008,
+  "integer_tax_vs_float": -0.03501748250627523,
+  "integer_vs_qatsim": -0.03606146637446539
+ }
+}
+val28 c512 items 28 done 0 todo 28
+c512 13 none 4.2793 exact 4.0922 exact 23.5 s
+c512 12 none 3.6335 exact 3.4767 exact 23.5 s
+c512 14 none 2.4232 exact 2.2251 exact 17.5 s
+c512 15 none 3.7084 exact 3.4812 exact 17.9 s
+c512 17 none 2.3792 exact 2.1948 exact 17.6 s
+c512 16 none 2.7759 exact 2.4697 exact 18.3 s
+c512 18 none 2.5162 exact 2.3155 exact 15.8 s
+c512 19 none 1.8298 exact 1.5784 exact 16.4 s
+c512 20 none 2.3715 exact 2.1285 exact 17.1 s
+c512 21 none 2.9585 exact 2.7062 exact 18.5 s
+c512 22 none 4.1686 exact 3.9795 exact 17.6 s
+c512 23 none 2.398 exact 2.224 exact 17.3 s
+c512 24 none 2.8664 exact 2.673 exact 18.6 s
+c512 25 none 2.327 exact 2.2018 exact 18.2 s
+c512 26 none 2.744 exact 2.574 exact 22.2 s
+c512 27 none 2.5095 exact 2.2404 exact 23.2 s
+c512 29 none 3.0974 exact 2.6888 exact 36.7 s
+c512 28 none 2.5489 exact 2.3706 exact 45.6 s
+c512 30 none 2.5885 exact 2.4176 exact 34.7 s
+c512 31 none 2.7925 exact 2.4661 exact 43.9 s
+c512 33 none 2.7053 exact 2.5728 exact 24.3 s
+c512 32 none 1.7437 exact 1.5339 exact 48.4 s
+c512 34 none 3.0437 exact 2.8757 exact 46.3 s
+c512 35 none 3.0951 exact 2.9862 exact 44.8 s
+c512 36 none 3.4538 exact 2.9947 exact 43.7 s
+c512 37 none 3.7372 exact 3.5333 exact 50.8 s
+c512 38 none 3.4459 exact 3.2944 exact 32.0 s
+c512 39 none 2.7929 exact 2.4826 exact 49.1 s
+{
+ "val28_c256": {
+  "n_images": 28,
+  "total_px": 1835008,
+  "none_bpsp": 3.0639158168762526,
+  "exact_bpsp": 2.8895315902564387,
+  "coarse_bpsp": 3.023689462993682,
+  "switched_bpsp": 2.8895315902564387,
+  "bits_ch_bpsp": [
+   1.4217653052894539,
+   0.8486560989202371,
+   0.7934944126665611
+  ],
+  "exact_gain_bpsp": 0.1743842266198139,
+  "mode_counts": {
+   "none": 0,
+   "exact": 28,
+   "coarse": 0
+  },
+  "exact_applied_frac": 0.8350306919642857,
+  "exact_hit_rate": 0.7485440073928661,
+  "exact_keys_mean": 9391.785714285714,
+  "coarse_applied_frac": 0.7881927490234375,
+  "coarse_hit_rate": 0.6880892459587649,
+  "coarse_keys_mean": 3651.4285714285716
+ },
+ "elapsed_s": 168.8,
+ "bridge": {
+  "val28_c256_float_host_bpsp": 3.098933299382528,
+  "val28_c256_qatsim_host_bpsp": 3.099977283250718,
+  "val28_px": 1835008,
+  "integer_tax_vs_float": -0.03501748250627523,
+  "integer_vs_qatsim": -0.03606146637446539
+ },
+ "val28_c512": {
+  "n_images": 28,
+  "total_px": 7310336,
+  "none_bpsp": 2.892023671566824,
+  "exact_bpsp": 2.672072474954452,
+  "coarse_bpsp": 2.857021284694346,
+  "switched_bpsp": 2.672072474954452,
+  "bits_ch_bpsp": [
+   1.3577040001806118,
+   0.7876970482132905,
+   0.7466226231729218
+  ],
+  "exact_gain_bpsp": 0.21995119661237172,
+  "mode_counts": {
+   "none": 0,
+   "exact": 28,
+   "coarse": 0
+  },
+  "exact_applied_frac": 0.9022951886206051,
+  "exact_hit_rate": 0.8097771995219586,
+  "exact_keys_mean": 15850.142857142857,
+  "coarse_applied_frac": 0.5885852579142737,
+  "coarse_hit_rate": 0.7563956682647122,
+  "coarse_keys_mean": 5259.142857142857
+ },
+ "elapsed_c512_s": 417.4,
+ "elapsed_total_s": 767.7
+}
+ALL DONE 768 s

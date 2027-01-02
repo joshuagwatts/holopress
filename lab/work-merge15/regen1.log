@@ -1,0 +1,13 @@
+patched bitmix.inc.c 122349
+patched holopress6.c 518612
+merge15 patched ok
+regen-built
+8bd46b697bcbbcd9faf882d9430a293f  holopress6.c
+5175609facbd80accee222d6e4498905  bitmix.inc.c
+80c6954064934ce4a6e10cc95cf71b71  harness.c
+d8b9a5ed07bbae82f0e40cc2dc2d6567  holopress6.merge14.c
+33c23d356fedf0e197b18698f0e8782a  bitmix.merge14.inc.c
+83492a7ace1ba1dfe2a9a56152fbd42b  holopress6.flatclose.c
+3642f999d8fec29f37241fa5b31aeebe  bitmix.flatclose.inc.c
+35878d9bcfd653bab3782d15ed1fe296  holopress6.merge13.c
+888fd2cb7098a9fa0331198fb8aa7282  bitmix.merge13.inc.c
