@@ -1583,3 +1583,25 @@ learned longer phase-A, Joshua eye grain/alpha + test.
 Pushed github joshuagwatts/holopress lab/ for Grok
 (no corpus images/checkpoints/Kodak rows).
 Install/site Joshua go.
+
+## Fundamental discovery round 2027-01-01y (candidates only, no install/site)
+Creator: Joshua Garrett Watts / Holowatts. Portfolio disabled.
+(1) Bit ledger + 12 oracles (work-discovery-ledger): header/side
+no pool (288 B total). Cathedral/idcode token pool copy+palette-id
+80-99.9%; photo/alpha literal 95-99%; trivial stored 25.7% archive.
+KILL palette-16k, copy8, tile-mode. Graduate O2 per-tile64 predictor
+selection (scaled 1.37% archive, UB 3.07%) + O10 tile-OLS alpha/photo
+rider, O11 scan watch. Large UBs context/alpha-split/matchrun banked/
+artifact. No unbanked mechanism credibly reaches 5-10%.
+(2) Residual MI mining (work-discovery-mi, 32 items): no proven
+unbanked discovery; known controls pass same magnitude as novel.
+Trial priority N4 normalized position +1.206% projected, N10 far-
+diagonal residual +0.963%, geometry orientation x Laplacian.
+Killed tile-edge/border/parity/phase.
+(3) Integer causal synthesis (work-discovery-synth, 37,152 evals):
+KEEP cathedral med3+prevres program +18.01% vs LS-lite entropy proxy,
++16.22% held-out, hash-exact roundtrip; trial inside cath/bitmix only,
+standalone loses to merge archive. Kill photo/alpha/flat/generalist/
+context-program.
+5-10% all fronts NOT achieved. Next gated trials O2, synth feature,
+N4/N10 vs merge14 never-worse.

@@ -1,0 +1,51 @@
+archive items=32 total=4345848
+CLASS alpha: items=6 bytes=1197742 share=27.56% bpp=1.112 hdr=Counter({20: 4, 18: 1, 19: 1})
+CLASS cathedral: items=6 bytes=344380 share=7.92% bpp=3.543 hdr=Counter({32: 4, 35: 1, 36: 1})
+CLASS flat: items=13 bytes=1163857 share=26.78% bpp=0.407 hdr=Counter({36: 10, 32: 2, 35: 1})
+CLASS photo: items=3 bytes=522630 share=12.03% bpp=5.800 hdr=Counter({22: 3})
+CLASS trivial: items=4 bytes=1117239 share=25.71% bpp=11.365 hdr=Counter({0: 4})
+header total=288 share=0.0066%
+HOST hdr0 chosen mode 6: bytes=1116219 share=25.68%
+HOST hdr36 chosen cand bitmix: bytes=1103208 share=25.39%
+HOST hdr20 chosen cand alpha2: bytes=970857 share=22.34%
+HOST hdr22 chosen cand escmix-photo: bytes=522630 share=12.03%
+HOST hdr32 chosen cand bitmix: bytes=313152 share=7.21%
+HOST hdr18 chosen cand fitpred: bytes=155659 share=3.58%
+HOST hdr35 chosen cand bitmix: bytes=91877 share=2.11%
+HOST hdr19 chosen cand cath: bytes=71226 share=1.64%
+HOST hdr0 chosen mode 1: bytes=1020 share=0.02%
+
+LEDGER REPS
+cathedral-nave-mirror: size=51855 m14=51855 eq=True sha=True lit=4.3% copy=36.6% palid=59.1% run=0.00% other=0.00% side+flush=22B hdr=0.017% litch=[907, 759, 546, 0]
+cathedral-nave-curved: size=59151 m14=59151 eq=True sha=True lit=4.5% copy=24.4% palid=71.0% run=0.00% other=0.00% side+flush=22B hdr=0.015% litch=[1051, 912, 714, 0]
+flat-logo-3: size=21424 m14=21424 eq=True sha=True lit=1.7% copy=18.6% palid=79.4% run=0.00% other=0.00% side+flush=37B hdr=0.042% litch=[137, 0, 0, 234]
+cathedral-nave-helix: size=54978 m14=54978 eq=True sha=True lit=3.8% copy=33.6% palid=62.5% run=0.00% other=0.00% side+flush=23B hdr=0.016% litch=[875, 715, 523, 0]
+screenshot-1: size=240403 m14=240403 eq=True sha=True lit=75.2% copy=24.7% palid=0.0% run=0.00% other=0.00% side+flush=44B hdr=0.004% litch=[180468, 224, 177, 0]
+flat-art-13: size=32726 m14=32726 eq=True sha=True lit=73.7% copy=26.1% palid=0.0% run=0.00% other=0.00% side+flush=34B hdr=0.028% litch=[22453, 668, 959, 54]
+flat-ui-12: size=74976 m14=74976 eq=True sha=True lit=19.7% copy=48.0% palid=32.3% run=0.00% other=0.00% side+flush=55B hdr=0.012% litch=[5547, 5286, 3919, 0]
+flat-art-1: size=310625 m14=310625 eq=True sha=True lit=59.7% copy=40.3% palid=0.0% run=0.00% other=0.00% side+flush=26B hdr=0.003% litch=[57331, 64976, 63154, 0]
+flat-logo-alpha-4: size=385979 m14=385979 eq=True sha=True lit=0.1% copy=31.8% palid=68.1% run=0.00% other=0.00% side+flush=91B hdr=0.002% litch=[80, 0, 0, 239]
+
+ORACLES items=32
+O1 pred-global vs MED: n=32 UB=179,684B ub_app=4.13% scaled_app=1.89% scaled_full=1.89% ub_full=4.13% gate=GRADUATE perclass=alpha:7.44% cathedral:3.47% flat:1.03% photo:1.81% trivial:5.12%
+O2 pred-tile64 vs pred-global: n=32 UB=133,481B ub_app=3.07% scaled_app=1.37% scaled_full=1.37% ub_full=3.07% gate=GRADUATE perclass=alpha:5.98% cathedral:11.70% flat:5.54% photo:-1.09% trivial:-3.33%
+O3 context-fine vs coarse: n=32 UB=369,301B ub_app=8.50% scaled_app=5.11% scaled_full=5.11% ub_full=8.50% gate=GRADUATE perclass=alpha:14.25% cathedral:0.52% flat:10.88% photo:4.41% trivial:4.22%
+O4 transform-best vs grb: n=32 UB=103,435B ub_app=2.38% scaled_app=1.24% scaled_full=1.24% ub_full=2.38% gate=GRADUATE perclass=alpha:0.29% cathedral:5.24% flat:-0.00% photo:-0.00% trivial:7.34%
+O5 palette16k vs palette4k: n=14 UB=-1,252,268B ub_app=-40.31% scaled_app=-15.41% scaled_full=-11.02% ub_full=-28.82% gate=KILL perclass=alpha:-43.25% flat:-46.22% photo:-62.45% trivial:-27.07%
+O6 copy8 vs copy4: n=32 UB=11,389B ub_app=0.26% scaled_app=0.05% scaled_full=0.05% ub_full=0.26% gate=KILL perclass=alpha:0.52% cathedral:3.77% flat:-0.19% photo:-1.07% trivial:0.01%
+O7 tile-mode vs global-best: n=32 UB=-104,921B ub_app=-2.41% scaled_app=-1.21% scaled_full=-1.21% ub_full=-2.41% gate=KILL perclass=alpha:-7.76% cathedral:-16.02% flat:4.54% photo:0.05% trivial:-0.89%
+O8 alpha-split vs unsplit: n=32 UB=690,147B ub_app=15.88% scaled_app=7.02% scaled_full=7.02% ub_full=15.88% gate=GRADUATE perclass=alpha:53.66% cathedral:0.00% flat:0.95% photo:-0.00% trivial:3.25%
+O9 joint-pair vs indep: n=32 UB=155,342B ub_app=3.57% scaled_app=1.14% scaled_full=1.14% ub_full=3.57% gate=GRADUATE perclass=alpha:10.66% cathedral:28.37% flat:-1.39% photo:-4.59% trivial:-2.67%
+O10 ols-tile128 vs best(global-ols,MED): n=32 UB=-683,301B ub_app=-15.72% scaled_app=-4.09% scaled_full=-4.09% ub_full=-15.72% gate=GRADUATE(class:alpha) perclass=alpha:41.70% cathedral:-17.41% flat:-96.69% photo:1.67% trivial:-0.56%
+O11 scan-best vs raster: n=32 UB=36,596B ub_app=0.84% scaled_app=0.34% scaled_full=0.34% ub_full=0.84% gate=WATCH perclass=alpha:1.07% cathedral:3.15% flat:0.98% photo:0.28% trivial:0.01%
+O12 matchrun vs copy4: n=32 UB=922,912B ub_app=21.24% scaled_app=9.91% scaled_full=9.91% ub_full=21.24% gate=GRADUATE perclass=alpha:30.39% cathedral:-13.11% flat:46.02% photo:2.59% trivial:4.92%
+
+STANDALONE scheme vs merge14 (signed headroom %, aggregate all items)
+base_grb_med: scheme=8,242,370 vs m14=4,345,848 headroom=-89.66%
+O1_pred_global: scheme=8,062,686 vs m14=4,345,848 headroom=-85.53%
+O3_context_fine: scheme=5,920,046 vs m14=4,345,848 headroom=-36.22%
+O5_palette4096: scheme=9,101,052 vs m14=4,345,848 headroom=-109.42%
+O6_copy_token: scheme=7,614,869 vs m14=4,345,848 headroom=-75.22%
+O9_joint_colorid: scheme=17,577,455 vs m14=4,345,848 headroom=-304.47%
+O10_ols_global: scheme=10,852,924 vs m14=4,345,848 headroom=-149.73%
+O12_rle: scheme=6,713,091 vs m14=4,345,848 headroom=-54.47%
